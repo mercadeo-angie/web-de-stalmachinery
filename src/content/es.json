@@ -1,0 +1,137 @@
+{
+  "lang": "es",
+  "title": "STAL Machinery | Maquinaria para construcción",
+  "description": "Maquinaria STAL para el transporte, bombeo y colocación de concreto. Consulte los modelos y solicite una cotización a la división comercial.",
+  "navigation": {
+    "skip": "Ir al contenido",
+    "label": "Navegación principal",
+    "links": [
+      {
+        "id": "home",
+        "text": "Inicio"
+      },
+      {
+        "id": "products",
+        "text": "Productos"
+      },
+      {
+        "id": "about",
+        "text": "Nosotros"
+      },
+      {
+        "id": "advantages",
+        "text": "Ventajas"
+      },
+      {
+        "id": "contact",
+        "text": "Contacto"
+      }
+    ],
+    "language": "Idioma",
+    "open": "Abrir menú",
+    "close": "Cerrar menú",
+    "back": "Volver al inicio"
+  },
+  "hero": {
+    "region": "Maquinaria destacada",
+    "role": "carrusel",
+    "selector": "Seleccionar maquinaria",
+    "pause": "Pausar presentación",
+    "play": "Reanudar presentación",
+    "catalog": "Ver catálogo",
+    "quote": "Solicitar cotización"
+  },
+  "catalog": {
+    "label": "Productos",
+    "title": "Catálogo de maquinaria",
+    "intro": "Equipos para el transporte, el bombeo y la colocación de concreto.",
+    "quote": "Cotizar",
+    "subject": "Solicitud de cotización",
+    "body": "Estimado departamento de ventas de STAL Machinery,\n\nSolicito una cotización para el siguiente equipo: {product}.\n\nEmpresa: \nUbicación del proyecto: \nRequerimientos de la obra: \n\nAtentamente,",
+    "products": [
+      {
+        "id": "p38x-5rz",
+        "type": "Bomba pluma",
+        "name": "Bomba pluma de concreto",
+        "headline": [
+          "Bomba pluma",
+          "de concreto."
+        ],
+        "description": "La pluma articulada dirige la descarga de concreto hasta el punto de colocación. El conjunto está montado sobre un camión FAW.",
+        "summary": "Bomba sobre camión FAW con pluma articulada para la distribución de concreto en obra.",
+        "alt": "Bomba pluma STAL P38X-5RZ con cabina blanca y pluma azul plegada sobre el camión."
+      },
+      {
+        "id": "m-16",
+        "type": "Camión mezclador",
+        "name": "Camión mezclador de concreto",
+        "headline": [
+          "Camión",
+          "mezclador."
+        ],
+        "description": "El tambor giratorio mantiene el concreto en movimiento durante el traslado desde la planta hasta el punto de descarga.",
+        "summary": "Camión FAW con tambor mezclador para el transporte de concreto fresco desde la planta hasta la obra.",
+        "alt": "Vista lateral del camión mezclador STAL M-16 con cabina FAW blanca y tambor gris."
+      },
+      {
+        "id": "sp60-13-118rs",
+        "type": "Bomba estacionaria",
+        "name": "Bomba estacionaria de concreto",
+        "headline": [
+          "Bomba",
+          "estacionaria."
+        ],
+        "description": "Instalada en un punto fijo de la obra, impulsa el concreto por una línea de tubería hasta el área de colocación.",
+        "summary": "Bomba estacionaria sobre chasis remolcable para el suministro de concreto por tubería.",
+        "alt": "Vista lateral de la bomba estacionaria STAL SP60.13.118RS, con tolva y chasis remolcable."
+      }
+    ]
+  },
+  "about": {
+    "label": "Sobre STAL",
+    "title": "Especialistas en maquinaria para concreto.",
+    "intro": "STAL Machinery ofrece equipos para las distintas etapas del trabajo con concreto. La selección de maquinaria parte de la aplicación prevista, las condiciones del terreno y las exigencias de cada proyecto.",
+    "statements": [
+      {
+        "title": "Misión",
+        "text": "Ofrecer maquinaria de construcción duradera, confiable y de alto rendimiento, adecuada a las exigencias operativas de cada proyecto."
+      },
+      {
+        "title": "Visión",
+        "text": "Consolidar la presencia de STAL en los mercados nacionales e internacionales por la resistencia y confiabilidad de su maquinaria."
+      }
+    ]
+  },
+  "advantages": {
+    "label": "Ventajas",
+    "title": "Criterios que definen nuestra maquinaria.",
+    "values": [
+      {
+        "name": "Durabilidad",
+        "text": "Equipos concebidos para conservar su desempeño en condiciones de trabajo exigentes."
+      },
+      {
+        "name": "Confiabilidad",
+        "text": "La regularidad del equipo en obra orienta nuestra selección de maquinaria."
+      },
+      {
+        "name": "Rendimiento",
+        "text": "Seleccionamos equipos que favorecen la continuidad y productividad de cada operación."
+      },
+      {
+        "name": "Calidad",
+        "text": "Aplicamos criterios de calidad a los equipos y soluciones que llevan la marca STAL."
+      },
+      {
+        "name": "Respaldo posventa",
+        "text": "La atención continúa después de la entrega, con servicio y orientación para la operación del equipo."
+      }
+    ]
+  },
+  "contact": {
+    "label": "Contacto",
+    "title": "Consultas comerciales",
+    "text": "Para solicitar una propuesta, indique el modelo de interés, la ubicación del proyecto y las condiciones de trabajo previstas.",
+    "emailLabel": "Departamento de ventas"
+  }
+}

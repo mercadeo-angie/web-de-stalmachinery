@@ -1,0 +1,137 @@
+{
+  "lang": "en",
+  "title": "STAL Machinery | Construction Equipment",
+  "description": "STAL machinery for transporting, pumping and placing concrete. Explore the equipment range and request a quotation from our sales department.",
+  "navigation": {
+    "skip": "Skip to content",
+    "label": "Main navigation",
+    "links": [
+      {
+        "id": "home",
+        "text": "Home"
+      },
+      {
+        "id": "products",
+        "text": "Products"
+      },
+      {
+        "id": "about",
+        "text": "About Us"
+      },
+      {
+        "id": "advantages",
+        "text": "Our Advantages"
+      },
+      {
+        "id": "contact",
+        "text": "Contact Us"
+      }
+    ],
+    "language": "Language",
+    "open": "Open menu",
+    "close": "Close menu",
+    "back": "Back to top"
+  },
+  "hero": {
+    "region": "Featured machinery",
+    "role": "carousel",
+    "selector": "Select equipment",
+    "pause": "Pause slideshow",
+    "play": "Resume slideshow",
+    "catalog": "View catalog",
+    "quote": "Request a quote"
+  },
+  "catalog": {
+    "label": "Products",
+    "title": "Equipment catalog",
+    "intro": "Machinery for concrete transport, pumping and placement.",
+    "quote": "Request a quote",
+    "subject": "Quotation request",
+    "body": "Dear STAL Machinery Sales Department,\n\nPlease provide a quotation for the following equipment: {product}.\n\nCompany: \nProject location: \nProject requirements: \n\nKind regards,",
+    "products": [
+      {
+        "id": "p38x-5rz",
+        "type": "Boom pump",
+        "name": "Truck-mounted boom pump",
+        "headline": [
+          "Truck-mounted",
+          "boom pump."
+        ],
+        "description": "The articulated boom guides the concrete discharge to the point of placement. The pump and boom are mounted on a FAW truck chassis.",
+        "summary": "A FAW truck-mounted pump with an articulated boom for concrete distribution on site.",
+        "alt": "STAL P38X-5RZ boom pump with a white cab and a folded blue boom on the truck."
+      },
+      {
+        "id": "m-16",
+        "type": "Mixer truck",
+        "name": "Concrete mixer truck",
+        "headline": [
+          "Concrete",
+          "mixer truck."
+        ],
+        "description": "The rotating drum keeps fresh concrete in motion as it travels from the batching plant to the discharge point.",
+        "summary": "A FAW truck with a mixer drum for transporting fresh concrete from the batching plant to the jobsite.",
+        "alt": "Side view of the STAL M-16 concrete mixer with a white FAW cab and gray drum."
+      },
+      {
+        "id": "sp60-13-118rs",
+        "type": "Stationary pump",
+        "name": "Stationary concrete pump",
+        "headline": [
+          "Stationary",
+          "concrete pump."
+        ],
+        "description": "The pump operates from a fixed position on site, delivering concrete through a pipeline to the placement area.",
+        "summary": "A trailer-mounted stationary pump for supplying concrete through a delivery line.",
+        "alt": "Side view of the STAL SP60.13.118RS stationary pump, showing its hopper and towable chassis."
+      }
+    ]
+  },
+  "about": {
+    "label": "About STAL",
+    "title": "Specialists in concrete machinery.",
+    "intro": "STAL Machinery offers equipment for each stage of concrete handling. We select machinery according to the task, the site conditions and the demands of the project.",
+    "statements": [
+      {
+        "title": "Mission",
+        "text": "To supply durable, reliable, high-performing construction equipment suited to the operating requirements of each project."
+      },
+      {
+        "title": "Vision",
+        "text": "To establish a lasting presence in domestic and international markets through the strength and reliability of STAL machinery."
+      }
+    ]
+  },
+  "advantages": {
+    "label": "Our advantages",
+    "title": "The principles behind our equipment.",
+    "values": [
+      {
+        "name": "Durability",
+        "text": "Equipment designed to retain its performance under demanding working conditions."
+      },
+      {
+        "name": "Reliability",
+        "text": "Consistent performance on site guides our selection of machinery."
+      },
+      {
+        "name": "Performance",
+        "text": "We select machinery that supports continuous, productive operations."
+      },
+      {
+        "name": "Quality",
+        "text": "We apply consistent quality standards to the equipment and solutions that carry the STAL name."
+      },
+      {
+        "name": "After-sales support",
+        "text": "Our service continues after delivery with guidance and support for equipment operation."
+      }
+    ]
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Sales inquiries",
+    "text": "To request a proposal, please indicate the model of interest, the project location and the anticipated operating conditions.",
+    "emailLabel": "Sales department"
+  }
+}

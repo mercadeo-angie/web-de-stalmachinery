@@ -1,0 +1,8 @@
+node_modules/
+.astro/
+.sites-runtime/
+.env
+.env.*
+!.env.example
+dist/
+.stal-local/

@@ -1,0 +1,71 @@
+---
+import Analytics from './Analytics.astro';
+import Brand from './Brand.astro';
+import Navigation from './Navigation.astro';
+import Products from './Products.astro';
+import Hero from './Hero.astro';
+import { salesEmail } from '../lib/equipment';
+import type spanish from '../content/es.json';
+import '../styles/global.css';
+
+interface Props { page: typeof spanish }
+const { page } = Astro.props;
+const { about, advantages, contact } = page;
+---
+<!doctype html>
+<html lang={page.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={page.description} />
+    <meta name="theme-color" content="#0d2b5a" />
+    <title>{page.title}</title>
+    <link rel="icon" href="/assets/stal-icon.png" />
+    <link rel="alternate" hreflang="es" href="/" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+    <link rel="preload" as="font" type="font/woff" crossorigin href="/assets/fonts/montserrat-700.woff" />
+    <script is:inline defer src="/main.js"></script>
+    <script is:inline defer src="/showroom.js"></script>
+    <Analytics />
+  </head>
+  <body>
+    <a href="#main" class="skip">{page.navigation.skip}</a>
+    <Navigation lang={page.lang} text={page.navigation} />
+    <main id="main">
+      <Hero text={page.hero} />
+      <Products catalog={page.catalog} />
+      <section id="about" class="section company" aria-labelledby="about-title">
+        <div class="wrap split">
+          <div><p class="eyebrow">{about.label}</p><h2 id="about-title">{about.title}</h2></div>
+          <div>
+            <p class="intro">{about.intro}</p>
+            <div class="mission">
+              {about.statements.map(item => <article><h3>{item.title}</h3><p>{item.text}</p></article>)}
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="advantages" class="section" aria-labelledby="advantages-title">
+        <div class="wrap split">
+          <div><p class="eyebrow">{advantages.label}</p><h2 id="advantages-title">{advantages.title}</h2></div>
+          <dl>{advantages.values.map(item => <div><dt>{item.name}</dt><dd>{item.text}</dd></div>)}</dl>
+        </div>
+      </section>
+      <section id="contact" class="section contact bg-brand text-white" aria-labelledby="contact-title">
+        <div class="wrap split">
+          <div><p class="eyebrow">{contact.label}</p><h2 id="contact-title">{contact.title}</h2></div>
+          <div class="contact-copy">
+            <p>{contact.text}</p>
+            <p class="email-label">{contact.emailLabel}</p>
+            <a class="contact-email" href={'mailto:' + salesEmail}>{salesEmail}</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-inner flex items-center justify-between">
+        <Brand /><admin-access></admin-access><a href="#home">{page.navigation.back}</a><small>© STAL Machinery</small>
+      </div>
+    </footer>
+  </body>
+</html>

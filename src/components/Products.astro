@@ -1,0 +1,16 @@
+---
+import type spanish from '../content/es.json';
+interface Props { catalog: typeof spanish.catalog }
+const { catalog } = Astro.props;
+---
+<section id="products" class="section catalog" aria-labelledby="catalog-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">{catalog.label}</p><h2 id="catalog-title">{catalog.title}</h2></div>
+      <p>{catalog.intro}</p>
+    </div>
+    <div class="product-grid grid">
+      <catalog-cards></catalog-cards>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+const measurementId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '').trim();
+if (measurementId && !/^G-[A-Z0-9]+$/.test(measurementId)) {
+  throw new Error('PUBLIC_GA_MEASUREMENT_ID debe ser el ID del flujo web de GA4 y empezar por G-.');
+}
+const enabled = import.meta.env.PROD && Boolean(measurementId);
+---
+{enabled && (
+  <>
+    <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + measurementId}></script>
+    <script is:inline define:vars={{measurementId}}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', measurementId);
+
+      document.addEventListener('toggle', (event) => {
+        const details = event.target;
+        if (details instanceof HTMLDetailsElement && details.open && details.dataset.category) {
+          gtag('event', 'view_product_category', {
+            product_category: details.dataset.category,
+            site_language: document.documentElement.lang,
+          });
+        }
+      }, true);
+    </script>
+  </>
+)}

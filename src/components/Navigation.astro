@@ -1,0 +1,39 @@
+---
+import Brand from './Brand.astro';
+import type spanish from '../content/es.json';
+interface Props {
+  lang: string;
+  text: typeof spanish.navigation;
+}
+const { lang, text } = Astro.props;
+const languages = [
+  { code: 'es', label: 'Español', path: '/' },
+  { code: 'en', label: 'English', path: '/en/' },
+];
+const contact = text.links.find(link => link.id === 'contact')!;
+---
+<header class="sticky top-0 z-10 bg-white">
+  <div class="wrap header-inner flex items-center justify-between">
+    <Brand />
+    <nav id="nav" aria-label={text.label}>
+      {text.links.map(link => (
+        <a class:list={[{'mobile-contact': link.id === 'contact'}]} href={'#' + link.id}>{link.text}</a>
+      ))}
+    </nav>
+    <div class="header-actions flex items-center">
+      <div role="group" class="languages flex items-center" aria-label={text.language}>
+        {languages.map(item => (
+          <a lang={item.code} hreflang={item.code} href={item.path} data-lang-link
+             aria-label={item.label} aria-current={item.code === lang ? 'page' : undefined}>
+            {item.code.toUpperCase()}
+          </a>
+        ))}
+      </div>
+      <a class="contact-button bg-brand text-white" href="#contact">{contact.text}</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav"
+              aria-label={text.open} data-open={text.open} data-close={text.close}>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

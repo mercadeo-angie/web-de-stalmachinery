@@ -1,0 +1,52 @@
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#nav');
+const header = document.querySelector('header');
+const languageLinks = document.querySelectorAll('[data-lang-link]');
+const sections = Array.from(document.querySelectorAll('main section[id]'));
+
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? menu.dataset.close : menu.dataset.open);
+  nav.classList.toggle('open', open);
+}
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
+header.addEventListener('click', (event) => {
+  if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('click', (event) => {
+  if (!header.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
+window.matchMedia('(min-width: 881px)').addEventListener('change', () => setMenu(false));
+
+function currentSection() {
+  const threshold = Math.max(header.offsetHeight + 16, window.innerHeight * 0.32);
+  return sections.filter(section => section.getBoundingClientRect().top <= threshold).at(-1) || sections[0];
+}
+function updateNavigation() {
+  const current = currentSection();
+  for (const link of nav.querySelectorAll('a')) {
+    if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  for (const link of languageLinks) {
+    link.hash = current.id === 'home' ? '' : current.id;
+  }
+}
+let queued = false;
+window.addEventListener('scroll', () => {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    updateNavigation();
+    queued = false;
+  });
+}, {passive: true});
+window.addEventListener('pageshow', updateNavigation);
+window.addEventListener('resize', updateNavigation);
+updateNavigation();
