@@ -5,7 +5,11 @@ import path from 'node:path';
 const base='.astro/site-shell';
 const files=readdirSync(base,{recursive:true,withFileTypes:true}).filter(d=>d.isFile());
 const shells={}, assets={};
-const pages={'index.html':'es','en/index.html':'en','admin/index.html':'admin-es','en/admin/index.html':'admin-en'};
+const pages={
+  'index.html':'en', 'admin/index.html':'admin-en',
+  'de/index.html':'de', 'de/admin/index.html':'admin-de',
+  'es/index.html':'es', 'es/admin/index.html':'admin-es'
+};
 const types={'.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff':'font/woff','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml'};
 for (const file of files) {
   const filename=path.join(file.parentPath,file.name);
@@ -13,7 +17,7 @@ for (const file of files) {
   if (pages[relative]) shells[pages[relative]]=readFileSync(filename,'utf8');
   else if (types[path.extname(filename)]) assets['/'+relative]=[types[path.extname(filename)],readFileSync(filename).toString('base64')];
 }
-if (Object.keys(shells).length!==4) throw Error('Missing Astro page');
+if (Object.keys(shells).length!==Object.keys(pages).length) throw Error('Missing Astro page');
 rmSync('dist',{recursive:true,force:true});
 mkdirSync('dist/server',{recursive:true});
 cpSync('.openai/hosting.json','dist/.openai/hosting.json');

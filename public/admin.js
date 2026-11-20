@@ -2,6 +2,8 @@
   const byId = id => document.getElementById(id);
   const labels = JSON.parse(byId('admin-labels').textContent);
   const lang = document.documentElement.lang;
+  const languageCodes = Array.from(document.querySelectorAll('[data-locale]'), fieldset => fieldset.dataset.locale);
+  const activeCopy = item => item.locales[lang] || item.locales.en;
   const api = '/api/admin/equipment';
   const editor = byId('editor'), form = byId('equipment-form'), confirmDelete=byId('delete-dialog');
   let items = JSON.parse(byId('catalog-data').textContent);
@@ -33,13 +35,13 @@
     byId('count-photos').textContent=items.reduce((n,item)=>n+item.images.length,0);
     byId('count-specs').textContent=items.reduce((n,item)=>n+item.specs.length,0);
     const query=byId('search').value.trim().toLocaleLowerCase(lang);
-    const filtered=items.filter(item=>[item.model,item.locales.es.name,item.locales.en.name,item.locales[lang].type].join(' ').toLocaleLowerCase(lang).includes(query));
+    const filtered=items.filter(item=>[item.model,...Object.values(item.locales).map(copy=>copy.name),activeCopy(item).type].join(' ').toLocaleLowerCase(lang).includes(query));
     const rows=byId('rows');
     rows.replaceChildren();
     for (const item of filtered) {
       const row=node('tr'), cell=node('td'), product=node('div','row-product');
       const image=node('img','thumb'); image.alt=''; image.src=item.images[0].url;
-      const title=node('div');title.append(node('strong','',item.model),node('small','',item.locales[lang].name));
+      const title=node('div');title.append(node('strong','',item.model),node('small','',activeCopy(item).name));
       product.append(image,title);cell.append(product);
       const actionCell=node('td'), actions=node('div','row-actions');
       const edit=button(labels.edit,'btn light',()=>openEditor(item));
@@ -90,10 +92,10 @@
   });
   function addSpec(spec={}) {
     const row=node('div','spec-row'), fields=node('div','spec-fields');
-    for (const code of ['es','en']) {
+    for (const code of languageCodes) {
       for (const key of ['name','value']) {
         const label=node('label','',(key==='name'?labels.specName:labels.specValue)+' · '+code.toUpperCase());
-        const input=node('input');input.dataset.lang=code;input.dataset.field=key;
+        const input=node('input');input.dataset.lang=code;input.lang=code;input.dataset.field=key;
         input.maxLength=key==='name'?120:350;input.required=true;input.value=spec[code]?.[key]||'';
         label.append(input);fields.append(label);
       }
@@ -115,7 +117,7 @@
     editor.showModal();editor.scrollTop=0;byId('model').focus({preventScroll:true});
   }
   function openDelete(item) {
-    deleting=item;byId('delete-name').textContent=item.model+' · '+item.locales[lang].name;
+    deleting=item;byId('delete-name').textContent=item.model+' · '+activeCopy(item).name;
     byId('delete-error').textContent='';confirmDelete.showModal();
   }
   function setBusy(value) {
@@ -138,10 +140,10 @@
     const errorBox=byId('form-error');errorBox.textContent='';
     if(!photos.length){errorBox.textContent=message('images');return;}
     const body=new FormData();
-    const locales={es:{},en:{}};
+    const locales=Object.fromEntries(languageCodes.map(code=>[code,{}]));
     for(const field of form.querySelectorAll('[data-key]')) locales[field.dataset.lang][field.dataset.key]=field.value.trim();
     const specs=Array.from(byId('specs').children,row=>{
-      const spec={es:{},en:{}};
+      const spec=Object.fromEntries(languageCodes.map(code=>[code,{}]));
       for(const field of row.querySelectorAll('input')) spec[field.dataset.lang][field.dataset.field]=field.value.trim();
       return spec;
     });

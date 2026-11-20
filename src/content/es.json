@@ -85,7 +85,10 @@
         "summary": "Bomba estacionaria sobre chasis remolcable para el suministro de concreto por tubería.",
         "alt": "Vista lateral de la bomba estacionaria STAL SP60.13.118RS, con tolva y chasis remolcable."
       }
-    ]
+    ],
+    "details": "Detalles del equipo",
+    "photo": "Fotografía",
+    "empty": "Consulte con ventas para conocer la disponibilidad de equipos."
   },
   "about": {
     "label": "Sobre STAL",
@@ -133,5 +136,13 @@
     "title": "Consultas comerciales",
     "text": "Para solicitar una propuesta, indique el modelo de interés, la ubicación del proyecto y las condiciones de trabajo previstas.",
     "emailLabel": "Departamento de ventas"
+  },
+  "story": {
+    "label": "Nuestra historia",
+    "title": "De la planta al vaciado.",
+    "paragraphs": [
+      "La historia de STAL Machinery parte de las necesidades de quienes trabajan el concreto. Desde que el camión mezclador sale de la planta hasta que la bomba entrega el concreto en el punto de vaciado, la cuadrilla depende de equipos que resistan largas jornadas en obra.",
+      "Hoy, nuestro portafolio reúne camiones mezcladores, bombas pluma y bombas estacionarias. Después de la entrega, seguimos acompañando a quienes operan cada equipo."
+    ]
   }
 }

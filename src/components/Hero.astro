@@ -3,7 +3,7 @@ import type spanish from '../content/es.json';
 interface Props { text: typeof spanish.hero }
 const { text } = Astro.props;
 ---
-<section id="home" class="showroom" aria-roledescription={text.role} aria-label={text.region}>
+<section class="showroom" aria-roledescription={text.role} aria-label={text.region}>
   <div class="showroom-stage">
     <div class="stage-field" aria-hidden="true"></div>
     <div class="stage-rings" aria-hidden="true"></div>

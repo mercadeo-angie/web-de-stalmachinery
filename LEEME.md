@@ -1,10 +1,12 @@
 # STAL Machinery
 
-Sitio en Astro y Tailwind con catálogo bilingüe y administración. La portada y las fichas leen el inventario guardado en D1. Las fotografías agregadas desde el panel se guardan en R2.
+Sitio en Astro y Tailwind con catálogo trilingüe y administración. La portada y las fichas leen el inventario guardado en D1. Las fotografías agregadas desde el panel se guardan en R2.
+
+La página de inicio presenta la historia de STAL en inglés (`/`), alemán (`/de/`) y español (`/es/`). La ruta anterior `/en/` sigue disponible.
 
 ## Administrar el catálogo
 
-Abra `/admin/` en español o `/en/admin/` en inglés e inicie sesión con la cuenta propietaria configurada para STAL. Desde el inventario puede buscar un modelo, agregar equipos, editar sus textos y características en ambos idiomas, gestionar su galería y eliminar registros. La primera imagen es la portada. Los cambios guardados se reflejan al volver a abrir o actualizar el catálogo. Las acciones de eliminación requieren confirmación.
+Abra `/admin/` en inglés, `/de/admin/` en alemán o `/es/admin/` en español e inicie sesión con la cuenta propietaria configurada para STAL. Desde el inventario puede buscar un modelo, agregar equipos, editar sus textos y características en los tres idiomas, gestionar su galería y eliminar registros. La primera imagen es la portada. Los cambios guardados se reflejan al volver a abrir o actualizar el catálogo. Las acciones de eliminación requieren confirmación.
 
 ## Desarrollo local
 
@@ -26,9 +28,9 @@ node scripts/test-catalog.mjs
 
 ## Archivos principales
 
-- `src/components/Admin.astro`, `src/content/admin.js`, `public/admin.js` y `public/admin.css` definen el panel y sus dos idiomas.
+- `src/components/Admin.astro`, `src/content/admin.js`, `public/admin.js` y `public/admin.css` definen el panel y sus tres idiomas.
 - `worker/manage.js` valida las operaciones y guarda los registros y las imágenes. `worker/render.js` presenta el catálogo en la web.
-- `src/content/es.json` y `src/content/en.json` contienen el contenido institucional y los textos iniciales de los tres equipos originales. El panel es la fuente de los cambios posteriores.
+- `src/content/en.json`, `src/content/de.json` y `src/content/es.json` contienen el contenido institucional y los textos iniciales de los tres equipos originales. El panel es la fuente de los cambios posteriores.
 - `src/lib/equipment.ts` contiene el correo de cotizaciones. `db/schema.ts` y `drizzle/` definen el esquema persistente y sus migraciones.
 - `public/assets/` contiene fotografías iniciales, fuentes y recursos de marca.
 

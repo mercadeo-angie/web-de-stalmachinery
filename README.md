@@ -1,6 +1,6 @@
 # web-de-stalmachinery
 
-Sitio bilingüe y panel de administración de STAL Machinery. Desarrollado con Astro y Tailwind CSS. El catálogo utiliza D1 para las fichas de maquinaria y R2 para las fotografías.
+Sitio trilingüe y panel de administración de STAL Machinery. Desarrollado con Astro y Tailwind CSS. El catálogo utiliza D1 para las fichas de maquinaria y R2 para las fotografías.
 
 ## Ejecutar en desarrollo
 
@@ -11,6 +11,6 @@ npm ci
 npm run dev
 ```
 
-El catálogo está en `/` y en `/en/`. El panel se encuentra en `/admin/` y en `/en/admin/`.
+El catálogo abre en inglés en `/`. Las versiones en alemán y español están en `/de/` y `/es/`. El panel se encuentra en `/admin/`, `/de/admin/` y `/es/admin/`.
 
 Consulte [la guía del proyecto](LEEME.md) para configurar el acceso, ejecutar las pruebas y publicar la aplicación.

@@ -1,15 +1,12 @@
 ---
 import Brand from './Brand.astro';
+import { languageOptions } from '../content/languages.js';
 import type spanish from '../content/es.json';
 interface Props {
   lang: string;
   text: typeof spanish.navigation;
 }
 const { lang, text } = Astro.props;
-const languages = [
-  { code: 'es', label: 'Español', path: '/' },
-  { code: 'en', label: 'English', path: '/en/' },
-];
 const contact = text.links.find(link => link.id === 'contact')!;
 ---
 <header class="sticky top-0 z-10 bg-white">
@@ -22,7 +19,7 @@ const contact = text.links.find(link => link.id === 'contact')!;
     </nav>
     <div class="header-actions flex items-center">
       <div role="group" class="languages flex items-center" aria-label={text.language}>
-        {languages.map(item => (
+        {languageOptions.map(item => (
           <a lang={item.code} hreflang={item.code} href={item.path} data-lang-link
              aria-label={item.label} aria-current={item.code === lang ? 'page' : undefined}>
             {item.code.toUpperCase()}

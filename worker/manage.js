@@ -23,13 +23,20 @@ function localize(copy) {
     description:text(copy.description || '', 1400) || summary,
     headline:headline.length ? headline : [name], alt:text(copy.alt || '', 250) || name};
 }
-function specs(values) {
+function specs(values, previous = []) {
   requireValue(Array.isArray(values) && values.length<=60);
   return values.map(row => {
     const result = {};
-    for (const lang of ['es','en']) {
+    for (const lang of ['en','es']) {
       requireValue(row?.[lang]);
       result[lang] = {name:text(row[lang].name, 120, true), value:text(row[lang].value, 350, true)};
+    }
+    if (row.de !== undefined) {
+      requireValue(row.de);
+      result.de = {name:text(row.de.name,120,true), value:text(row.de.value,350,true)};
+    } else {
+      const match = previous.find(old => old.en.name === result.en.name && old.en.value === result.en.value);
+      if (match?.de) result.de = match.de;
     }
     return result;
   });
@@ -123,7 +130,9 @@ export async function manage(request, env, id, ctx) {
   if (create) id=crypto.randomUUID();
   if (await db.prepare('SELECT id FROM equipment WHERE model_key=? AND id<>?').bind(modelKey,id).first()) fail(409,'duplicate');
   const locales={es:localize(draft.locales?.es),en:localize(draft.locales?.en)};
-  const features=specs(draft.specs);
+  if (draft.locales.de !== undefined) locales.de = localize(draft.locales.de);
+  else if (old?.locales.de) locales.de = old.locales.de;
+  const features=specs(draft.specs, old?.specs);
   const {images,uploads}=await imagesFor(form,draft.images,old,id);
   const record={id,model,locales,specs:features,images};
   const uploaded=[];

@@ -6,6 +6,7 @@ import Products from './Products.astro';
 import Hero from './Hero.astro';
 import { salesEmail } from '../lib/equipment';
 import type spanish from '../content/es.json';
+import { languageOptions } from '../content/languages.js';
 import '../styles/global.css';
 
 interface Props { page: typeof spanish }
@@ -21,8 +22,8 @@ const { about, advantages, contact } = page;
     <meta name="theme-color" content="#0d2b5a" />
     <title>{page.title}</title>
     <link rel="icon" href="/assets/stal-icon.png" />
-    <link rel="alternate" hreflang="es" href="/" />
-    <link rel="alternate" hreflang="en" href="/en/" />
+    {languageOptions.map(option => <link rel="alternate" hreflang={option.code} href={option.path} />)}
+    <link rel="alternate" hreflang="x-default" href="/" />
     <link rel="preload" as="font" type="font/woff" crossorigin href="/assets/fonts/montserrat-700.woff" />
     <script is:inline defer src="/main.js"></script>
     <script is:inline defer src="/showroom.js"></script>
@@ -32,6 +33,12 @@ const { about, advantages, contact } = page;
     <a href="#main" class="skip">{page.navigation.skip}</a>
     <Navigation lang={page.lang} text={page.navigation} />
     <main id="main">
+      <section id="home" class="brand-story" aria-labelledby="story-title">
+        <div class="wrap story-inner">
+          <div class="story-heading"><p class="eyebrow">{page.story.label}</p><h1 id="story-title">{page.story.title}</h1></div>
+          <div class="story-prose">{page.story.paragraphs.map(paragraph => <p>{paragraph}</p>)}</div>
+        </div>
+      </section>
       <Hero text={page.hero} />
       <Products catalog={page.catalog} />
       <section id="about" class="section company" aria-labelledby="about-title">
