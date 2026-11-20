@@ -1,5 +1,7 @@
 import { initialize, listEquipment, unpack } from './catalog.js';
 
+import { categories, defaultCategory } from '../src/content/categories.js';
+
 export class RequestError extends Error {
   constructor(status, code) { super(code); this.status = status; }
 }
@@ -132,9 +134,11 @@ export async function manage(request, env, id, ctx) {
   const locales={es:localize(draft.locales?.es),en:localize(draft.locales?.en)};
   if (draft.locales.de !== undefined) locales.de = localize(draft.locales.de);
   else if (old?.locales.de) locales.de = old.locales.de;
+  const category = draft.category ?? old?.category ?? defaultCategory({locales});
+  requireValue(typeof category === 'string' && Object.hasOwn(categories, category));
   const features=specs(draft.specs, old?.specs);
   const {images,uploads}=await imagesFor(form,draft.images,old,id);
-  const record={id,model,locales,specs:features,images};
+  const record={id,model,category,locales,specs:features,images};
   const uploaded=[];
   try {
     for (const {key,type,file} of uploads) {

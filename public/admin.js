@@ -107,6 +107,7 @@
     byId('editor-title').textContent=item?labels.formEdit:labels.formAdd;
     byId('save').textContent=item?labels.save:labels.create;
     byId('model').value=item?.model||'';
+    byId('category').value=item?.category||'';
     for (const field of form.querySelectorAll('[data-key]')) {
       const value=item?.locales[field.dataset.lang]?.[field.dataset.key];
       field.value=Array.isArray(value)?value.join('\n'):value||'';
@@ -151,7 +152,7 @@
       if(!p.file)return {url:p.url};
       body.append(p.upload,p.file);return {upload:p.upload};
     });
-    body.set('record',JSON.stringify({model:byId('model').value.trim(),locales,specs,images}));
+    body.set('record',JSON.stringify({model:byId('model').value.trim(),category:byId('category').value,locales,specs,images}));
     const existing=editing;
     setBusy(true);byId('save').textContent=labels.saving;
     try{

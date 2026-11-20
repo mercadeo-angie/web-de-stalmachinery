@@ -24,7 +24,8 @@ function accessPage(path, lang, signedIn) {
   return html(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · STAL</title><link rel="stylesheet" href="/admin.css"><main class="access"><img src="/stal-logo.png" width="120" alt="STAL"><h1>${title}</h1><a class="btn primary" target="_top" href="${link}">${label}</a></main></html>`,signedIn?403:401);
 }
 async function route(request,env,ctx) {
-  const path=new URL(request.url).pathname;
+  const url = new URL(request.url);
+  const path = url.pathname;
   const admin=owner(request,env);
   const api=path.match(/^\/api\/admin\/equipment(?:\/([a-z0-9-]{1,80}))?\/?$/);
   if (api) {
@@ -41,7 +42,7 @@ async function route(request,env,ctx) {
       const serialized = JSON.stringify(items).replaceAll('<','\\u003c');
       return html(shells['admin-'+lang].replace(/(<script[^>]*id="catalog-data"[^>]*>)\[\](<\/script>)/, (_, start, end) => start+serialized+end));
     }
-    return html(renderPublic(shells[lang],await listEquipment(env.DB),lang,admin));
+    return html(renderPublic(shells[lang],await listEquipment(env.DB),lang,admin,url.searchParams.get('category')));
   }
   if (/^\/media\/[a-z0-9-]+\/[a-f0-9-]+\.(jpg|png|webp)$/.test(path)) {
     const item=await env.BUCKET.get(path.slice(7));

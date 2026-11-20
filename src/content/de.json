@@ -1,7 +1,7 @@
 {
   "lang": "de",
   "title": "STAL Machinery | Baumaschinen für die Betonverarbeitung",
-  "description": "Maschinen von STAL für Transport, Förderung und Einbau von Beton. Lernen Sie die Marke kennen und fordern Sie ein Angebot für Ihr Bauvorhaben an.",
+  "description": "Betonpumpen, Fahrmischer und Radlader von STAL. Entdecken Sie die Maschinen nach Kategorie und fordern Sie ein Angebot an.",
   "navigation": {
     "skip": "Zum Inhalt", "label": "Hauptnavigation",
     "links": [{"id":"home","text":"Startseite"},{"id":"products","text":"Produkte"},{"id":"about","text":"Über uns"},{"id":"advantages","text":"Unsere Stärken"},{"id":"contact","text":"Kontakt"}],
@@ -12,12 +12,15 @@
     "title": "Vom Mischwerk bis zum Einbau.",
     "paragraphs": [
       "Die Geschichte von STAL Machinery beginnt bei den Menschen, die Beton einbauen. Vom Fahrmischer, der das Werk verlässt, bis zur Pumpe an der Einbaustelle brauchen sie Maschinen, auf die sie sich auch an langen Arbeitstagen verlassen können.",
-      "Unser Sortiment umfasst heute Fahrmischer, Autobetonpumpen mit Verteilermast und stationäre Betonpumpen. Auch nach der Übergabe begleiten wir unsere Kunden mit Beratung zum Einsatz ihrer Maschinen."
+      "Unser Sortiment umfasst heute Fahrmischer, Betonpumpen und Radlader. Auch nach der Übergabe begleiten wir unsere Kunden mit Beratung zum Einsatz ihrer Maschinen."
     ]
   },
   "hero": {"region":"Maschinen im Überblick","role":"Karussell","selector":"Maschine auswählen","pause":"Diashow anhalten","play":"Diashow fortsetzen","catalog":"Zum Katalog","quote":"Angebot anfordern"},
   "catalog": {
-    "label":"Produkte","title":"Maschinenkatalog","intro":"Maschinen für den Transport, die Förderung und den Einbau von Beton.",
+    "all": "Alle Maschinen",
+    "filterLabel": "Produktkategorien",
+    "livery": "Abbildung in STAL-Lackierung",
+    "label":"Produkte","title":"Maschinenkatalog","intro":"Wählen Sie eine Kategorie und vergleichen Sie Maschinen zum Pumpen, Transportieren oder Verladen.",
     "quote":"Angebot anfordern","subject":"Angebotsanfrage","body":"Sehr geehrtes STAL-Vertriebsteam,\n\nbitte senden Sie mir ein Angebot für folgende Maschine: {product}.\n\nUnternehmen: \nProjektstandort: \nAnforderungen auf der Baustelle: \n\nMit freundlichen Grüßen",
     "details":"Maschinendetails","photo":"Foto","empty":"Bitte wenden Sie sich für Informationen zur Maschinenverfügbarkeit an unseren Vertrieb.",
     "products":[

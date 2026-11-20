@@ -1,7 +1,7 @@
 {
   "lang": "es",
   "title": "STAL Machinery | Maquinaria para construcción",
-  "description": "Maquinaria STAL para el transporte, bombeo y colocación de concreto. Consulte los modelos y solicite una cotización a la división comercial.",
+  "description": "Bombas de concreto, camiones mezcladores y cargadores frontales STAL. Consulte los equipos por categoría y solicite una cotización.",
   "navigation": {
     "skip": "Ir al contenido",
     "label": "Navegación principal",
@@ -42,9 +42,12 @@
     "quote": "Solicitar cotización"
   },
   "catalog": {
+    "all": "Todos los equipos",
+    "filterLabel": "Categorías de productos",
+    "livery": "Recreación con imagen STAL",
     "label": "Productos",
     "title": "Catálogo de maquinaria",
-    "intro": "Equipos para el transporte, el bombeo y la colocación de concreto.",
+    "intro": "Seleccione una categoría para comparar equipos de bombeo, transporte o carga.",
     "quote": "Cotizar",
     "subject": "Solicitud de cotización",
     "body": "Estimado departamento de ventas de STAL Machinery,\n\nSolicito una cotización para el siguiente equipo: {product}.\n\nEmpresa: \nUbicación del proyecto: \nRequerimientos de la obra: \n\nAtentamente,",
@@ -142,7 +145,7 @@
     "title": "De la planta al vaciado.",
     "paragraphs": [
       "La historia de STAL Machinery parte de las necesidades de quienes trabajan el concreto. Desde que el camión mezclador sale de la planta hasta que la bomba entrega el concreto en el punto de vaciado, la cuadrilla depende de equipos que resistan largas jornadas en obra.",
-      "Hoy, nuestro portafolio reúne camiones mezcladores, bombas pluma y bombas estacionarias. Después de la entrega, seguimos acompañando a quienes operan cada equipo."
+      "Hoy, nuestro portafolio reúne camiones mezcladores, bombas de concreto y cargadores frontales. Después de la entrega, seguimos acompañando a quienes operan cada equipo."
     ]
   }
 }

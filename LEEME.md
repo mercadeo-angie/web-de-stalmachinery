@@ -6,7 +6,7 @@ La página de inicio presenta la historia de STAL en inglés (`/`), alemán (`/d
 
 ## Administrar el catálogo
 
-Abra `/admin/` en inglés, `/de/admin/` en alemán o `/es/admin/` en español e inicie sesión con la cuenta propietaria configurada para STAL. Desde el inventario puede buscar un modelo, agregar equipos, editar sus textos y características en los tres idiomas, gestionar su galería y eliminar registros. La primera imagen es la portada. Los cambios guardados se reflejan al volver a abrir o actualizar el catálogo. Las acciones de eliminación requieren confirmación.
+Abra `/admin/` en inglés, `/de/admin/` en alemán o `/es/admin/` en español e inicie sesión con la cuenta propietaria configurada para STAL. Desde el inventario puede buscar un modelo, agregar equipos, asignarlos a una categoría, editar sus textos y características en los tres idiomas, gestionar su galería y eliminar registros. La primera imagen es la portada. Los cambios guardados se reflejan al volver a abrir o actualizar el catálogo. Las acciones de eliminación requieren confirmación.
 
 ## Desarrollo local
 
@@ -30,7 +30,7 @@ node scripts/test-catalog.mjs
 
 - `src/components/Admin.astro`, `src/content/admin.js`, `public/admin.js` y `public/admin.css` definen el panel y sus tres idiomas.
 - `worker/manage.js` valida las operaciones y guarda los registros y las imágenes. `worker/render.js` presenta el catálogo en la web.
-- `src/content/en.json`, `src/content/de.json` y `src/content/es.json` contienen el contenido institucional y los textos iniciales de los tres equipos originales. El panel es la fuente de los cambios posteriores.
+- `src/content/en.json`, `src/content/de.json` y `src/content/es.json` contienen el contenido institucional y los textos iniciales de los tres equipos de concreto. Las categorías están en `src/content/categories.js` y los cargadores frontales en `worker/loaders.js`. El panel es la fuente de los cambios posteriores.
 - `src/lib/equipment.ts` contiene el correo de cotizaciones. `db/schema.ts` y `drizzle/` definen el esquema persistente y sus migraciones.
 - `public/assets/` contiene fotografías iniciales, fuentes y recursos de marca.
 

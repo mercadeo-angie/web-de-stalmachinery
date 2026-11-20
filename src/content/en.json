@@ -1,7 +1,7 @@
 {
   "lang": "en",
   "title": "STAL Machinery | Construction Equipment",
-  "description": "STAL machinery for transporting, pumping and placing concrete. Explore the equipment range and request a quotation from our sales department.",
+  "description": "STAL concrete pumps, mixer trucks and wheel loaders. Explore equipment by category and request a quotation.",
   "navigation": {
     "skip": "Skip to content",
     "label": "Main navigation",
@@ -42,9 +42,12 @@
     "quote": "Request a quote"
   },
   "catalog": {
+    "all": "All equipment",
+    "filterLabel": "Product categories",
+    "livery": "STAL livery illustration",
     "label": "Products",
     "title": "Equipment catalog",
-    "intro": "Machinery for concrete transport, pumping and placement.",
+    "intro": "Select a category to compare equipment for pumping, transport or loading.",
     "quote": "Request a quote",
     "subject": "Quotation request",
     "body": "Dear STAL Machinery Sales Department,\n\nPlease provide a quotation for the following equipment: {product}.\n\nCompany: \nProject location: \nProject requirements: \n\nKind regards,",
@@ -142,7 +145,7 @@
     "title": "From plant to pour.",
     "paragraphs": [
       "The story of STAL Machinery begins with the needs of the crews who place concrete. From the mixer that leaves the plant to the pump at the far end of a pour, they depend on machinery that can withstand long days on site.",
-      "Today, our range brings together mixer trucks, truck-mounted boom pumps and stationary pumps. Our work continues after delivery, with guidance for the people who operate them."
+      "Today, our range brings together mixer trucks, concrete pumps and wheel loaders. Our work continues after delivery, with guidance for the people who operate them."
     ]
   }
 }

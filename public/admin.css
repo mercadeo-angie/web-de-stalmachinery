@@ -11,3 +11,5 @@ dialog{width:min(970px,94vw);max-height:92dvh;border:1px solid #c0cbd6;border-ra
 @media(min-width:900px){.language-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:899px){.language-cols{grid-template-columns:1fr}}
 @media(max-width:460px){.identity span{display:none}}
+
+.category-field{margin-top:1rem}.category-field select{font:inherit;color:var(--ink);border:1px solid #b7c5d4;border-radius:3px;padding:.58rem 2rem .58rem .65rem;background-color:white;background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px;background-repeat:no-repeat;appearance:none}.category-field select:focus-visible{outline:3px solid #5896d6;outline-offset:2px}

@@ -2,6 +2,7 @@ const menu = document.querySelector('.menu');
 const nav = document.querySelector('#nav');
 const header = document.querySelector('header');
 const languageLinks = document.querySelectorAll('[data-lang-link]');
+const selectedCategory = document.querySelector('.catalog-filter[aria-current="true"]');
 const sections = Array.from(document.querySelectorAll('main section[id]'));
 
 function setMenu(open) {
@@ -35,7 +36,9 @@ function updateNavigation() {
     else link.removeAttribute('aria-current');
   }
   for (const link of languageLinks) {
-    link.hash = current.id === 'home' ? '' : current.id;
+    link.search = selectedCategory?.search || '';
+    if (current.id === 'home') link.hash = selectedCategory?.search ? 'products' : '';
+    else link.hash = current.id;
   }
 }
 let queued = false;
