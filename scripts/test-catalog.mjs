@@ -66,7 +66,19 @@ try {
     }
   }
   assert.deepEqual(idsOnPage(await (await get('/?category=mixers')).text()),['m-16']);
-  assert.deepEqual(idsOnPage(await (await get('/?category=pumps')).text()),['p38x-5rz','sp60-13-118rs','sp80-16-176rs']);
+  assert.deepEqual(idsOnPage(await (await get('/?category=pumps')).text()),['p38x-5rz','sp60-13-132rs','sp80-16-176rs']);
+  const sp60 = initial.find(item => item.model === 'SP60.13.132RS');
+  assert.deepEqual(sp60.images, []);
+  assert.equal(sp60.specs.length, 30);
+  for (const [lang,path] of [['en','/'],['de','/de/'],['es','/es/']]) {
+    const page = await (await get(path+'?category=pumps')).text();
+    const card = page.match(/<article class="product" id="sp60-13-132rs"[^>]*>([\s\S]*?)<\/article>/)[1];
+    for (const spec of sp60.specs) {
+      assert.ok(card.includes(spec[lang].name) && card.includes(spec[lang].value));
+    }
+    assert.ok(card.includes('mailto:sales@stalmachinery.com?subject=') && card.includes('STAL%20SP60.13.132RS'));
+    assert.ok(!page.includes('118RS') && !page.includes('sp60-13-118rs.jpg'));
+  }
   const pump = initial.find(item => item.model === 'SP80.16.176RS');
   assert.equal(pump.category,'pumps');
   assert.equal(pump.specs.length,21);
@@ -118,7 +130,30 @@ try {
   await check(await remove(updated),200);
   assert.equal((await items()).length,6);
   await check(await get(url),404);
+  // Upgrade a previously edited 118RS record as it exists in an installed catalog.
+  const db = await mf.getD1Database('DB');
+  const legacy = structuredClone(sp60);
+  legacy.id = 'sp60-13-118rs';
+  legacy.model = 'SP60.13.118RS';
+  legacy.locales.en.summary = 'Custom copy for STAL SP60.13.118RS.';
+  legacy.images = [{url:'/assets/equipment/sp60-13-118rs.jpg'}, {url:'/media/sp60-13-118rs/abc.jpg'}];
+  legacy.specs = [{en:{name:'Dealer note',value:'Local configuration'},es:{name:'Nota',value:'Configuración local'}}];
+  delete legacy.revision;
+  await db.batch([
+    db.prepare('DELETE FROM catalog_state WHERE key=?').bind('sp60-132-v1'),
+    db.prepare('UPDATE equipment SET id=?, model_key=?, document=?, revision=4 WHERE id=?')
+      .bind(legacy.id, legacy.model.toLowerCase(), JSON.stringify(legacy), sp60.id),
+  ]);
+  const upgraded = (await items()).find(item => item.id === sp60.id);
+  assert.equal(upgraded.model,'SP60.13.132RS');
+  assert.equal(upgraded.revision,5);
+  assert.equal(upgraded.locales.en.summary,'Custom copy for STAL SP60.13.132RS.');
+  assert.deepEqual(upgraded.images,[legacy.images[1]]);
+  assert.equal(upgraded.specs[0].en.value,'60 m³/h');
+  assert.deepEqual(upgraded.specs.at(-1),legacy.specs[0]);
+  assert.equal((await items()).filter(item => item.model.startsWith('SP60')).length,1);
   for(const item of await items())await check(await remove(item),200);
+  await db.prepare('DELETE FROM catalog_state WHERE key=?').bind('sp60-132-v1').run();
   assert.deepEqual(await items(),[]);
   assert.match(await (await get('/')).text(),/Please contact sales/);
   assert.match(await (await get('/es/')).text(),/Consulte con ventas/);

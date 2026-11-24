@@ -5,6 +5,10 @@ const languageLinks = document.querySelectorAll('[data-lang-link]');
 const selectedCategory = document.querySelector('.catalog-filter[aria-current="true"]');
 const sections = Array.from(document.querySelectorAll('main section[id]'));
 
+if (location.hash === '#sp60-13-118rs' && document.getElementById('sp60-13-132rs')) {
+  location.replace('#sp60-13-132rs');
+}
+
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? menu.dataset.close : menu.dataset.open);

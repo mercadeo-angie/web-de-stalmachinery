@@ -6,9 +6,10 @@ import de from '../src/content/de.json' with { type: 'json' };
 import { categories, defaultCategory } from '../src/content/categories.js';
 import { loaders } from './loaders.js';
 import { sp80 } from './sp80.js';
+import { sp60Id, sp60Model, sp60Specs, correctSp60 } from './sp60.js';
 
 export const languages = { en, de, es };
-const knownModels = ['P38X-5RZ', 'M-16', 'SP60.13.118RS'];
+const knownModels = ['P38X-5RZ', 'M-16', sp60Model];
 const configurations = [
   ['Camión con pluma articulada', 'Truck with articulated boom', 'Lkw mit Gelenkmast'],
   ['Camión con tambor mezclador', 'Truck with mixer drum', 'Lkw mit Mischtrommel'],
@@ -22,8 +23,9 @@ const concrete = es.catalog.products.map((p, i) => {
   }
   return {
     id: p.id, model: knownModels[i], category: defaultCategory({ locales }), locales,
-    images: [{ url: '/assets/equipment/' + p.id + '.jpg' }],
-    specs: [{es: {name: 'Configuración', value: configurations[i][0]},
+    images: p.id === sp60Id ? [] : [{ url: '/assets/equipment/' + p.id + '.jpg' }],
+    specs: [...(p.id === sp60Id ? sp60Specs : []),
+            {es: {name: 'Configuración', value: configurations[i][0]},
              en: {name: 'Configuration', value: configurations[i][1]},
              de: {name: 'Ausführung', value: configurations[i][2]}}],
   };
@@ -45,12 +47,14 @@ function addRelease(db, key, records) {
 }
 
 export async function initialize(db) {
-  const latest = 'sp80-v1';
+  const latest = 'sp60-132-v1';
   if (await db.prepare('SELECT key FROM catalog_state WHERE key=?').bind(latest).first()) return;
   await db.batch([
     ...addRelease(db, 'initial-v1', concrete),
     ...addRelease(db, 'wheel-loaders-v1', loaders),
-    ...addRelease(db, latest, [sp80]),
+    ...addRelease(db, 'sp80-v1', [sp80]),
+    correctSp60(db),
+    db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind(latest),
   ]);
 }
 
