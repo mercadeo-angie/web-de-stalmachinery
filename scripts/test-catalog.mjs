@@ -28,16 +28,16 @@ try {
   await check(await get('/admin/'),401);
   await check(await get('/en/admin/',{...owner,'oai-authenticated-user-email':'viewer@example.test'}),403);
   await check(await get(api),403);
-  const initial=await items();assert.equal(initial.length,5);
+  const initial=await items();assert.equal(initial.length,6);
   const admin=await (await check(await get('/admin/',owner),200)).text();
-  assert.equal(JSON.parse(admin.match(/id="catalog-data">(.*?)<\/script>/)[1]).length,5);
+  assert.equal(JSON.parse(admin.match(/id="catalog-data">(.*?)<\/script>/)[1]).length,6);
   for (const [code, path, story] of [['en','/','Our story'],['de','/de/','Unsere Geschichte'],['es','/es/','Nuestra historia']]) {
     const home = await (await check(await get(path),200)).text();
     assert.ok(home.includes('<html lang="'+code+'"'));
     assert.ok(home.indexOf(story) >= 0 && home.indexOf(story) < home.indexOf('data-slide'));
     assert.deepEqual([...home.matchAll(/<a [^>]*?hreflang="(en|de|es)"[^>]*?data-lang-link/g)].map(match => match[1]),['en','de','es']);
     assert.ok(home.includes('mailto:sales@stalmachinery.com'));
-    assert.equal((home.match(/class="product" id=/g) || []).length,5);
+    assert.equal((home.match(/class="product" id=/g) || []).length,6);
     const panel = await (await check(await get(path+'admin/',owner),200)).text();
     assert.ok(panel.includes('<html lang="'+code+'"'));
     assert.deepEqual([...panel.matchAll(/data-locale="([a-z]+)"/g)].map(m => m[1]),['en','de','es']);
@@ -66,7 +66,28 @@ try {
     }
   }
   assert.deepEqual(idsOnPage(await (await get('/?category=mixers')).text()),['m-16']);
-  assert.deepEqual(idsOnPage(await (await get('/?category=pumps')).text()),['p38x-5rz','sp60-13-118rs']);
+  assert.deepEqual(idsOnPage(await (await get('/?category=pumps')).text()),['p38x-5rz','sp60-13-118rs','sp80-16-176rs']);
+  const pump = initial.find(item => item.model === 'SP80.16.176RS');
+  assert.equal(pump.category,'pumps');
+  assert.equal(pump.specs.length,21);
+  assert.deepEqual(pump.images,[]);
+  for (const [code,path] of [['en','/'],['de','/de/'],['es','/es/']]) {
+    const page = await (await get(path+'?category=pumps')).text();
+    const card = page.match(/<article class="product" id="sp80-16-176rs"[^>]*>([\s\S]*?)<\/article>/)[1];
+    for (const field of pump.specs) {
+      assert.ok(card.includes(field[code].name));
+      assert.ok(card.includes(field[code].value));
+    }
+    assert.ok(!page.includes('src="undefined"'));
+    assert.ok(!page.includes('id="slide-sp80-16-176rs"'));
+    assert.ok(card.includes('STAL%20SP80.16.176RS'));
+  }
+  const savedPump = (await (await check(await save(draft(pump),{},pump),200)).json()).item;
+  assert.equal(savedPump.specs.length,21);
+  const withPhoto=draft(savedPump);
+  withPhoto.images=[{upload:'file-new'}];
+  await check(await save(withPhoto,{'file-new':image},savedPump),200);
+  assert.ok((await (await get('/')).text()).includes('id="slide-sp80-16-176rs"'));
   for(const model of initial.filter(item=>item.category==='wheel-loaders')){
     const photo=await check(await get(model.images[0].url),200);
     assert.equal(photo.headers.get('content-type'),'image/jpeg');
@@ -95,12 +116,12 @@ try {
   await check(await remove(updated,{}),403);
   await check(await mf.dispatchFetch(origin+api+'/'+updated.id,{method:'DELETE',headers:{...owner,origin:'https://other.test','if-match':'"2"'}}),403);
   await check(await remove(updated),200);
-  assert.equal((await items()).length,5);
+  assert.equal((await items()).length,6);
   await check(await get(url),404);
   for(const item of await items())await check(await remove(item),200);
   assert.deepEqual(await items(),[]);
   assert.match(await (await get('/')).text(),/Please contact sales/);
   assert.match(await (await get('/es/')).text(),/Consulte con ventas/);
   assert.match(await (await get('/de/')).text(),/Maschinenverfügbarkeit/);
-  console.log('Passed: EN/DE/ES routes, navigation, brand story, legacy translations, trilingual catalog, access restrictions, five products, category filter and reassignment, loader photographs and specifications, create, read, image upload and removal, specs, duplicate, revision conflicts, delete, and persistent empty inventory.');
+  console.log('Passed: EN/DE/ES routes, navigation, brand story, legacy translations, trilingual catalog, access restrictions, six products, category filter and reassignment, loader photographs and specifications, create, read, image upload and removal, specs, duplicate, revision conflicts, delete, and persistent empty inventory.');
 }finally{await mf.dispose();}

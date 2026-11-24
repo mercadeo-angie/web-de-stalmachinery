@@ -71,7 +71,7 @@ async function fileInfo(file) {
   fail(415,'invalid_image');
 }
 async function imagesFor(form, entries, previous, id) {
-  requireValue(Array.isArray(entries) && entries.length>=1 && entries.length<=8,'images');
+  requireValue(Array.isArray(entries) && (entries.length>0 || previous?.images.length===0) && entries.length<=8,'images');
   const allowed = new Set(previous?.images.map(i=>i.url) || []);
   const used = new Set();
   const uploads = [], images = [];

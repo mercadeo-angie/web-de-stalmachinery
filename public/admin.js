@@ -40,7 +40,7 @@
     rows.replaceChildren();
     for (const item of filtered) {
       const row=node('tr'), cell=node('td'), product=node('div','row-product');
-      const image=node('img','thumb'); image.alt=''; image.src=item.images[0].url;
+      const image=node('img','thumb'); image.alt=''; image.src=item.images[0]?.url || '/stal-logo.png';
       const title=node('div');title.append(node('strong','',item.model),node('small','',activeCopy(item).name));
       product.append(image,title);cell.append(product);
       const actionCell=node('td'), actions=node('div','row-actions');
@@ -139,7 +139,7 @@
   form.addEventListener('submit',async event=>{
     event.preventDefault();if(busy)return;
     const errorBox=byId('form-error');errorBox.textContent='';
-    if(!photos.length){errorBox.textContent=message('images');return;}
+    if(!photos.length && editing?.images.length!==0){errorBox.textContent=message('images');return;}
     const body=new FormData();
     const locales=Object.fromEntries(languageCodes.map(code=>[code,{}]));
     for(const field of form.querySelectorAll('[data-key]')) locales[field.dataset.lang][field.dataset.key]=field.value.trim();

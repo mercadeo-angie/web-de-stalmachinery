@@ -5,6 +5,7 @@ import de from '../src/content/de.json' with { type: 'json' };
 
 import { categories, defaultCategory } from '../src/content/categories.js';
 import { loaders } from './loaders.js';
+import { sp80 } from './sp80.js';
 
 export const languages = { en, de, es };
 const knownModels = ['P38X-5RZ', 'M-16', 'SP60.13.118RS'];
@@ -28,7 +29,7 @@ const concrete = es.catalog.products.map((p, i) => {
   };
 });
 
-const seed = [...concrete, ...loaders];
+const seed = [...concrete, ...loaders, sp80];
 
 // Apply each release once. Keep the catalog order, edits and intentional deletions.
 function addRelease(db, key, records) {
@@ -44,9 +45,13 @@ function addRelease(db, key, records) {
 }
 
 export async function initialize(db) {
-  const latest = 'wheel-loaders-v1';
+  const latest = 'sp80-v1';
   if (await db.prepare('SELECT key FROM catalog_state WHERE key=?').bind(latest).first()) return;
-  await db.batch([...addRelease(db, 'initial-v1', concrete), ...addRelease(db, latest, loaders)]);
+  await db.batch([
+    ...addRelease(db, 'initial-v1', concrete),
+    ...addRelease(db, 'wheel-loaders-v1', loaders),
+    ...addRelease(db, latest, [sp80]),
+  ]);
 }
 
 export function unpack(row) {

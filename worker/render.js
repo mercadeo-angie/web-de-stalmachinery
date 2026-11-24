@@ -42,9 +42,14 @@ function card(p, catalog) {
   const gallery = p.images.slice(1).map((url,i) => `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" loading="lazy" alt="${p.model} · ${catalog.photo} ${i+2}"></a>`).join('');
   const isRendering = ['/assets/equipment/xg936n.jpg', '/assets/equipment/xg955n.jpg'].includes(p.images[0]);
   const caption = isRendering ? `<figcaption>${catalog.livery}</figcaption>` : '';
+  const firstSpec = p.specs[0];
+  const cover = p.images.length
+    ? `<figure class="product-figure"><div class="product-photo"><img src="${p.images[0]}" alt="${p.alt}" lang="${p.copyLang}" loading="lazy" decoding="async"></div>${caption}</figure>`
+    : `<div class="spec-cover"><img src="/stal-logo.png" alt="STAL" width="94">
+        ${firstSpec ? `<dl lang="${firstSpec.lang}"><dt>${firstSpec.name}</dt><dd>${firstSpec.value}</dd></dl>` : ''}</div>`;
   const details = specs || gallery ? `<details class="equipment-details"><summary>${catalog.details}</summary>${specs ? '<dl>'+specs+'</dl>' : ''}${gallery ? '<div class="photo-gallery">'+gallery+'</div>' : ''}</details>` : '';
   return `<article class="product" id="${p.id}" aria-labelledby="title-${p.id}">
-    <figure class="product-figure"><div class="product-photo"><img src="${p.images[0]}" alt="${p.alt}" lang="${p.copyLang}" loading="lazy" decoding="async"></div>${caption}</figure>
+    ${cover}
     <div class="product-text"><p class="product-type" lang="${p.copyLang}">${p.name}</p><h4 id="title-${p.id}">${p.model}</h4>
       <p class="product-summary" lang="${p.copyLang}">${p.summary}</p>${details}
       <a class="button quote" href="${p.quote}" aria-label="${quoteLabel} · ${p.model}">${envelope}${quoteLabel}</a>
@@ -71,9 +76,10 @@ function groupedCatalog(items, lang, catalog, selected) {
 export function renderPublic(shell, records, lang, admin, selected) {
   const { hero, catalog } = languages[lang];
   const items = records.map(r => equipmentView(r, lang, catalog));
+  const featured = items.filter(item => item.images.length);
   const adminLink = admin ? `<a href="${sitePath(lang)}admin/">${adminText[lang].admin}</a>` : '';
-  return shell.replace('<catalog-slides></catalog-slides>', () => items.length ? items.map((p,i)=>slide(p,i,hero)).join('') : '')
-    .replace('<catalog-tabs></catalog-tabs>', () => items.map(tab).join(''))
+  return shell.replace('<catalog-slides></catalog-slides>', () => featured.map((p,i)=>slide(p,i,hero)).join(''))
+    .replace('<catalog-tabs></catalog-tabs>', () => featured.map(tab).join(''))
     .replace('<catalog-cards></catalog-cards>', () => groupedCatalog(items, lang, catalog, selected))
     .replace('<admin-access></admin-access>', () => adminLink);
 }

@@ -227,3 +227,9 @@ dd { color: var(--muted); }
 .product-figure figcaption { position:absolute; bottom:0; right:0; background:#f8fafbe8; color:#425569; padding:.13rem .45rem; font-size:.75rem; }
 @media(max-width:880px){.catalog-family {grid-template-columns:1fr;row-gap:1.2rem;}}
 @media(max-width:620px){.catalog-family .product-grid {grid-template-columns:1fr;}.catalog-filters a{font-size:.9rem;padding:.55rem .75rem;}}
+
+.spec-cover { aspect-ratio:1.83; background:#eef2f6; padding:clamp(1rem,2.3vw,2rem); display:flex; flex-direction:column; justify-content:space-between; gap:.8rem; }
+.spec-cover img { width:clamp(68px,7vw,92px); height:auto; mix-blend-mode:multiply; }
+.spec-cover dl { margin:0; border:0; }
+.spec-cover dt { color:#475971; font:500 .9rem/1.35 Poppins,sans-serif; }
+.spec-cover dd { color:var(--navy); font:600 clamp(1.75rem,2.8vw,3rem)/1.15 Montserrat,sans-serif; margin-top:.25rem; }
