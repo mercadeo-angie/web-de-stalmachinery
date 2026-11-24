@@ -92,6 +92,11 @@
   });
   function addSpec(spec={}) {
     const row=node('div','spec-row'), fields=node('div','spec-fields');
+    if (editing?.specs.some(field => field.section)) {
+      const group=byId('spec-section').content.cloneNode(true);
+      group.querySelector('select').value=spec.section || '';
+      fields.append(group);
+    }
     for (const code of languageCodes) {
       for (const key of ['name','value']) {
         const label=node('label','',(key==='name'?labels.specName:labels.specValue)+' · '+code.toUpperCase());
@@ -145,6 +150,8 @@
     for(const field of form.querySelectorAll('[data-key]')) locales[field.dataset.lang][field.dataset.key]=field.value.trim();
     const specs=Array.from(byId('specs').children,row=>{
       const spec=Object.fromEntries(languageCodes.map(code=>[code,{}]));
+      const group=row.querySelector('select');
+      if (group) spec.section=group.value;
       for(const field of row.querySelectorAll('input')) spec[field.dataset.lang][field.dataset.field]=field.value.trim();
       return spec;
     });

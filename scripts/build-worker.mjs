@@ -10,7 +10,7 @@ const pages={
   'de/index.html':'de', 'de/admin/index.html':'admin-de',
   'es/index.html':'es', 'es/admin/index.html':'admin-es'
 };
-const types={'.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff':'font/woff','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml'};
+const types={'.pdf':'application/pdf','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff':'font/woff','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml'};
 for (const file of files) {
   const filename=path.join(file.parentPath,file.name);
   const relative=path.relative(base,filename).split(path.sep).join('/');

@@ -1,6 +1,7 @@
 import { initialize, listEquipment, unpack } from './catalog.js';
 
 import { categories, defaultCategory } from '../src/content/categories.js';
+import { specSections } from '../src/content/spec-sections.js';
 
 export class RequestError extends Error {
   constructor(status, code) { super(code); this.status = status; }
@@ -32,6 +33,12 @@ function specs(values, previous = []) {
     for (const lang of ['en','es']) {
       requireValue(row?.[lang]);
       result[lang] = {name:text(row[lang].name, 120, true), value:text(row[lang].value, 350, true)};
+    }
+    const original = previous.find(old => old.en.name === result.en.name);
+    const section = row.section ?? original?.section;
+    if (section) {
+      requireValue(typeof section === 'string' && Object.hasOwn(specSections, section));
+      result.section = section;
     }
     if (row.de !== undefined) {
       requireValue(row.de);

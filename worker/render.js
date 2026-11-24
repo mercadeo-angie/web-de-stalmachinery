@@ -1,5 +1,6 @@
 import { languages } from './catalog.js';
 import { categories } from '../src/content/categories.js';
+import { specSections, ungrouped } from '../src/content/spec-sections.js';
 import { sitePath } from '../src/content/languages.js';
 import { adminText } from '../src/content/admin.js';
 import { salesEmail } from '../src/lib/equipment.ts';
@@ -20,7 +21,7 @@ function equipmentView(record, lang, catalog) {
     images: record.images.map(image => escape(image.url)),
     specs: record.specs.map(spec => {
       const code = spec[lang] ? lang : 'en';
-      return { lang: code, name: escape(spec[code].name), value: escape(spec[code].value) };
+      return { lang: code, section: spec.section, name: escape(spec[code].name), value: escape(spec[code].value) };
     }),
     quote: escape('mailto:' + salesEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)),
   };
@@ -36,9 +37,26 @@ function slide(p, i, hero) {
 function tab(p, i) {
   return `<button type="button" role="tab" id="select-${p.id}" aria-controls="slide-${p.id}" aria-selected="${i===0}" tabindex="${i ? -1 : 0}" class="model-tab"><span class="tab-type" lang="${p.copyLang}">${p.type}</span><span class="tab-code">${p.model}</span></button>`;
 }
-function card(p, catalog) {
+function specificationList(specs, lang) {
+  const groups = new Map();
+  for (const s of specs) {
+    const title = specSections[s.section]?.[lang] || '';
+    if (!groups.has(title)) groups.set(title, []);
+    groups.get(title).push(`<div lang="${s.lang}"><dt>${s.name}</dt><dd>${s.value}</dd></div>`);
+  }
+  return Array.from(groups, ([name, rows]) => {
+    const title = name || (groups.size > 1 ? ungrouped[lang] : '');
+    return (title ? `<h5>${title}</h5>` : '') + '<dl>' + rows.join('') + '</dl>';
+  }).join('');
+}
+function card(p, catalog, lang) {
   const quoteLabel = catalog.quote;
-  const specs = p.specs.map(s => `<div lang="${s.lang}"><dt>${s.name}</dt><dd>${s.value}</dd></div>`).join('');
+  const manual = {
+    en: ['Technical data sheet (PDF)',1], de: ['Technisches Datenblatt (PDF)',3], es: ['Ficha técnica (PDF)',5],
+  }[lang];
+  const sheetLink = p.id === 'p38x-5rz' && p.model === 'P38X-5RZ'
+    ? `<a class="manual-link" href="/assets/equipment/p38x-5rz.pdf#page=${manual[1]}">${manual[0]}</a>` : '';
+  const specs = specificationList(p.specs, lang);
   const gallery = p.images.slice(1).map((url,i) => `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" loading="lazy" alt="${p.model} · ${catalog.photo} ${i+2}"></a>`).join('');
   const isRendering = ['/assets/equipment/xg936n.jpg', '/assets/equipment/xg955n.jpg'].includes(p.images[0]);
   const caption = isRendering ? `<figcaption>${catalog.livery}</figcaption>` : '';
@@ -47,7 +65,7 @@ function card(p, catalog) {
     ? `<figure class="product-figure"><div class="product-photo"><img src="${p.images[0]}" alt="${p.alt}" lang="${p.copyLang}" loading="lazy" decoding="async"></div>${caption}</figure>`
     : `<div class="spec-cover"><img src="/stal-logo.png" alt="STAL" width="94">
         ${firstSpec ? `<dl lang="${firstSpec.lang}"><dt>${firstSpec.name}</dt><dd>${firstSpec.value}</dd></dl>` : ''}</div>`;
-  const details = specs || gallery ? `<details class="equipment-details"><summary>${catalog.details}</summary>${specs ? '<dl>'+specs+'</dl>' : ''}${gallery ? '<div class="photo-gallery">'+gallery+'</div>' : ''}</details>` : '';
+  const details = specs || gallery || sheetLink ? `<details class="equipment-details"><summary>${catalog.details}</summary>${sheetLink}${specs}${gallery ? '<div class="photo-gallery">'+gallery+'</div>' : ''}</details>` : '';
   return `<article class="product" id="${p.id}" aria-labelledby="title-${p.id}">
     ${cover}
     <div class="product-text"><p class="product-type" lang="${p.copyLang}">${p.name}</p><h4 id="title-${p.id}">${p.model}</h4>
@@ -68,7 +86,7 @@ function groupedCatalog(items, lang, catalog, selected) {
   const sections = groups.filter(group => !active || group.key === active).map(group =>
     `<section class="catalog-family" aria-labelledby="family-${group.key}">
       <h3 id="family-${group.key}" class="family-title">${group.label}</h3>
-      <div class="product-grid grid">${group.items.map(item=>card(item,catalog)).join('')}</div></section>`
+      <div class="product-grid grid">${group.items.map(item=>card(item,catalog,lang)).join('')}</div></section>`
   ).join('');
   return `<nav class="catalog-filters" aria-label="${catalog.filterLabel}">${filters}</nav>${sections}`;
 }

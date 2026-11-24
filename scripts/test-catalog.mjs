@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { unpack } from '../worker/catalog.js';
+import { specSections } from '../src/content/spec-sections.js';
+import { pumpTruckSpecs } from '../worker/pump-truck-38.js';
 import { localRuntime } from './local-runtime.mjs';
 
 const mf=await localRuntime();
@@ -48,11 +50,11 @@ try {
   const old = structuredClone(initial[0]);
   delete old.category;
   delete old.locales.de;
-  delete old.specs[0].de;
+  delete old.specs.find(s=>s.en.name==='Configuration').de;
   const migrated = unpack({document:JSON.stringify(old),revision:7});
   assert.equal(migrated.category,'pumps');
   assert.equal(migrated.locales.de.name,'Autobetonpumpe mit Verteilermast');
-  assert.equal(migrated.specs[0].de.name,'Ausführung');
+  assert.equal(migrated.specs.find(s=>s.en.name==='Configuration').de.name,'Ausführung');
   old.locales.en.summary='Revised original';
   assert.equal(unpack({document:JSON.stringify(old),revision:7}).locales.de,undefined);
   const idsOnPage = html => [...html.matchAll(/class="product" id="([^"]+)"/g)].map(match => match[1]);
@@ -68,6 +70,30 @@ try {
   assert.deepEqual(idsOnPage(await (await get('/?category=mixers')).text()),['m-16']);
   assert.deepEqual(idsOnPage(await (await get('/?category=pumps')).text()),['p38x-5rz','sp60-13-132rs','sp80-16-176rs']);
   const sp60 = initial.find(item => item.model === 'SP60.13.132RS');
+  const truck = initial.find(s=>s.model==='P38X-5RZ');
+  assert.deepEqual(truck.specs.filter(s=>s.section),pumpTruckSpecs);
+  assert.equal(truck.specs.filter(s => s.section).length,36);
+  assert.equal(truck.specs.find(s=>s.en.name==='Maximum vertical boom reach').en.value,'38 m');
+  assert.equal(truck.specs.find(s=>s.en.name==='Number of boom sections').en.value,'5');
+  assert.equal(truck.specs.find(s=>s.en.name==='Hydraulic system working pressure').en.value,'31.5 (Pa in manual, unit unconfirmed)');
+  assert.equal(truck.specs.find(s=>s.en.name==='Maximum concrete outlet pressure').en.value,'6.25 (Pa in manual, unit unconfirmed)');
+  assert.equal(truck.specs.find(s=>s.en.name==='Maximum theoretical concrete output'),undefined);
+  for (const [lang, path] of [['en','/'],['de','/de/'],['es','/es/']]) {
+    const page = await (await get(path+'?category=pumps')).text();
+    const card = page.split('class="product" id="'+truck.id+'"')[1].split('</article>')[0];
+    for (const section of new Set(pumpTruckSpecs.map(s=>s.section))) assert.ok(card.includes('<h5>'+specSections[section][lang]+'</h5>'));
+    assert.ok(!card.includes('8452 mm') && !card.includes('MPa') && !card.includes('Rexroth'));
+    assert.ok(card.includes('/assets/equipment/p38x-5rz.pdf#page='+({en:1,de:3,es:5}[lang])));
+    for (const spec of truck.specs.filter(s=>s.section)) {
+      assert.ok(card.includes(spec[lang].name) && card.includes(spec[lang].value));
+    }
+    assert.ok(card.includes('mailto:sales@stalmachinery.com') && card.includes(encodeURIComponent(truck.model)));
+  }
+  const editedTruck = (await (await check(await save(draft(truck),{},truck),200)).json()).item;
+  const manual = await check(await get('/assets/equipment/p38x-5rz.pdf'),200);
+  assert.equal(manual.headers.get('content-type'),'application/pdf');
+  assert.deepEqual(Buffer.from(await manual.arrayBuffer()),await readFile('public/assets/equipment/p38x-5rz.pdf'));
+  assert.deepEqual(editedTruck.specs,truck.specs);
   assert.deepEqual(sp60.images, []);
   assert.equal(sp60.specs.length, 30);
   for (const [lang,path] of [['en','/'],['de','/de/'],['es','/es/']]) {
@@ -140,7 +166,7 @@ try {
   legacy.specs = [{en:{name:'Dealer note',value:'Local configuration'},es:{name:'Nota',value:'Configuración local'}}];
   delete legacy.revision;
   await db.batch([
-    db.prepare('DELETE FROM catalog_state WHERE key=?').bind('sp60-132-v1'),
+    db.prepare('DELETE FROM catalog_state WHERE key IN (?,?)').bind('sp60-132-v1','p38x-five-section-manual-v1'),
     db.prepare('UPDATE equipment SET id=?, model_key=?, document=?, revision=4 WHERE id=?')
       .bind(legacy.id, legacy.model.toLowerCase(), JSON.stringify(legacy), sp60.id),
   ]);
@@ -153,7 +179,7 @@ try {
   assert.deepEqual(upgraded.specs.at(-1),legacy.specs[0]);
   assert.equal((await items()).filter(item => item.model.startsWith('SP60')).length,1);
   for(const item of await items())await check(await remove(item),200);
-  await db.prepare('DELETE FROM catalog_state WHERE key=?').bind('sp60-132-v1').run();
+  await db.prepare('DELETE FROM catalog_state WHERE key IN (?,?)').bind('sp60-132-v1','p38x-five-section-manual-v1').run();
   assert.deepEqual(await items(),[]);
   assert.match(await (await get('/')).text(),/Please contact sales/);
   assert.match(await (await get('/es/')).text(),/Consulte con ventas/);

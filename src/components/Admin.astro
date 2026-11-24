@@ -1,5 +1,6 @@
 ---
 import { categories } from '../content/categories.js';
+import { specSections, ungrouped } from '../content/spec-sections.js';
 import { adminText } from '../content/admin.js';
 import { languageOptions, sitePath } from '../content/languages.js';
 interface Props { lang: 'en'|'de'|'es' }
@@ -14,6 +15,11 @@ const svg=['M3 16h18v4H3z M6 16V9h7v7 M13 11l4-5 4 4','M3 5h18v14H3z M4 16l5-5 4
 <script type="application/json" id="admin-labels" set:html={JSON.stringify(t)}></script>
 <script type="application/json" id="catalog-data" is:inline>[]</script><script src="/admin.js" defer is:inline></script>
 </head><body>
+<template id="spec-section">
+  <label class="category-field">{{en:'Specification group',de:'Datengruppe',es:'Grupo de características'}[lang]}
+    <select><option value="">{ungrouped[lang]}</option>{Object.entries(specSections).map(([key, names]) => <option value={key}>{names[lang]}</option>)}</select>
+  </label>
+</template>
 <header class="top"><div class="wrap top-inner"><div class="identity"><img src="/stal-logo.png" width="94" alt="STAL"/><span>{t.admin}</span></div>
 <nav><div class="langs">{languageOptions.map(option => <a href={option.path+'admin/'} lang={option.code} hreflang={option.code} aria-label={option.label} aria-current={lang===option.code?'page':undefined}>{option.code.toUpperCase()}</a>)}</div><a class="btn light" href={sitePath(lang)}>{t.site}</a></nav></div></header>
 <main><section class="mast"><div class="wrap mast-inner"><div><h1>{t.title}</h1><p>{t.intro}</p></div><button id="new" class="btn white" type="button"><span aria-hidden="true">+</span>{t.add}</button></div></section>

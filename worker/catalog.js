@@ -7,6 +7,7 @@ import { categories, defaultCategory } from '../src/content/categories.js';
 import { loaders } from './loaders.js';
 import { sp80 } from './sp80.js';
 import { sp60Id, sp60Model, sp60Specs, correctSp60 } from './sp60.js';
+import { pumpTruckSpecs } from './pump-truck-38.js';
 
 export const languages = { en, de, es };
 const knownModels = ['P38X-5RZ', 'M-16', sp60Model];
@@ -47,13 +48,31 @@ function addRelease(db, key, records) {
 }
 
 export async function initialize(db) {
-  const latest = 'sp60-132-v1';
+  const latest = 'p38x-five-section-manual-v1';
   if (await db.prepare('SELECT key FROM catalog_state WHERE key=?').bind(latest).first()) return;
   await db.batch([
     ...addRelease(db, 'initial-v1', concrete),
     ...addRelease(db, 'wheel-loaders-v1', loaders),
     ...addRelease(db, 'sp80-v1', [sp80]),
     correctSp60(db),
+    db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind('sp60-132-v1'),
+    // Update the existing truck card once. Retain its media, translations and dealer fields.
+    db.prepare(`
+      UPDATE equipment SET revision=revision+1,
+        document=json_set(document, '$.specs', (
+          SELECT json_group_array(json(entry)) FROM (
+            SELECT value AS entry FROM json_each(?1)
+            UNION ALL
+            SELECT old.value FROM json_each(document, '$.specs') AS old
+            WHERE NOT EXISTS (
+              SELECT 1 FROM json_each(?1) AS supplied
+              WHERE json_extract(supplied.value,'$.en.name')=json_extract(old.value,'$.en.name')
+            )
+          )
+        ))
+      WHERE id='p38x-5rz' AND model_key='p38x-5rz'
+        AND NOT EXISTS (SELECT 1 FROM catalog_state WHERE key=?2)
+    `).bind(JSON.stringify(pumpTruckSpecs), latest),
     db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind(latest),
   ]);
 }
@@ -70,9 +89,12 @@ export function unpack(row) {
       JSON.stringify(record.locales.en[key]) === JSON.stringify(value))) {
       record.locales.de = original.locales.de;
     }
+    const defaults = record.id === 'p38x-5rz' ? [...original.specs, ...pumpTruckSpecs] : original.specs;
     for (const spec of record.specs) {
-      const match = original.specs.find(s => s.en.name === spec.en.name && s.en.value === spec.en.value);
-      if (!spec.de && match) spec.de = match.de;
+      if (!spec.de) {
+        const match = defaults.find(s => s.en.name === spec.en.name && s.en.value === spec.en.value);
+        if (match) spec.de = match.de;
+      }
     }
   }
   return { ...record, revision: row.revision };

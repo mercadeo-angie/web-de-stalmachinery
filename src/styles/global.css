@@ -205,6 +205,8 @@ dd { color: var(--muted); }
 .equipment-details { width:100%; margin:0 0 1.35rem; border-block:1px solid var(--line); }
 .equipment-details summary { cursor:pointer; color:var(--navy); padding:.7rem 0; font-weight:500; font-size:.9rem; }
 .equipment-details dl { border:0; }
+.equipment-details .manual-link { display:inline-block; color:var(--navy); text-decoration:underline; text-underline-offset:.2em; font-weight:600; margin:.25rem 0 .75rem; }
+.equipment-details h5 { margin:1.1rem 0 .25rem; padding:.55rem 0; color:var(--navy); border-bottom:1px solid var(--line); font:600 1rem/1.35 Montserrat,sans-serif; }
 .equipment-details dl div { display:grid;grid-template-columns:1fr 1.25fr;gap:.65rem;padding:.5rem 0;border:0; }
 .equipment-details dt,.equipment-details dd { font-size:.89rem;overflow-wrap:anywhere; }
 .photo-gallery { display:flex;gap:.6rem;flex-wrap:wrap;margin:.85rem 0; }
