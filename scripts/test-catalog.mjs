@@ -30,16 +30,30 @@ try {
   await check(await get('/admin/'),401);
   await check(await get('/en/admin/',{...owner,'oai-authenticated-user-email':'viewer@example.test'}),403);
   await check(await get(api),403);
-  const initial=await items();assert.equal(initial.length,6);
+  const initial=await items();assert.equal(initial.length,9);
+  const newModels=['SP50','AP100','SP120'];
+  for (const model of newModels) {
+    const item=initial.find(record=>record.model===model);
+    assert.equal(item.category,'pumps');
+    assert.deepEqual(item.images,[]);
+    assert.deepEqual(item.specs,[]);
+  }
   const admin=await (await check(await get('/admin/',owner),200)).text();
-  assert.equal(JSON.parse(admin.match(/id="catalog-data">(.*?)<\/script>/)[1]).length,6);
+  assert.equal(JSON.parse(admin.match(/id="catalog-data">(.*?)<\/script>/)[1]).length,9);
   for (const [code, path, story] of [['en','/','Our story'],['de','/de/','Unsere Geschichte'],['es','/es/','Nuestra historia']]) {
     const home = await (await check(await get(path),200)).text();
     assert.ok(home.includes('<html lang="'+code+'"'));
     assert.ok(home.indexOf(story) >= 0 && home.indexOf(story) < home.indexOf('data-slide'));
     assert.deepEqual([...home.matchAll(/<a [^>]*?hreflang="(en|de|es)"[^>]*?data-lang-link/g)].map(match => match[1]),['en','de','es']);
     assert.ok(home.includes('mailto:sales@stalmachinery.com'));
-    assert.equal((home.match(/class="product" id=/g) || []).length,6);
+    assert.equal((home.match(/class="product" id=/g) || []).length,9);
+    for (const model of newModels) {
+      const id=model.toLowerCase();
+      const card=home.split('class="product" id="'+id+'"')[1].split('</article>')[0];
+      assert.ok(card.includes('mailto:sales@stalmachinery.com?subject=') && card.includes('STAL%20'+model));
+      assert.ok(card.includes(initial.find(item=>item.model===model).locales[code].name));
+      assert.ok(!card.includes('<details') && !home.includes('id="slide-'+id+'"'));
+    }
     const panel = await (await check(await get(path+'admin/',owner),200)).text();
     assert.ok(panel.includes('<html lang="'+code+'"'));
     assert.deepEqual([...panel.matchAll(/data-locale="([a-z]+)"/g)].map(m => m[1]),['en','de','es']);
@@ -68,7 +82,7 @@ try {
     }
   }
   assert.deepEqual(idsOnPage(await (await get('/?category=mixers')).text()),['m-16']);
-  assert.deepEqual(idsOnPage(await (await get('/?category=pumps')).text()),['p38x-5rz','sp60-13-132rs','sp80-16-176rs']);
+  assert.deepEqual(idsOnPage(await (await get('/?category=pumps')).text()),['p38x-5rz','sp60-13-132rs','sp80-16-176rs','sp50','ap100','sp120']);
   const sp60 = initial.find(item => item.model === 'SP60.13.132RS');
   const truck = initial.find(s=>s.model==='P38X-5RZ');
   assert.deepEqual(truck.specs.filter(s=>s.section),pumpTruckSpecs);
@@ -154,7 +168,7 @@ try {
   await check(await remove(updated,{}),403);
   await check(await mf.dispatchFetch(origin+api+'/'+updated.id,{method:'DELETE',headers:{...owner,origin:'https://other.test','if-match':'"2"'}}),403);
   await check(await remove(updated),200);
-  assert.equal((await items()).length,6);
+  assert.equal((await items()).length,9);
   await check(await get(url),404);
   // Upgrade a previously edited 118RS record as it exists in an installed catalog.
   const db = await mf.getD1Database('DB');
@@ -166,7 +180,7 @@ try {
   legacy.specs = [{en:{name:'Dealer note',value:'Local configuration'},es:{name:'Nota',value:'Configuración local'}}];
   delete legacy.revision;
   await db.batch([
-    db.prepare('DELETE FROM catalog_state WHERE key IN (?,?)').bind('sp60-132-v1','p38x-five-section-manual-v1'),
+    db.prepare('DELETE FROM catalog_state WHERE key IN (?,?,?)').bind('sp60-132-v1','p38x-five-section-manual-v1','sp50-ap100-sp120-v1'),
     db.prepare('UPDATE equipment SET id=?, model_key=?, document=?, revision=4 WHERE id=?')
       .bind(legacy.id, legacy.model.toLowerCase(), JSON.stringify(legacy), sp60.id),
   ]);
@@ -184,5 +198,5 @@ try {
   assert.match(await (await get('/')).text(),/Please contact sales/);
   assert.match(await (await get('/es/')).text(),/Consulte con ventas/);
   assert.match(await (await get('/de/')).text(),/Maschinenverfügbarkeit/);
-  console.log('Passed: EN/DE/ES routes, navigation, brand story, legacy translations, trilingual catalog, access restrictions, six products, category filter and reassignment, loader photographs and specifications, create, read, image upload and removal, specs, duplicate, revision conflicts, delete, and persistent empty inventory.');
+  console.log('Passed: EN/DE/ES routes, navigation, brand story, legacy translations, trilingual catalog, access restrictions, nine products, category filter and reassignment, loader photographs and specifications, create, read, image upload and removal, specs, duplicate, revision conflicts, delete, and persistent empty inventory.');
 }finally{await mf.dispose();}

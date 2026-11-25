@@ -8,6 +8,7 @@ import { loaders } from './loaders.js';
 import { sp80 } from './sp80.js';
 import { sp60Id, sp60Model, sp60Specs, correctSp60 } from './sp60.js';
 import { pumpTruckSpecs } from './pump-truck-38.js';
+import { additionalPumps } from './concrete-pumps.js';
 
 export const languages = { en, de, es };
 const knownModels = ['P38X-5RZ', 'M-16', sp60Model];
@@ -32,7 +33,7 @@ const concrete = es.catalog.products.map((p, i) => {
   };
 });
 
-const seed = [...concrete, ...loaders, sp80];
+const seed = [...concrete, ...loaders, sp80, ...additionalPumps];
 
 // Apply each release once. Keep the catalog order, edits and intentional deletions.
 function addRelease(db, key, records) {
@@ -48,7 +49,8 @@ function addRelease(db, key, records) {
 }
 
 export async function initialize(db) {
-  const latest = 'p38x-five-section-manual-v1';
+  const latest = 'sp50-ap100-sp120-v1';
+  const truckRelease = 'p38x-five-section-manual-v1';
   if (await db.prepare('SELECT key FROM catalog_state WHERE key=?').bind(latest).first()) return;
   await db.batch([
     ...addRelease(db, 'initial-v1', concrete),
@@ -72,8 +74,9 @@ export async function initialize(db) {
         ))
       WHERE id='p38x-5rz' AND model_key='p38x-5rz'
         AND NOT EXISTS (SELECT 1 FROM catalog_state WHERE key=?2)
-    `).bind(JSON.stringify(pumpTruckSpecs), latest),
-    db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind(latest),
+    `).bind(JSON.stringify(pumpTruckSpecs), truckRelease),
+    db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind(truckRelease),
+    ...addRelease(db, latest, additionalPumps),
   ]);
 }
 
