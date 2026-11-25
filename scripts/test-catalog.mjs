@@ -36,7 +36,7 @@ try {
     const item=initial.find(record=>record.model===model);
     assert.equal(item.category,'pumps');
     assert.deepEqual(item.images,[{url:'/assets/equipment/'+item.id+'.webp'}]);
-    assert.equal(item.specs.length,model==='SP50.16.132' ? 28 : 0);
+    assert.equal(item.specs.length,({'SP50.16.132':28,'SP100.21.338':30,'SP120.21.338':29})[model]);
   }
   const admin=await (await check(await get('/admin/',owner),200)).text();
   assert.equal(JSON.parse(admin.match(/id="catalog-data">(.*?)<\/script>/)[1]).length,9);
@@ -53,12 +53,10 @@ try {
       assert.ok(card.includes('mailto:sales@stalmachinery.com?subject=') && card.includes('STAL%20'+model));
       assert.ok(card.includes(initial.find(item=>item.model===model).locales[code].name));
       assert.ok(home.includes('id="slide-'+id+'"') && card.includes('/assets/equipment/'+id+'.webp'));
-      assert.equal(card.includes('<details'),model==='SP50.16.132');
-      if (model==='SP50.16.132') {
-        assert.ok(card.includes('sp50-16-132.pdf#page='+({en:1,de:3,es:5}[code])));
-        for (const spec of initial.find(record=>record.id===id).specs) {
-          assert.ok(card.includes(spec[code].name) && card.includes(spec[code].value));
-        }
+      assert.ok(card.includes('<details'));
+      assert.ok(card.includes(id+'.pdf#page='+({en:1,de:3,es:5}[code])));
+      for (const spec of initial.find(record=>record.id===id).specs) {
+        assert.ok(card.includes(spec[code].name) && card.includes(spec[code].value));
       }
     }
     const panel = await (await check(await get(path+'admin/',owner),200)).text();
@@ -95,9 +93,11 @@ try {
     const response=await check(await get(src),200);
     assert.equal(response.headers.get('content-type'),'image/webp');
     assert.deepEqual(Buffer.from(await response.arrayBuffer()),await readFile('public'+src));
+    const pdfPath=src.replace(/\.webp$/,'.pdf');
+    const pdf=await check(await get(pdfPath),200);
+    assert.equal(pdf.headers.get('content-type'),'application/pdf');
+    assert.deepEqual(Buffer.from(await pdf.arrayBuffer()),await readFile('public'+pdfPath));
   }
-  const sp50Pdf=await check(await get('/assets/equipment/sp50-16-132.pdf'),200);
-  assert.equal(sp50Pdf.headers.get('content-type'),'application/pdf');
   const sp60 = initial.find(item => item.model === 'SP60.13.132RS');
   const truck = initial.find(s=>s.model==='P38X-5RZ');
   assert.deepEqual(truck.specs.filter(s=>s.section),pumpTruckSpecs);
@@ -195,7 +195,7 @@ try {
   legacy.specs = [{en:{name:'Dealer note',value:'Local configuration'},es:{name:'Nota',value:'Configuración local'}}];
   delete legacy.revision;
   await db.batch([
-    db.prepare('DELETE FROM catalog_state WHERE key IN (?,?,?,?,?)').bind('sp60-132-v1','p38x-five-section-manual-v1','sp50-ap100-sp120-v1','sp100-21-338-photo-v1','sp120-photo-sp50-manual-v1'),
+    db.prepare('DELETE FROM catalog_state WHERE key IN (?,?,?,?,?,?)').bind('sp60-132-v1','p38x-five-section-manual-v1','sp50-ap100-sp120-v1','sp100-21-338-photo-v1','sp120-photo-sp50-manual-v1','sp100-sp120-technical-sheets-v1'),
     db.prepare('UPDATE equipment SET id=?, model_key=?, document=?, revision=4 WHERE id=?')
       .bind(legacy.id, legacy.model.toLowerCase(), JSON.stringify(legacy), sp60.id),
   ]);
@@ -207,6 +207,25 @@ try {
   assert.equal(upgraded.specs[0].en.value,'60 m³/h');
   assert.deepEqual(upgraded.specs.at(-1),legacy.specs[0]);
   assert.equal((await items()).filter(item => item.model.startsWith('SP60')).length,1);
+  // Installed records may already use the STAL model code and contain dealer edits.
+  const dieselSheetRelease='sp100-sp120-technical-sheets-v1';
+  for (const model of ['SP100.21.338','SP120.21.338']) {
+    const canonical=initial.find(item=>item.model===model);
+    const stored={...structuredClone(canonical),specs:legacy.specs,images:[{url:'/media/'+canonical.id+'/dealer.jpg'}]};
+    delete stored.revision;
+    stored.locales.es.summary='Descripción del distribuidor';
+    await db.batch([
+      db.prepare('UPDATE equipment SET document=?, revision=3 WHERE id=?').bind(JSON.stringify(stored),canonical.id),
+      db.prepare('DELETE FROM catalog_state WHERE key=?').bind(dieselSheetRelease),
+    ]);
+    const readUpdated=async()=>(await items()).find(item=>item.id===canonical.id);
+    const result=await readUpdated();
+    assert.equal(result.revision,4);
+    assert.deepEqual(result.specs,[...canonical.specs,...stored.specs]);
+    assert.deepEqual(result.images,stored.images);
+    assert.equal(result.locales.es.summary,stored.locales.es.summary);
+    assert.equal((await readUpdated()).revision,4);
+  }
   for (const [previous,model] of [['AP100','SP100.21.338'],['SP120','SP120.21.338'],['SP50','SP50.16.132']]) {
     const current=initial.find(item=>item.model===model);
     const id=previous.toLowerCase();
@@ -214,7 +233,7 @@ try {
     oldRecord.locales.es.summary=previous+' / '+model;
     delete oldRecord.revision;
     await db.batch([
-      db.prepare('DELETE FROM catalog_state WHERE key=?').bind('sp120-photo-sp50-manual-v1'),
+      db.prepare('DELETE FROM catalog_state WHERE key IN (?,?)').bind('sp120-photo-sp50-manual-v1','sp100-sp120-technical-sheets-v1'),
       db.prepare('UPDATE equipment SET id=?,model_key=?,document=?,revision=4 WHERE id=?')
         .bind(id,id,JSON.stringify(oldRecord),current.id),
     ]);

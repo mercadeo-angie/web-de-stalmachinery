@@ -8,7 +8,7 @@ import { loaders } from './loaders.js';
 import { sp80 } from './sp80.js';
 import { sp60Id, sp60Model, sp60Specs, correctSp60 } from './sp60.js';
 import { pumpTruckSpecs } from './pump-truck-38.js';
-import { additionalPumps, correctPumpModels } from './concrete-pumps.js';
+import { additionalPumps, correctPumpModels, addDieselPumpSheets } from './concrete-pumps.js';
 
 export const languages = { en, de, es };
 const knownModels = ['P38X-5RZ', 'M-16', sp60Model];
@@ -49,7 +49,7 @@ function addRelease(db, key, records) {
 }
 
 export async function initialize(db) {
-  const latest = 'sp120-photo-sp50-manual-v1';
+  const latest = 'sp100-sp120-technical-sheets-v1';
   const truckRelease = 'p38x-five-section-manual-v1';
   if (await db.prepare('SELECT key FROM catalog_state WHERE key=?').bind(latest).first()) return;
   await db.batch([
@@ -77,8 +77,10 @@ export async function initialize(db) {
     `).bind(JSON.stringify(pumpTruckSpecs), truckRelease),
     db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind(truckRelease),
     ...addRelease(db, 'sp50-ap100-sp120-v1', additionalPumps),
+    ...addDieselPumpSheets(db, latest),
     ...correctPumpModels(db),
     db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind('sp100-21-338-photo-v1'),
+    db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind('sp120-photo-sp50-manual-v1'),
     db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind(latest),
   ]);
 }

@@ -49,13 +49,16 @@ function specificationList(specs, lang) {
     return (title ? `<h5>${title}</h5>` : '') + '<dl>' + rows.join('') + '</dl>';
   }).join('');
 }
+const manualModels = {
+  'p38x-5rz':'P38X-5RZ', 'sp50-16-132':'SP50.16.132',
+  'sp100-21-338':'SP100.21.338', 'sp120-21-338':'SP120.21.338',
+};
 function card(p, catalog, lang) {
   const quoteLabel = catalog.quote;
   const manual = {
     en: ['Technical data sheet (PDF)',1], de: ['Technisches Datenblatt (PDF)',3], es: ['Ficha técnica (PDF)',5],
   }[lang];
-  const hasManual = (p.id === 'p38x-5rz' && p.model === 'P38X-5RZ') ||
-    (p.id === 'sp50-16-132' && p.model === 'SP50.16.132');
+  const hasManual = manualModels[p.id] === p.model;
   const sheetLink = hasManual
     ? `<a class="manual-link" href="/assets/equipment/${p.id}.pdf#page=${manual[1]}">${manual[0]}</a>` : '';
   const specs = specificationList(p.specs, lang);
