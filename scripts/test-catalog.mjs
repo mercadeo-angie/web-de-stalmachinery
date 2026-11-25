@@ -31,11 +31,12 @@ try {
   await check(await get('/en/admin/',{...owner,'oai-authenticated-user-email':'viewer@example.test'}),403);
   await check(await get(api),403);
   const initial=await items();assert.equal(initial.length,9);
-  const newModels=['SP50','AP100','SP120'];
+  const newModels=['SP50','SP100.21.338','SP120'];
+  const sp100Photo='/assets/equipment/sp100-21-338.webp';
   for (const model of newModels) {
     const item=initial.find(record=>record.model===model);
     assert.equal(item.category,'pumps');
-    assert.deepEqual(item.images,[]);
+    assert.deepEqual(item.images,model==='SP100.21.338' ? [{url:sp100Photo}] : []);
     assert.deepEqual(item.specs,[]);
   }
   const admin=await (await check(await get('/admin/',owner),200)).text();
@@ -48,11 +49,13 @@ try {
     assert.ok(home.includes('mailto:sales@stalmachinery.com'));
     assert.equal((home.match(/class="product" id=/g) || []).length,9);
     for (const model of newModels) {
-      const id=model.toLowerCase();
+      const id=initial.find(item=>item.model===model).id;
       const card=home.split('class="product" id="'+id+'"')[1].split('</article>')[0];
       assert.ok(card.includes('mailto:sales@stalmachinery.com?subject=') && card.includes('STAL%20'+model));
       assert.ok(card.includes(initial.find(item=>item.model===model).locales[code].name));
-      assert.ok(!card.includes('<details') && !home.includes('id="slide-'+id+'"'));
+      assert.ok(!card.includes('<details'));
+      assert.equal(home.includes('id="slide-'+id+'"'), model==='SP100.21.338');
+      if (model==='SP100.21.338') assert.ok(card.includes(sp100Photo) && !home.includes('AP100'));
     }
     const panel = await (await check(await get(path+'admin/',owner),200)).text();
     assert.ok(panel.includes('<html lang="'+code+'"'));
@@ -82,7 +85,10 @@ try {
     }
   }
   assert.deepEqual(idsOnPage(await (await get('/?category=mixers')).text()),['m-16']);
-  assert.deepEqual(idsOnPage(await (await get('/?category=pumps')).text()),['p38x-5rz','sp60-13-132rs','sp80-16-176rs','sp50','ap100','sp120']);
+  assert.deepEqual(idsOnPage(await (await get('/?category=pumps')).text()),['p38x-5rz','sp60-13-132rs','sp80-16-176rs','sp50','sp100-21-338','sp120']);
+  const pumpPhoto=await check(await get(sp100Photo),200);
+  assert.equal(pumpPhoto.headers.get('content-type'),'image/webp');
+  assert.deepEqual(Buffer.from(await pumpPhoto.arrayBuffer()),await readFile('public'+sp100Photo));
   const sp60 = initial.find(item => item.model === 'SP60.13.132RS');
   const truck = initial.find(s=>s.model==='P38X-5RZ');
   assert.deepEqual(truck.specs.filter(s=>s.section),pumpTruckSpecs);
@@ -180,7 +186,7 @@ try {
   legacy.specs = [{en:{name:'Dealer note',value:'Local configuration'},es:{name:'Nota',value:'Configuración local'}}];
   delete legacy.revision;
   await db.batch([
-    db.prepare('DELETE FROM catalog_state WHERE key IN (?,?,?)').bind('sp60-132-v1','p38x-five-section-manual-v1','sp50-ap100-sp120-v1'),
+    db.prepare('DELETE FROM catalog_state WHERE key IN (?,?,?,?)').bind('sp60-132-v1','p38x-five-section-manual-v1','sp50-ap100-sp120-v1','sp100-21-338-photo-v1'),
     db.prepare('UPDATE equipment SET id=?, model_key=?, document=?, revision=4 WHERE id=?')
       .bind(legacy.id, legacy.model.toLowerCase(), JSON.stringify(legacy), sp60.id),
   ]);
@@ -192,6 +198,22 @@ try {
   assert.equal(upgraded.specs[0].en.value,'60 m³/h');
   assert.deepEqual(upgraded.specs.at(-1),legacy.specs[0]);
   assert.equal((await items()).filter(item => item.model.startsWith('SP60')).length,1);
+  const sp100 = initial.find(item => item.model==='SP100.21.338');
+  const old100 = {...sp100,id:'ap100',model:'AP100',images:[{url:'/media/ap100/abc.jpg'}],specs:legacy.specs};
+  old100.locales=structuredClone(sp100.locales);
+  old100.locales.es.summary='Texto comercial AP100';
+  delete old100.revision;
+  await db.batch([
+    db.prepare('DELETE FROM catalog_state WHERE key=?').bind('sp100-21-338-photo-v1'),
+    db.prepare('UPDATE equipment SET id=?,model_key=?,document=?,revision=4 WHERE id=?')
+      .bind(old100.id,'ap100',JSON.stringify(old100),sp100.id),
+  ]);
+  const converted=(await items()).find(item=>item.id===sp100.id);
+  assert.equal(converted.revision,5);
+  assert.equal(converted.locales.es.summary,'Texto comercial SP100.21.338');
+  assert.deepEqual(converted.images,[...sp100.images,...old100.images]);
+  assert.deepEqual(converted.specs,old100.specs);
+  assert.equal((await items()).length,9);
   for(const item of await items())await check(await remove(item),200);
   await db.prepare('DELETE FROM catalog_state WHERE key IN (?,?)').bind('sp60-132-v1','p38x-five-section-manual-v1').run();
   assert.deepEqual(await items(),[]);

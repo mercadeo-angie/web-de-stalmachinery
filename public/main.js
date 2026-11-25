@@ -5,8 +5,10 @@ const languageLinks = document.querySelectorAll('[data-lang-link]');
 const selectedCategory = document.querySelector('.catalog-filter[aria-current="true"]');
 const sections = Array.from(document.querySelectorAll('main section[id]'));
 
-if (location.hash === '#sp60-13-118rs' && document.getElementById('sp60-13-132rs')) {
-  location.replace('#sp60-13-132rs');
+const legacyModels = { '#sp60-13-118rs': 'sp60-13-132rs', '#ap100': 'sp100-21-338' };
+const currentModel = legacyModels[location.hash];
+if (currentModel && !document.getElementById(location.hash.slice(1)) && document.getElementById(currentModel)) {
+  location.replace('#' + currentModel);
 }
 
 function setMenu(open) {
