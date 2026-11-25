@@ -54,8 +54,10 @@ function card(p, catalog, lang) {
   const manual = {
     en: ['Technical data sheet (PDF)',1], de: ['Technisches Datenblatt (PDF)',3], es: ['Ficha técnica (PDF)',5],
   }[lang];
-  const sheetLink = p.id === 'p38x-5rz' && p.model === 'P38X-5RZ'
-    ? `<a class="manual-link" href="/assets/equipment/p38x-5rz.pdf#page=${manual[1]}">${manual[0]}</a>` : '';
+  const hasManual = (p.id === 'p38x-5rz' && p.model === 'P38X-5RZ') ||
+    (p.id === 'sp50-16-132' && p.model === 'SP50.16.132');
+  const sheetLink = hasManual
+    ? `<a class="manual-link" href="/assets/equipment/${p.id}.pdf#page=${manual[1]}">${manual[0]}</a>` : '';
   const specs = specificationList(p.specs, lang);
   const gallery = p.images.slice(1).map((url,i) => `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" loading="lazy" alt="${p.model} · ${catalog.photo} ${i+2}"></a>`).join('');
   const isRendering = ['/assets/equipment/xg936n.jpg', '/assets/equipment/xg955n.jpg'].includes(p.images[0]);

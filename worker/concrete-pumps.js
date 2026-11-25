@@ -1,30 +1,44 @@
-// These models were supplied by name. Their technical sheets and images can be
-// added to the same records from the equipment editor.
+import { sp50Specs, sp50Summaries } from './sp50.js';
 const translations = {
   en: { name: 'Concrete pump', inquiry: model => `Contact sales for technical information on the STAL ${model}.` },
   de: { name: 'Betonpumpe', inquiry: model => `Technische Auskünfte zur STAL ${model} erhalten Sie bei unserem Vertrieb.` },
   es: { name: 'Bomba de concreto', inquiry: model => `Consulte con ventas para obtener información técnica sobre la STAL ${model}.` },
 };
 
-const sp100Model = 'SP100.21.338';
-const sp100Id = 'sp100-21-338';
-const sp100Image = '/assets/equipment/sp100-21-338.webp';
+const pumpModels = [
+  { id: 'sp50-16-132', model: 'SP50.16.132', previous: 'SP50', image: '/assets/equipment/sp50-16-132.webp', specs:sp50Specs, summaries:sp50Summaries },
+  { id: 'sp100-21-338', model: 'SP100.21.338', previous: 'AP100', image: '/assets/equipment/sp100-21-338.webp' },
+  { id: 'sp120-21-338', model: 'SP120.21.338', previous: 'SP120', image: '/assets/equipment/sp120-21-338.webp' },
+];
 
-export const additionalPumps = ['SP50', sp100Model, 'SP120'].map(model => ({
-  id: model === sp100Model ? sp100Id : model.toLowerCase(), model, category: 'pumps',
-  images: model === sp100Model ? [{url:sp100Image}] : [], specs: [],
-  locales: Object.fromEntries(Object.entries(translations).map(([lang, { name, inquiry }]) => {
-    const summary = inquiry(model);
+function pumpLocales(model, summaries) {
+  return Object.fromEntries(Object.entries(translations).map(([lang, { name, inquiry }]) => {
+    const summary = summaries?.[lang] || inquiry(model);
     return [lang, { name, type: name, headline: [name], summary, description: summary, alt: `STAL ${model}` }];
-  })),
+  }));
+}
+
+export const additionalPumps = pumpModels.map(({id, model, image, specs = [], summaries}) => ({
+  id, model, category: 'pumps', images: [{url:image}], specs, locales:pumpLocales(model,summaries),
 }));
 
 // Retain the original row's position, specifications and any uploaded images.
-export function correctSp100(db) {
-  return db.prepare(`
+export function correctPumpModels(db) {
+  const update = db.prepare(`
     UPDATE equipment SET id=?1, model_key=lower(?2), revision=revision+1,
       document=json_set(document, '$.id', ?1, '$.model', ?2,
-        '$.locales', json(replace(json_extract(document, '$.locales'), 'AP100', ?2)),
+        -- Protect any complete model codes already present in edited descriptions.
+        -- Serialized JSON cannot contain an unescaped control character.
+        '$.locales', json(CASE WHEN json_extract(document, '$.locales')=?6 THEN ?7
+          ELSE replace(replace(replace(json_extract(document, '$.locales'),
+          ?2,char(31)), ?4,?2), char(31),?2) END),
+        '$.specs', json(CASE WHEN ?5 IS NULL THEN json_extract(document,'$.specs')
+          ELSE (SELECT json_group_array(json(entry)) FROM (
+            SELECT value AS entry FROM json_each(?5)
+            UNION ALL SELECT old.value FROM json_each(document,'$.specs') AS old
+            WHERE NOT EXISTS (SELECT 1 FROM json_each(?5) AS spec WHERE
+              json_extract(spec.value,'$.en.name')=json_extract(old.value,'$.en.name'))))
+          END),
         '$.images', json(CASE WHEN json_array_length(document, '$.images') >= 8
           THEN json_extract(document, '$.images')
           ELSE (SELECT json_group_array(json(entry)) FROM (
@@ -32,7 +46,11 @@ export function correctSp100(db) {
             UNION ALL SELECT value FROM json_each(document, '$.images')
             WHERE json_extract(value,'$.url')<>?3))
         END))
-    WHERE id='ap100' AND model_key IN ('ap100',lower(?2))
-      AND NOT EXISTS (SELECT 1 FROM equipment WHERE id<>'ap100' AND (id=?1 OR model_key=lower(?2)))
-  `).bind(sp100Id,sp100Model,sp100Image);
+    WHERE id=lower(?4) AND model_key IN (lower(?4),lower(?2))
+      AND NOT EXISTS (SELECT 1 FROM equipment WHERE id<>lower(?4) AND (id=?1 OR model_key=lower(?2)))
+  `);
+  return pumpModels.map(pump => update.bind(
+    pump.id,pump.model,pump.image,pump.previous,pump.specs ? JSON.stringify(pump.specs) : null,
+    JSON.stringify(pumpLocales(pump.previous)),JSON.stringify(pumpLocales(pump.model,pump.summaries))
+  ));
 }

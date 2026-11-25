@@ -5,7 +5,12 @@ const languageLinks = document.querySelectorAll('[data-lang-link]');
 const selectedCategory = document.querySelector('.catalog-filter[aria-current="true"]');
 const sections = Array.from(document.querySelectorAll('main section[id]'));
 
-const legacyModels = { '#sp60-13-118rs': 'sp60-13-132rs', '#ap100': 'sp100-21-338' };
+const legacyModels = {
+  '#sp60-13-118rs': 'sp60-13-132rs',
+  '#ap100': 'sp100-21-338',
+  '#sp120': 'sp120-21-338',
+  '#sp50': 'sp50-16-132',
+};
 const currentModel = legacyModels[location.hash];
 if (currentModel && !document.getElementById(location.hash.slice(1)) && document.getElementById(currentModel)) {
   location.replace('#' + currentModel);

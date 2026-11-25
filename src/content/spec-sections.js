@@ -1,4 +1,6 @@
 export const specSections = {
+  power: {en:'Power system',de:'Antriebssystem',es:'Sistema de potencia'},
+  concreteTransport: {en:'Concrete, dimensions and transport',de:'Beton, Abmessungen und Transport',es:'Concreto, dimensiones y traslado'},
   boom: {"en":"Placing boom and outriggers","de":"Verteilermast und Abstützung","es":"Pluma y estabilizadores"},
   chassis: {"en":"Chassis","de":"Fahrgestell","es":"Chasis"},
   pumping: {"en":"Concrete pumping system","de":"Betonfördersystem","es":"Sistema de bombeo de concreto"},
