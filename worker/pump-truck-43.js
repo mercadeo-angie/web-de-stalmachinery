@@ -1,0 +1,90 @@
+import { localizedSpecs } from '../src/content/spec-sections.js';
+
+const sections = {
+  boom: [
+    ['Maximum vertical boom height', 'Maximale vertikale Reichhöhe', 'Altura vertical máxima de la pluma', '42.8 m', '42,8 m', '42,8 m'],
+    ['Horizontal placing radius', 'Horizontaler Verteilradius', 'Radio horizontal de distribución', '38.5 m', '38,5 m', '38,5 m'],
+    ['Placing depth', 'Verteiltiefe', 'Profundidad de distribución', '29.3 m', '29,3 m', '29,3 m'],
+    ['Boom section rotation angles', 'Gelenkwinkel der Mastsegmente', 'Ángulos de giro de los tramos', '90° / 180° / 235° / 180° / 245°'],
+    ['Boom control', 'Maststeuerung', 'Control de la pluma', 'Fixed-displacement pump', 'Konstantpumpe', 'Bomba de desplazamiento fijo'],
+    ['Turret rotation angle', 'Schwenkwinkel des Drehwerks', 'Ángulo de giro de la torreta', '470°'],
+    ['Front outrigger spread', 'Abstützbreite vorn', 'Apertura de los estabilizadores delanteros', '8641 mm'],
+    ['Rear outrigger spread', 'Abstützbreite hinten', 'Apertura de los estabilizadores traseros', '9304 mm'],
+    ['Longitudinal outrigger spacing', 'Längsabstand zwischen den Stützen', 'Distancia longitudinal entre estabilizadores delanteros y traseros', '9069 mm'],
+    ['Outrigger deployment pattern', 'Abstützgeometrie', 'Configuración de apertura de los estabilizadores', 'X-R'],
+    ['End hose length', 'Endschlauchlänge', 'Longitud de la manguera final', '3000 mm'],
+    ['Minimum boom unfolding height', 'Mindesthöhe zum Ausfalten', 'Altura mínima de apertura de la pluma', '8.3 m', '8,3 m', '8,3 m'],
+    ['Concrete delivery pipe diameter', 'Durchmesser der Betonförderleitung', 'Diámetro de la tubería de concreto', '125 mm'],
+  ],
+  electrical: [
+    ['Control power supply', 'Versorgungsspannung der Steuerung', 'Alimentación del sistema de control', '24 V'],
+    ['Control module', 'Steuermodul', 'Módulo de control', 'Controller', 'Steuergerät', 'Controlador'],
+    ['Operating voltage', 'Betriebsspannung', 'Tensión de funcionamiento', '24 V'],
+    ['Intermediate electrical components', 'Elektrische Zwischenkomponenten', 'Componentes eléctricos intermedios', 'Siemens'],
+    ['Wireless remote control', 'Funkfernsteuerung', 'Control remoto inalámbrico', 'JIJING / OHM / HBC'],
+  ],
+  hydraulics: [
+    ['Hydraulic circuit type', 'Art des Hydraulikkreislaufs', 'Tipo de circuito hidráulico', 'Open circuit', 'Offener Kreislauf', 'Circuito abierto'],
+    ['System working pressure', 'Betriebsdruck', 'Presión de trabajo del sistema', '31.5 MPa', '31,5 MPa', '31,5 MPa'],
+    ['Main hydraulic pump make', 'Hersteller der Hydraulikhauptpumpe', 'Marca de la bomba hidráulica principal', 'Push / Rexroth'],
+    ['Main pump model', 'Modell der Hauptpumpe', 'Modelo de la bomba principal', 'PD11V192C / A11V0190'],
+    ['Main pump displacement', 'Verdrängungsvolumen der Hauptpumpe', 'Cilindrada de la bomba principal', '190 (unit not stated)', '190 (Einheit nicht angegeben)', '190 (unidad sin especificar)'],
+    ['Suction / return oil filter elements', 'Filterelemente für Saug- und Rücklauf', 'Elementos filtrantes de aspiración y retorno', 'Liming Hydraulics / Hyundai Rotem'],
+    ['Boom directional valve', 'Wegeventil des Verteilermasts', 'Válvula direccional de la pluma', 'Norma'],
+    ['Boom counterbalance valve', 'Lasthalteventil des Verteilermasts', 'Válvula de contrabalance de la pluma', 'HAWE'],
+    ['Outrigger directional valve', 'Wegeventil der Abstützung', 'Válvula direccional de los estabilizadores', 'YOULI'],
+    ['Hydraulic cylinder seals', 'Dichtungen der Hydraulikzylinder', 'Sellos de los cilindros hidráulicos', 'Parker (USA)', 'Parker (USA)', 'Parker (EE. UU.)'],
+    ['Hydraulic oil tank capacity', 'Hydrauliköltankinhalt', 'Capacidad del tanque de aceite hidráulico', '800 L'],
+    ['Hydraulic oil cooling', 'Hydraulikölkühlung', 'Refrigeración del aceite hidráulico', 'Air-cooled', 'Luftgekühlt', 'Por aire'],
+    ['Main cylinder supplier', 'Lieferant des Hauptzylinders', 'Proveedor del cilindro principal', 'Domestic brands', 'Inländische Marken', 'Marcas del país de origen'],
+    ['Transfer case make', 'Hersteller des Verteilergetriebes', 'Marca de la caja de transferencia', 'JIE / STIEBEL / NANHUA'],
+    ['Hose connectors', 'Schlauchanschlüsse', 'Conectores de manguera', 'Eaton'],
+  ],
+  cleaning: [
+    ['Cleaning pump', 'Reinigungspumpe', 'Bomba de limpieza', 'High-pressure water pump (air pressure)', 'Hochdruckwasserpumpe (Druckluft)', 'Bomba de agua de alta presión (aire comprimido)'],
+  ],
+  dimensions: [
+    ['Overall vehicle dimensions (L × W × H)', 'Fahrzeugabmessungen (L × B × H)', 'Dimensiones totales del vehículo (largo × ancho × alto)', '12167 × 2546 × 3905 mm'],
+    ['Overall vehicle weight', 'Gesamtgewicht des Fahrzeugs', 'Peso total del vehículo', '32 t'],
+    ['Superstructure dimensions (L × W × H)', 'Abmessungen des Aufbaus (L × B × H)', 'Dimensiones de la superestructura (largo × ancho × alto)', '9930 × 2546 × 3608 mm'],
+    ['Superstructure weight', 'Gewicht des Aufbaus', 'Peso de la superestructura', '21 t'],
+  ],
+  pumping: [
+    ['Concrete distribution valve', 'Betonumschaltventil', 'Válvula de distribución de concreto', 'S-valve', 'S-Rohr-Ventil', 'Válvula en S'],
+    ['Concrete piston origin', 'Herkunft des Betonkolbens', 'Origen del pistón de concreto', 'China'],
+    ['Pumping cylinder specification', 'Spezifikation des Pumpzylinders', 'Especificación del cilindro de bombeo', '140 / 80 (unit not stated)', '140 / 80 (Einheit nicht angegeben)', '140 / 80 (unidad sin especificar)'],
+    ['Maximum concrete outlet pressure', 'Maximaler Betondruck am Auslass', 'Presión máxima de salida del concreto', '6.2 MPa', '6,2 MPa', '6,2 MPa'],
+    ['Maximum theoretical concrete output', 'Maximaler theoretischer Förderstrom', 'Producción teórica máxima de concreto', '134 m³/h'],
+    ['Delivery cylinder bore / stroke', 'Innendurchmesser / Hub des Förderzylinders', 'Diámetro interior / carrera del cilindro de transporte', '260 × 1650 (unit not stated)', '260 × 1650 (Einheit nicht angegeben)', '260 × 1650 (unidad sin especificar)'],
+    ['Theoretical maximum stroke count', 'Theoretische maximale Hubzahl', 'Número máximo teórico de carreras', '25.5 (time basis not stated)', '25,5 (Zeitbasis nicht angegeben)', '25,5 (intervalo sin especificar)'],
+    ['Hopper volume', 'Trichtervolumen', 'Volumen de la tolva', '0.8 m³', '0,8 m³', '0,8 m³'],
+    ['Pumpable concrete slump', 'Setzmaß des pumpfähigen Betons', 'Asentamiento del concreto bombeable', '160–220 (unit not stated)', '160–220 (Einheit nicht angegeben)', '160–220 (unidad sin especificar)'],
+    ['Maximum aggregate size', 'Maximale Korngröße', 'Tamaño máximo de árido admisible', '40 mm'],
+    ['Lubrication method', 'Schmierverfahren', 'Método de lubricación', 'Centralized lubrication', 'Zentralschmierung', 'Lubricación centralizada'],
+  ],
+};
+
+export const truck43 = {
+  id:'stal-43m', model:'43 m', category:'pumps',
+  images:[{url:'/assets/equipment/stal-43m.webp'}], specs:localizedSpecs(sections),
+  locales: {
+    en:{
+      name:'Truck-mounted concrete pump', type:'Boom pump', headline:['43 m truck-mounted','concrete pump'],
+      summary:'The 43 m boom pump reaches 42.8 m vertically, with a 38.5 m horizontal placing radius and a theoretical maximum output of 134 m³/h.',
+      description:'The boom reaches 42.8 m vertically and 29.3 m below the truck. The pump delivers a theoretical maximum of 134 m³/h.',
+      alt:'Side view of the STAL concrete pump truck with its blue boom folded and 43 m marked on the body.',
+    },
+    de:{
+      name:'Autobetonpumpe mit Verteilermast', type:'Autobetonpumpe', headline:['Autobetonpumpe','der 43-m-Klasse'],
+      summary:'Die Autobetonpumpe der 43-m-Klasse erreicht 42,8 m in der Höhe und einen horizontalen Verteilradius von 38,5 m. Der theoretische Förderstrom beträgt bis zu 134 m³/h.',
+      description:'Der Verteilermast erreicht eine Höhe von 42,8 m und eine Verteiltiefe von 29,3 m. Die theoretische Förderleistung beträgt bis zu 134 m³/h.',
+      alt:'Seitenansicht der STAL Autobetonpumpe mit eingeklapptem blauem Verteilermast und der Aufschrift 43 m.',
+    },
+    es:{
+      name:'Bomba de concreto sobre camión', type:'Bomba pluma', headline:['Bomba pluma','de 43 m'],
+      summary:'La bomba pluma de 43 m alcanza 42,8 m en vertical y un radio horizontal de distribución de 38,5 m. Su producción teórica máxima es de 134 m³/h.',
+      description:'La pluma alcanza 42,8 m en vertical y 29,3 m de profundidad. La bomba ofrece una producción teórica de hasta 134 m³/h.',
+      alt:'Vista lateral de la bomba de concreto STAL con la pluma azul plegada y la inscripción 43 m.',
+    },
+  },
+};
