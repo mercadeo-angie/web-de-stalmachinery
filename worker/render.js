@@ -54,6 +54,7 @@ const manuals = {
   'sp50-16-132': {model:'SP50.16.132', pagesPerLanguage:2},
   'sp100-21-338': {model:'SP100.21.338', pagesPerLanguage:2},
   'sp120-21-338': {model:'SP120.21.338', pagesPerLanguage:2},
+  'sinotruk-38m': {model:'Sinotruk 38 m', pagesPerLanguage:2},
   'faw-36m': {model:'FAW 36 m', pagesPerLanguage:3},
 };
 function card(p, catalog, lang) {

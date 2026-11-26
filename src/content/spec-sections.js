@@ -11,3 +11,11 @@ export const specSections = {
   dimensions: {"en":"Dimensions and weight","de":"Abmessungen und Gewicht","es":"Dimensiones y peso"},
 };
 export const ungrouped = { en: 'General specifications', de: 'Allgemeine Angaben', es: 'Características generales' };
+
+export function localizedSpecs(sections) {
+  return Object.entries(sections).flatMap(([section, rows]) =>
+    rows.map(([en, de, es, value, german = value, spanish = value]) => ({
+      section, en: {name: en, value}, de: {name: de, value: german}, es: {name: es, value: spanish},
+    }))
+  );
+}

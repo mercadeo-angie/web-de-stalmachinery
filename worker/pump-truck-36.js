@@ -1,3 +1,5 @@
+import { localizedSpecs } from '../src/content/spec-sections.js';
+
 // Technical data supplied for the left-hand-drive FAW 36 m truck.
 const sections = {
   chassis: [
@@ -80,15 +82,9 @@ const sections = {
   ],
 };
 
-const specs = Object.entries(sections).flatMap(([section, rows]) =>
-  rows.map(([en, de, es, value, german = value, spanish = value]) => ({
-    section, en: {name: en, value}, de: {name: de, value: german}, es: {name: es, value: spanish},
-  }))
-);
-
 export const faw36 = {
   id: 'faw-36m', model: 'FAW 36 m', category: 'pumps',
-  images: [{url:'/assets/equipment/faw-36m.webp'}], specs,
+  images: [{url:'/assets/equipment/faw-36m.webp'}], specs:localizedSpecs(sections),
   locales: {
     en: {
       name:'Truck-mounted concrete pump', type:'Boom pump', headline:['36 m truck-mounted', 'concrete pump'],
