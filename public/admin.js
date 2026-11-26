@@ -135,7 +135,7 @@
   for(const b of document.querySelectorAll('[data-close]')) b.addEventListener('click',()=>{if(!busy)b.closest('dialog').close();});
   byId('new').addEventListener('click',()=>openEditor());
   byId('pick').addEventListener('click',()=>photoPicker());
-  byId('add-spec').addEventListener('click',()=>{if(byId('specs').children.length<60)addSpec();});
+  byId('add-spec').addEventListener('click',()=>{if(byId('specs').children.length < Number(byId('specs').dataset.limit))addSpec();});
   byId('search').addEventListener('input',draw);
   byId('refresh').addEventListener('click',async()=>{
     try{const data=await request(api);items=data.items;draw();byId('status').textContent='';}

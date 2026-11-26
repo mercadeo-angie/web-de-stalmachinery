@@ -1,6 +1,6 @@
 ---
 import { categories } from '../content/categories.js';
-import { specSections, ungrouped } from '../content/spec-sections.js';
+import { maxSpecRows, specSections, ungrouped } from '../content/spec-sections.js';
 import { adminText } from '../content/admin.js';
 import { languageOptions, sitePath } from '../content/languages.js';
 interface Props { lang: 'en'|'de'|'es' }
@@ -41,7 +41,7 @@ const svg=['M3 16h18v4H3z M6 16V9h7v7 M13 11l4-5 4 4','M3 5h18v14H3z M4 16l5-5 4
 <label>{t.headline}<textarea lang={code} data-lang={code} data-key="headline" rows="2" maxlength="180"></textarea></label>
 <label>{t.description}<textarea lang={code} data-lang={code} data-key="description" rows="3" maxlength="1400"></textarea></label>
 <label>{t.alt}<input lang={code} data-lang={code} data-key="alt" maxlength="250"/></label></details></fieldset>)}</div></section>
-<section class="group"><div class="group-head"><h3>{t.specs}</h3><button type="button" class="btn light" id="add-spec">{t.specAdd}</button></div><div id="specs"></div></section>
+<section class="group"><div class="group-head"><h3>{t.specs}</h3><button type="button" class="btn light" id="add-spec">{t.specAdd}</button></div><div id="specs" data-limit={maxSpecRows}></div></section>
 </div><div class="dialog-foot"><p class="error" id="form-error" role="alert"></p><div><button type="button" class="btn light" data-close>{t.cancel}</button><button type="submit" id="save" class="btn primary">{t.save}</button></div></div></form></dialog>
 <dialog id="delete-dialog" class="small" aria-labelledby="delete-title"><div class="dialog-head"><h2 id="delete-title">{t.confirmTitle}</h2><button class="x" data-close type="button" aria-label={t.close}>×</button></div>
 <div class="dialog-content"><strong id="delete-name"></strong><p>{t.confirmText}</p><p class="error" id="delete-error" role="alert"></p></div><div class="dialog-foot"><div><button class="btn light" data-close type="button">{t.cancel}</button><button id="delete-confirm" class="btn danger" type="button">{t.confirmDelete}</button></div></div></dialog>

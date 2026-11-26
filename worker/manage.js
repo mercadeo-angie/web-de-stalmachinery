@@ -1,7 +1,7 @@
 import { initialize, listEquipment, unpack } from './catalog.js';
 
 import { categories, defaultCategory } from '../src/content/categories.js';
-import { specSections } from '../src/content/spec-sections.js';
+import { maxSpecRows, specSections } from '../src/content/spec-sections.js';
 
 export class RequestError extends Error {
   constructor(status, code) { super(code); this.status = status; }
@@ -27,7 +27,7 @@ function localize(copy) {
     headline:headline.length ? headline : [name], alt:text(copy.alt || '', 250) || name};
 }
 function specs(values, previous = []) {
-  requireValue(Array.isArray(values) && values.length<=60);
+  requireValue(Array.isArray(values) && values.length <= maxSpecRows);
   return values.map(row => {
     const result = {};
     for (const lang of ['en','es']) {

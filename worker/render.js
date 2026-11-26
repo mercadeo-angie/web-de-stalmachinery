@@ -49,18 +49,19 @@ function specificationList(specs, lang) {
     return (title ? `<h5>${title}</h5>` : '') + '<dl>' + rows.join('') + '</dl>';
   }).join('');
 }
-const manualModels = {
-  'p38x-5rz':'P38X-5RZ', 'sp50-16-132':'SP50.16.132',
-  'sp100-21-338':'SP100.21.338', 'sp120-21-338':'SP120.21.338',
+const manuals = {
+  'p38x-5rz': {model:'P38X-5RZ', pagesPerLanguage:2},
+  'sp50-16-132': {model:'SP50.16.132', pagesPerLanguage:2},
+  'sp100-21-338': {model:'SP100.21.338', pagesPerLanguage:2},
+  'sp120-21-338': {model:'SP120.21.338', pagesPerLanguage:2},
+  'faw-36m': {model:'FAW 36 m', pagesPerLanguage:3},
 };
 function card(p, catalog, lang) {
   const quoteLabel = catalog.quote;
-  const manual = {
-    en: ['Technical data sheet (PDF)',1], de: ['Technisches Datenblatt (PDF)',3], es: ['Ficha técnica (PDF)',5],
-  }[lang];
-  const hasManual = manualModels[p.id] === p.model;
-  const sheetLink = hasManual
-    ? `<a class="manual-link" href="/assets/equipment/${p.id}.pdf#page=${manual[1]}">${manual[0]}</a>` : '';
+  const labels = {en:'Technical data sheet (PDF)', de:'Technisches Datenblatt (PDF)', es:'Ficha técnica (PDF)'};
+  const manual = manuals[p.id];
+  const sheetLink = manual?.model === p.model
+    ? `<a class="manual-link" href="/assets/equipment/${p.id}.pdf#page=${1 + {en:0, de:1, es:2}[lang] * manual.pagesPerLanguage}">${labels[lang]}</a>` : '';
   const specs = specificationList(p.specs, lang);
   const gallery = p.images.slice(1).map((url,i) => `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" loading="lazy" alt="${p.model} · ${catalog.photo} ${i+2}"></a>`).join('');
   const isRendering = ['/assets/equipment/xg936n.jpg', '/assets/equipment/xg955n.jpg'].includes(p.images[0]);
