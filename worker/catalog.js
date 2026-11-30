@@ -6,7 +6,7 @@ import de from '../src/content/de.json' with { type: 'json' };
 import { categories, defaultCategory } from '../src/content/categories.js';
 import { loaders } from './loaders.js';
 import { sp80 } from './sp80.js';
-import { sp60Id, sp60Model, sp60Specs, correctSp60 } from './sp60.js';
+import { sp60Id, sp60Model, sp60Photo, sp60Specs, correctSp60 } from './sp60.js';
 import { sinotruk38 } from './pump-truck-sinotruk.js';
 import { truck43 } from './pump-truck-43.js';
 import { faw36 } from './pump-truck-36.js';
@@ -28,7 +28,7 @@ const concrete = es.catalog.products.map((p, i) => {
   }
   return {
     id: p.id, model: knownModels[i], category: defaultCategory({ locales }), locales,
-    images: p.id === sp60Id ? [] : [{ url: '/assets/equipment/' + p.id + '.jpg' }],
+    images: [{url: p.id === sp60Id ? sp60Photo : '/assets/equipment/' + p.id + '.jpg'}],
     specs: [...(p.id === sp60Id ? sp60Specs : []),
             {es: {name: 'Configuración', value: configurations[i][0]},
              en: {name: 'Configuration', value: configurations[i][1]},
@@ -52,7 +52,7 @@ function addRelease(db, key, records) {
 }
 
 export async function initialize(db) {
-  const latest = 'stal-43m-v1';
+  const latest = 'sp60-132rs-photo-v1';
   const dieselSheets = 'sp100-sp120-technical-sheets-v1';
   const truckRelease = 'p38x-five-section-manual-v1';
   if (await db.prepare('SELECT key FROM catalog_state WHERE key=?').bind(latest).first()) return;
@@ -88,7 +88,16 @@ export async function initialize(db) {
     db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind(dieselSheets),
     ...addRelease(db, 'faw-36m-v1', [faw36]),
     ...addRelease(db, 'sinotruk-38m-v1', [sinotruk38]),
-    ...addRelease(db, latest, [truck43]),
+    ...addRelease(db, 'stal-43m-v1', [truck43]),
+    db.prepare(`
+      UPDATE equipment SET revision=revision+1,
+        document=json_insert(document, '$.images[#]', json_object('url',?1))
+      WHERE id=?2 AND model_key=lower(?3)
+        AND json_array_length(document,'$.images') < 8
+        AND NOT EXISTS (SELECT 1 FROM json_each(document,'$.images') WHERE json_extract(value,'$.url')=?1)
+        AND NOT EXISTS (SELECT 1 FROM catalog_state WHERE key=?4)
+    `).bind(sp60Photo,sp60Id,sp60Model,latest),
+    db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind(latest),
   ]);
 }
 

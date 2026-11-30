@@ -37,6 +37,7 @@ const parameters = [
 
 export const sp60Model = 'SP60.13.132RS';
 export const sp60Id = 'sp60-13-132rs';
+export const sp60Photo = '/assets/equipment/sp60-13-132rs.webp';
 export const sp60Specs = parameters.map(([en, de, es, value, german = value, spanish = value]) => ({
   en: {name: en, value}, de: {name: de, value: german}, es: {name: es, value: spanish},
 }));

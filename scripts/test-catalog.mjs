@@ -153,11 +153,17 @@ try {
   assert.equal(manual.headers.get('content-type'),'application/pdf');
   assert.deepEqual(Buffer.from(await manual.arrayBuffer()),await readFile('public/assets/equipment/p38x-5rz.pdf'));
   assert.deepEqual(editedTruck.specs,truck.specs);
-  assert.deepEqual(sp60.images, []);
+  const sp60Photo='/assets/equipment/sp60-13-132rs.webp';
+  assert.deepEqual(sp60.images,[{url:sp60Photo}]);
+  const sp60Asset=await check(await get(sp60Photo),200);
+  assert.equal(sp60Asset.headers.get('content-type'),'image/webp');
+  assert.deepEqual(Buffer.from(await sp60Asset.arrayBuffer()),await readFile('public'+sp60Photo));
   assert.equal(sp60.specs.length, 30);
   for (const [lang,path] of [['en','/'],['de','/de/'],['es','/es/']]) {
     const page = await (await get(path+'?category=pumps')).text();
     const card = page.match(/<article class="product" id="sp60-13-132rs"[^>]*>([\s\S]*?)<\/article>/)[1];
+    assert.ok(card.includes('src="'+sp60Photo+'"') && card.includes(sp60.locales[lang].alt));
+    assert.ok(page.includes('id="slide-sp60-13-132rs"'));
     for (const spec of sp60.specs) {
       assert.ok(card.includes(spec[lang].name) && card.includes(spec[lang].value));
     }
@@ -216,8 +222,8 @@ try {
   assert.equal((await items()).length,12);
   await check(await get(url),404);
   const db=await mf.getD1Database('DB');
-  const resetTruckReleases=db.prepare('DELETE FROM catalog_state WHERE key IN (?,?,?)')
-    .bind('faw-36m-v1','sinotruk-38m-v1','stal-43m-v1');
+  const resetTruckReleases=db.prepare('DELETE FROM catalog_state WHERE key IN (?,?,?,?)')
+    .bind('faw-36m-v1','sinotruk-38m-v1','stal-43m-v1','sp60-132rs-photo-v1');
   // Each release adds its truck once and preserves the other records and their revisions.
   for (const {id} of boomTrucks) {
     const before=(await items()).filter(item=>item.id!==id);
@@ -242,9 +248,9 @@ try {
   ]);
   const upgraded = (await items()).find(item => item.id === sp60.id);
   assert.equal(upgraded.model,'SP60.13.132RS');
-  assert.equal(upgraded.revision,5);
+  assert.equal(upgraded.revision,6);
   assert.equal(upgraded.locales.en.summary,'Custom copy for STAL SP60.13.132RS.');
-  assert.deepEqual(upgraded.images,[legacy.images[1]]);
+  assert.deepEqual(upgraded.images,[legacy.images[1],{url:sp60Photo}]);
   assert.equal(upgraded.specs[0].en.value,'60 m³/h');
   assert.deepEqual(upgraded.specs.at(-1),legacy.specs[0]);
   assert.equal((await items()).filter(item => item.model.startsWith('SP60')).length,1);
