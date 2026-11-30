@@ -27,7 +27,7 @@ export const sp80 = {
   id: 'sp80-16-176rs',
   model: 'SP80.16.176RS',
   category: 'pumps',
-  images: [],
+  images: [{url:'/assets/equipment/sp80-16-176rs.webp'}],
   locales: {
     en: {
       name: 'Stationary concrete pump', type: 'Stationary pump', headline: ['Stationary', 'concrete pump.'],

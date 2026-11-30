@@ -51,8 +51,22 @@ function addRelease(db, key, records) {
   ];
 }
 
+function addProductPhoto(db, release, id, model, photo) {
+  return [
+    db.prepare(`
+      UPDATE equipment SET revision=revision+1,
+        document=json_insert(document, '$.images[#]', json_object('url',?1))
+      WHERE id=?2 AND model_key=lower(?3)
+        AND json_array_length(document,'$.images') < 8
+        AND NOT EXISTS (SELECT 1 FROM json_each(document,'$.images') WHERE json_extract(value,'$.url')=?1)
+        AND NOT EXISTS (SELECT 1 FROM catalog_state WHERE key=?4)
+    `).bind(photo,id,model,release),
+    db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind(release),
+  ];
+}
+
 export async function initialize(db) {
-  const latest = 'sp60-132rs-photo-v1';
+  const latest = 'sp80-176rs-photo-v1';
   const dieselSheets = 'sp100-sp120-technical-sheets-v1';
   const truckRelease = 'p38x-five-section-manual-v1';
   if (await db.prepare('SELECT key FROM catalog_state WHERE key=?').bind(latest).first()) return;
@@ -89,15 +103,8 @@ export async function initialize(db) {
     ...addRelease(db, 'faw-36m-v1', [faw36]),
     ...addRelease(db, 'sinotruk-38m-v1', [sinotruk38]),
     ...addRelease(db, 'stal-43m-v1', [truck43]),
-    db.prepare(`
-      UPDATE equipment SET revision=revision+1,
-        document=json_insert(document, '$.images[#]', json_object('url',?1))
-      WHERE id=?2 AND model_key=lower(?3)
-        AND json_array_length(document,'$.images') < 8
-        AND NOT EXISTS (SELECT 1 FROM json_each(document,'$.images') WHERE json_extract(value,'$.url')=?1)
-        AND NOT EXISTS (SELECT 1 FROM catalog_state WHERE key=?4)
-    `).bind(sp60Photo,sp60Id,sp60Model,latest),
-    db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind(latest),
+    ...addProductPhoto(db, 'sp60-132rs-photo-v1', sp60Id, sp60Model, sp60Photo),
+    ...addProductPhoto(db, latest, sp80.id, sp80.model, sp80.images[0].url),
   ]);
 }
 

@@ -173,7 +173,11 @@ try {
   const pump = initial.find(item => item.model === 'SP80.16.176RS');
   assert.equal(pump.category,'pumps');
   assert.equal(pump.specs.length,21);
-  assert.deepEqual(pump.images,[]);
+  const sp80Photo='/assets/equipment/sp80-16-176rs.webp';
+  assert.deepEqual(pump.images,[{url:sp80Photo}]);
+  const sp80Asset=await check(await get(sp80Photo),200);
+  assert.equal(sp80Asset.headers.get('content-type'),'image/webp');
+  assert.deepEqual(Buffer.from(await sp80Asset.arrayBuffer()),await readFile('public'+sp80Photo));
   for (const [code,path] of [['en','/'],['de','/de/'],['es','/es/']]) {
     const page = await (await get(path+'?category=pumps')).text();
     const card = page.match(/<article class="product" id="sp80-16-176rs"[^>]*>([\s\S]*?)<\/article>/)[1];
@@ -182,7 +186,8 @@ try {
       assert.ok(card.includes(field[code].value));
     }
     assert.ok(!page.includes('src="undefined"'));
-    assert.ok(!page.includes('id="slide-sp80-16-176rs"'));
+    assert.ok(page.includes('id="slide-sp80-16-176rs"'));
+    assert.ok(card.includes('src="'+sp80Photo+'"') && card.includes(pump.locales[code].alt));
     assert.ok(card.includes('STAL%20SP80.16.176RS'));
   }
   const savedPump = (await (await check(await save(draft(pump),{},pump),200)).json()).item;
@@ -222,8 +227,15 @@ try {
   assert.equal((await items()).length,12);
   await check(await get(url),404);
   const db=await mf.getD1Database('DB');
-  const resetTruckReleases=db.prepare('DELETE FROM catalog_state WHERE key IN (?,?,?,?)')
-    .bind('faw-36m-v1','sinotruk-38m-v1','stal-43m-v1','sp60-132rs-photo-v1');
+  // Upgrading an edited SP80 adds the supplied photograph once, after any existing images.
+  const beforePhoto=(await items()).find(item=>item.id===pump.id);
+  await db.prepare('DELETE FROM catalog_state WHERE key=?').bind('sp80-176rs-photo-v1').run();
+  const withFactoryPhoto=(await items()).find(item=>item.id===pump.id);
+  assert.deepEqual(withFactoryPhoto.images,[...beforePhoto.images,{url:sp80Photo}]);
+  assert.equal(withFactoryPhoto.revision,beforePhoto.revision+1);
+  assert.deepEqual((await items()).find(item=>item.id===pump.id),withFactoryPhoto);
+  const resetTruckReleases=db.prepare('DELETE FROM catalog_state WHERE key IN (?,?,?,?,?)')
+    .bind('faw-36m-v1','sinotruk-38m-v1','stal-43m-v1','sp60-132rs-photo-v1','sp80-176rs-photo-v1');
   // Each release adds its truck once and preserves the other records and their revisions.
   for (const {id} of boomTrucks) {
     const before=(await items()).filter(item=>item.id!==id);
