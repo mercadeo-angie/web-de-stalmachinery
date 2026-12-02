@@ -42,6 +42,7 @@ try {
   assert.equal(JSON.parse(admin.match(/id="catalog-data">(.*?)<\/script>/)[1]).length,12);
   for (const [code, path, story] of [['en','/','Our story'],['de','/de/','Unsere Geschichte'],['es','/es/','Nuestra historia']]) {
     const home = await (await check(await get(path),200)).text();
+    assert.doesNotMatch(home,/\b(?:FAW|Sinotruk)\b/i);
     assert.ok(home.includes('<html lang="'+code+'"'));
     assert.ok(home.indexOf(story) >= 0 && home.indexOf(story) < home.indexOf('data-slide'));
     assert.deepEqual([...home.matchAll(/<a [^>]*?hreflang="(en|de|es)"[^>]*?data-lang-link/g)].map(match => match[1]),['en','de','es']);
@@ -87,7 +88,7 @@ try {
     }
   }
   assert.deepEqual(idsOnPage(await (await get('/?category=mixers')).text()),['m-16']);
-  assert.deepEqual(idsOnPage(await (await get('/?category=pumps')).text()),['p38x-5rz','sp60-13-132rs','sp80-16-176rs','sp50-16-132','sp100-21-338','sp120-21-338','faw-36m','sinotruk-38m','stal-43m']);
+  assert.deepEqual(idsOnPage(await (await get('/?category=pumps')).text()),['p38x-5rz','sp60-13-132rs','sp80-16-176rs','sp50-16-132','sp100-21-338','sp120-21-338','truck-mounted-boom-pump-36m','truck-mounted-boom-pump-38m','stal-43m']);
   for (const model of newModels) {
     const src=initial.find(record=>record.model===model).images[0].url;
     const response=await check(await get(src),200);
@@ -99,8 +100,8 @@ try {
     assert.deepEqual(Buffer.from(await pdf.arrayBuffer()),await readFile('public'+pdfPath));
   }
   const boomTrucks=[
-    {id:'faw-36m',model:'FAW 36 m',specRows:64,pages:3,values:['105 m³/h','8 MPa','420 L']},
-    {id:'sinotruk-38m',model:'Sinotruk 38 m',specRows:39,pages:2,values:['350 HP','370°','600 L','28 t','8 MPa']},
+    {id:'truck-mounted-boom-pump-36m',model:'36 m Truck-Mounted Boom Pump',specRows:63,pages:3,values:['105 m³/h','8 MPa','420 L']},
+    {id:'truck-mounted-boom-pump-38m',model:'38 m Truck-Mounted Boom Pump',specRows:38,pages:2,values:['350 HP','370°','600 L','28 t','8 MPa']},
     {id:'stal-43m',model:'43 m',specRows:49,pages:3,values:['134 m³/h','8641 mm','9304 mm','9069 mm','125 mm','800 L','32 t']},
   ];
   for (const {id,model,specRows,pages,values} of boomTrucks) {
@@ -114,8 +115,8 @@ try {
       for (const spec of item.specs) assert.ok(card.includes(spec[lang].name) && card.includes(spec[lang].value));
       for (const value of [...values,'mailto:sales@stalmachinery.com',encodeURIComponent('STAL '+model),
           id+'.webp',id+'.pdf#page='+(1+offset*pages)]) assert.ok(card.includes(value));
-      if (id==='faw-36m') assert.ok(!/500 mL|Hydraulic oil tank capacity|Hydrauliköltankinhalt|Capacidad del tanque de aceite hidráulico/i.test(card));
-      if (id==='sinotruk-38m') assert.ok(!card.includes('m³/h'));
+      if (id==='truck-mounted-boom-pump-36m') assert.ok(!/500 mL|Hydraulic oil tank capacity|Hydrauliköltankinhalt|Capacidad del tanque de aceite hidráulico/i.test(card));
+      if (id==='truck-mounted-boom-pump-38m') assert.ok(!card.includes('m³/h'));
     }
     for (const [ext,mime] of [['webp','image/webp'],['pdf','application/pdf']]) {
       const path='/assets/equipment/'+id+'.'+ext;
@@ -126,7 +127,7 @@ try {
     const updated=(await (await check(await save(draft(item),{},item),200)).json()).item;
     assert.deepEqual(updated.specs,item.specs);
   }
-  assert.deepEqual([...new Set(initial.find(item=>item.id==='faw-36m').specs.map(spec=>spec.section))],
+  assert.deepEqual([...new Set(initial.find(item=>item.id==='truck-mounted-boom-pump-36m').specs.map(spec=>spec.section))],
     ['chassis','boom','electrical','hydraulics','cleaning','dimensions','pumping']);
   const sp60 = initial.find(item => item.model === 'SP60.13.132RS');
   const truck = initial.find(s=>s.model==='P38X-5RZ');
@@ -227,15 +228,41 @@ try {
   assert.equal((await items()).length,12);
   await check(await get(url),404);
   const db=await mf.getD1Database('DB');
+  // Existing databases use the old IDs. Renaming must preserve customized data and row order.
+  for (const [legacyId,brand,size] of [['faw-36m','FAW',36],['sinotruk-38m','Sinotruk',38]]) {
+    const id='truck-mounted-boom-pump-'+size+'m';
+    const current=initial.find(item=>item.id===id);
+    const stored={...structuredClone(current), id:legacyId, model:brand+' '+size+' m'};
+    delete stored.revision;
+    stored.locales.es.summary='Versión '+brand+' con una opción especial.';
+    stored.images=[{url:'/assets/equipment/'+legacyId+'.webp'},{url:'/media/'+legacyId+'/dealer.jpg'}];
+    stored.specs.push({en:{name:'Chassis make',value:brand},es:{name:'Marca del chasis',value:brand}});
+    const before=await db.prepare('SELECT position FROM equipment WHERE id=?').bind(id).first();
+    await db.batch([
+      db.prepare('UPDATE equipment SET id=?, model_key=?, document=?, revision=7 WHERE id=?').bind(legacyId,stored.model.toLowerCase(),JSON.stringify(stored),id),
+      db.prepare('DELETE FROM catalog_state WHERE key=?').bind('boom-pump-commercial-names-v1'),
+    ]);
+    const renamed=(await items()).find(item=>item.id===id);
+    assert.equal(renamed.revision,8);
+    assert.equal(renamed.model,size+' m Truck-Mounted Boom Pump');
+    assert.equal(renamed.locales.es.summary,'Versión con una opción especial.');
+    assert.deepEqual(renamed.images,[...current.images,stored.images[1]]);
+    assert.deepEqual(renamed.specs,current.specs);
+    assert.deepEqual(await db.prepare('SELECT position FROM equipment WHERE id=?').bind(id).first(),before);
+    assert.ok(!(await items()).some(item=>item.id===legacyId));
+    const oldPdf=await mf.dispatchFetch(origin+'/assets/equipment/'+legacyId+'.pdf',{redirect:'manual'});
+    assert.equal(oldPdf.status,308);
+    assert.equal(new URL(oldPdf.headers.get('location')).pathname,'/assets/equipment/'+id+'.pdf');
+  }
   // Upgrading an edited SP80 adds the supplied photograph once, after any existing images.
   const beforePhoto=(await items()).find(item=>item.id===pump.id);
-  await db.prepare('DELETE FROM catalog_state WHERE key=?').bind('sp80-176rs-photo-v1').run();
+  await db.prepare('DELETE FROM catalog_state WHERE key IN (?,?)').bind('sp80-176rs-photo-v1','boom-pump-commercial-names-v1').run();
   const withFactoryPhoto=(await items()).find(item=>item.id===pump.id);
   assert.deepEqual(withFactoryPhoto.images,[...beforePhoto.images,{url:sp80Photo}]);
   assert.equal(withFactoryPhoto.revision,beforePhoto.revision+1);
   assert.deepEqual((await items()).find(item=>item.id===pump.id),withFactoryPhoto);
-  const resetTruckReleases=db.prepare('DELETE FROM catalog_state WHERE key IN (?,?,?,?,?)')
-    .bind('faw-36m-v1','sinotruk-38m-v1','stal-43m-v1','sp60-132rs-photo-v1','sp80-176rs-photo-v1');
+  const resetTruckReleases=db.prepare('DELETE FROM catalog_state WHERE key IN (?,?,?,?,?,?)')
+    .bind('faw-36m-v1','sinotruk-38m-v1','stal-43m-v1','sp60-132rs-photo-v1','sp80-176rs-photo-v1','boom-pump-commercial-names-v1');
   // Each release adds its truck once and preserves the other records and their revisions.
   for (const {id} of boomTrucks) {
     const before=(await items()).filter(item=>item.id!==id);

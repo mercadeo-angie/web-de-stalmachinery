@@ -6,6 +6,8 @@ const selectedCategory = document.querySelector('.catalog-filter[aria-current="t
 const sections = Array.from(document.querySelectorAll('main section[id]'));
 
 const legacyModels = {
+  '#faw-36m': 'truck-mounted-boom-pump-36m',
+  '#sinotruk-38m': 'truck-mounted-boom-pump-38m',
   '#sp60-13-118rs': 'sp60-13-132rs',
   '#ap100': 'sp100-21-338',
   '#sp120': 'sp120-21-338',

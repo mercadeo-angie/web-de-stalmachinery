@@ -55,8 +55,8 @@ const manuals = {
   'sp100-21-338': {model:'SP100.21.338', pagesPerLanguage:2},
   'sp120-21-338': {model:'SP120.21.338', pagesPerLanguage:2},
   'stal-43m': {model:'43 m', pagesPerLanguage:3},
-  'sinotruk-38m': {model:'Sinotruk 38 m', pagesPerLanguage:2},
-  'faw-36m': {model:'FAW 36 m', pagesPerLanguage:3},
+  'truck-mounted-boom-pump-38m': {model:'38 m Truck-Mounted Boom Pump', pagesPerLanguage:2},
+  'truck-mounted-boom-pump-36m': {model:'36 m Truck-Mounted Boom Pump', pagesPerLanguage:3},
 };
 function card(p, catalog, lang) {
   const quoteLabel = catalog.quote;

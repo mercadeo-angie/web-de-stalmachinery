@@ -60,8 +60,8 @@
           "Truck-mounted",
           "boom pump."
         ],
-        "description": "The articulated boom guides the concrete discharge to the point of placement. The pump and boom are mounted on a FAW truck chassis.",
-        "summary": "A FAW truck-mounted pump with an articulated boom for concrete distribution on site.",
+        "description": "The articulated boom guides the concrete discharge to the point of placement. The pump and boom are mounted on a truck chassis.",
+        "summary": "A truck-mounted pump with an articulated boom for concrete distribution on site.",
         "alt": "STAL P38X-5RZ boom pump with a white cab and a folded blue boom on the truck."
       },
       {
@@ -73,8 +73,8 @@
           "mixer truck."
         ],
         "description": "The rotating drum keeps fresh concrete in motion as it travels from the batching plant to the discharge point.",
-        "summary": "A FAW truck with a mixer drum for transporting fresh concrete from the batching plant to the jobsite.",
-        "alt": "Side view of the STAL M-16 concrete mixer with a white FAW cab and gray drum."
+        "summary": "A truck with a mixer drum for transporting fresh concrete from the batching plant to the jobsite.",
+        "alt": "Side view of the STAL M-16 concrete mixer with a white cab and gray drum."
       },
       {
         "id": "sp60-13-132rs",

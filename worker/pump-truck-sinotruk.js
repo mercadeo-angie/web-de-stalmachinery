@@ -2,7 +2,6 @@ import { localizedSpecs } from '../src/content/spec-sections.js';
 
 const sections = {
   chassis: [
-    ['Chassis make', 'Fahrgestellhersteller', 'Marca del chasis', 'Sinotruk'],
     ['Engine power', 'Motorleistung', 'Potencia del motor', '350 HP'],
     ['Drive configuration', 'Antriebsformel', 'Configuración de tracción', '6 × 4'],
     ['Emission standard', 'Abgasnorm', 'Norma de emisiones', 'EURO 6'],
@@ -54,27 +53,42 @@ const sections = {
   ],
 };
 
-export const sinotruk38 = {
-  id:'sinotruk-38m', model:'Sinotruk 38 m', category:'pumps',
-  images:[{url:'/assets/equipment/sinotruk-38m.webp'}], specs:localizedSpecs(sections),
+export const boomPump38 = {
+  id:"truck-mounted-boom-pump-38m", model:"38 m Truck-Mounted Boom Pump", category:'pumps',
+  images:[{url:"/assets/equipment/truck-mounted-boom-pump-38m.webp"}], specs:localizedSpecs(sections),
   locales: {
-    en:{
-      name:'Truck-mounted concrete pump', type:'Boom pump', headline:['38 m concrete pump', 'on a Sinotruk chassis'],
-      summary:'The 350 HP Sinotruk 6 × 4 carries an RZ-folding boom with 38 m of vertical reach and a 34 m horizontal placing radius.',
-      description:'The RZ boom reaches 38 m vertically and 25 m below the truck. The left-hand-drive Sinotruk chassis has a 350 HP engine.',
-      alt:'Side view of the three-axle STAL Sinotruk concrete pump truck with a folded blue boom and a 38 m marking.',
+    "en": {
+      "name": "Truck-mounted concrete pump",
+      "type": "Boom pump",
+      "headline": [
+        "38 m Truck-Mounted",
+        "Boom Pump"
+      ],
+      "summary": "The 350 HP, 6 × 4 chassis carries an RZ-folding boom with 38 m of vertical reach and a 34 m horizontal placing radius.",
+      "description": "The RZ boom reaches 38 m vertically and 25 m below the truck. The left-hand-drive chassis has a 350 HP engine.",
+      "alt": "Side view of the three-axle STAL concrete pump truck with a folded blue boom and a 38 m marking."
     },
-    de:{
-      name:'Autobetonpumpe mit Verteilermast', type:'Autobetonpumpe', headline:['38-m-Autobetonpumpe', 'auf Sinotruk-Fahrgestell'],
-      summary:'Der Verteilermast mit RZ-Faltung auf dem 350 HP starken Sinotruk-6×4-Fahrgestell erreicht 38 m in der Höhe und einen horizontalen Verteilradius von 34 m.',
-      description:'Der Mast mit RZ-Faltung erreicht 38 m in der Höhe und eine Verteiltiefe von 25 m. Das linksgelenkte Sinotruk-Fahrgestell hat eine Motorleistung von 350 HP.',
-      alt:'Seitenansicht der dreiachsigen STAL Sinotruk mit eingeklapptem blauem Verteilermast und der Aufschrift 38 m.',
+    "de": {
+      "name": "Autobetonpumpe mit Verteilermast",
+      "type": "Autobetonpumpe",
+      "headline": [
+        "Autobetonpumpe",
+        "der 38-m-Klasse"
+      ],
+      "summary": "Der Verteilermast mit RZ-Faltung auf dem 350 HP starken 6×4-Fahrgestell erreicht 38 m in der Höhe und einen horizontalen Verteilradius von 34 m.",
+      "description": "Der Mast mit RZ-Faltung erreicht 38 m in der Höhe und eine Verteiltiefe von 25 m. Das linksgelenkte Fahrgestell hat eine Motorleistung von 350 HP.",
+      "alt": "Seitenansicht der dreiachsigen STAL mit eingeklapptem blauem Verteilermast und der Aufschrift 38 m."
     },
-    es:{
-      name:'Bomba de concreto sobre camión', type:'Bomba pluma', headline:['Bomba pluma de 38 m', 'sobre chasis Sinotruk'],
-      summary:'Sobre un chasis Sinotruk 6 × 4 de 350 HP, la pluma con plegado RZ alcanza 38 m en vertical y un radio horizontal de distribución de 34 m.',
-      description:'La pluma con plegado RZ alcanza 38 m en vertical y 25 m de profundidad. El chasis Sinotruk cuenta con volante a la izquierda y motor de 350 HP.',
-      alt:'Vista lateral de la bomba STAL Sinotruk de tres ejes, con pluma azul plegada y la inscripción 38 m.',
-    },
+    "es": {
+      "name": "Bomba de concreto sobre camión",
+      "type": "Bomba pluma",
+      "headline": [
+        "Bomba pluma",
+        "de 38 m"
+      ],
+      "summary": "Sobre un chasis 6 × 4 de 350 HP, la pluma con plegado RZ alcanza 38 m en vertical y un radio horizontal de distribución de 34 m.",
+      "description": "La pluma con plegado RZ alcanza 38 m en vertical y 25 m de profundidad. El chasis cuenta con volante a la izquierda y motor de 350 HP.",
+      "alt": "Vista lateral de la bomba STAL de tres ejes, con pluma azul plegada y la inscripción 38 m."
+    }
   },
 };

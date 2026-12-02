@@ -1,4 +1,5 @@
 import { shells, assets } from 'virtual:stal-assets';
+import { previousBoomPumpIds } from './boom-pump-names.js';
 import { listEquipment } from './catalog.js';
 import { renderPublic } from './render.js';
 import { manage, RequestError } from './manage.js';
@@ -30,7 +31,7 @@ async function route(request,env,ctx) {
   const api=path.match(/^\/api\/admin\/equipment(?:\/([a-z0-9-]{1,80}))?\/?$/);
   if (api) {
     if (!admin) return json({error:'forbidden'},403);
-    return json(await manage(request,env,api[1],ctx),request.method==='POST'?201:200);
+    return json(await manage(request,env,Object.hasOwn(previousBoomPumpIds,api[1]) ? previousBoomPumpIds[api[1]] : api[1],ctx),request.method==='POST'?201:200);
   }
   if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405});
   const page = path.match(/^\/(?:(en|de|es)(?=\/|$)\/?)?(admin(?=\/|$)\/?)?(?:index\.html)?$/);
@@ -50,6 +51,11 @@ async function route(request,env,ctx) {
     const headers=new Headers({'cache-control':'private, max-age=3600','x-content-type-options':'nosniff'});
     item.writeHttpMetadata(headers); headers.set('etag',item.httpEtag);
     return new Response(item.body,{headers});
+  }
+  const legacyAsset=path.match(/^\/assets\/equipment\/([a-z0-9-]+)\.(pdf|webp)$/);
+  if (legacyAsset && Object.hasOwn(previousBoomPumpIds,legacyAsset[1])) {
+    url.pathname='/assets/equipment/'+previousBoomPumpIds[legacyAsset[1]]+'.'+legacyAsset[2];
+    return Response.redirect(url.toString(),308);
   }
   const asset=Object.hasOwn(assets,path) && assets[path];
   if (!asset) return new Response('Not found',{status:404});

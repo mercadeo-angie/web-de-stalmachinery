@@ -1,10 +1,9 @@
 import { localizedSpecs } from '../src/content/spec-sections.js';
 
-// Technical data supplied for the left-hand-drive FAW 36 m truck.
+// Technical data supplied for the 36 m truck-mounted boom pump.
 const sections = {
   chassis: [
     ['Nominal boom class', 'Nennklasse des Masts', 'Clase nominal de la pluma', '36 m'],
-    ['Chassis make', 'Fahrgestellhersteller', 'Marca del chasis', 'FAW'],
     ['Product code', 'Produktcode', 'Código de producto', 'Q05AX484G4Q7L00MD'],
     ['Vehicle model', 'Fahrzeugmodell', 'Modelo del vehículo', 'CA5181P28K2L4E5A80'],
     ['Drive configuration', 'Antriebsformel', 'Configuración de tracción', '4 × 2'],
@@ -82,27 +81,42 @@ const sections = {
   ],
 };
 
-export const faw36 = {
-  id: 'faw-36m', model: 'FAW 36 m', category: 'pumps',
-  images: [{url:'/assets/equipment/faw-36m.webp'}], specs:localizedSpecs(sections),
+export const boomPump36 = {
+  id:"truck-mounted-boom-pump-36m", model:"36 m Truck-Mounted Boom Pump", category:'pumps',
+  images:[{url:"/assets/equipment/truck-mounted-boom-pump-36m.webp"}], specs:localizedSpecs(sections),
   locales: {
-    en: {
-      name:'Truck-mounted concrete pump', type:'Boom pump', headline:['36 m truck-mounted', 'concrete pump'],
-      summary:'Built on a left-hand-drive FAW 4 × 2 chassis, the boom reaches 35.1 m vertically and 31.2 m horizontally. The pump delivers a theoretical maximum of 105 m³/h.',
-      description:'A left-hand-drive FAW chassis carries a placing boom with 35.1 m of vertical reach and a concrete pump rated at up to 105 m³/h theoretical output.',
-      alt:'Side view of the STAL FAW 36 m concrete pump truck with its blue boom folded.',
+    "en": {
+      "name": "Truck-mounted concrete pump",
+      "type": "Boom pump",
+      "headline": [
+        "36 m Truck-Mounted",
+        "Boom Pump"
+      ],
+      "summary": "Built on a left-hand-drive 4 × 2 chassis, the boom reaches 35.1 m vertically and 31.2 m horizontally. The pump delivers a theoretical maximum of 105 m³/h.",
+      "description": "A left-hand-drive chassis carries a placing boom with 35.1 m of vertical reach and a concrete pump rated at up to 105 m³/h theoretical output.",
+      "alt": "Side view of the STAL 36 m concrete pump truck with its blue boom folded."
     },
-    de: {
-      name:'Autobetonpumpe mit Verteilermast', type:'Autobetonpumpe', headline:['Autobetonpumpe', 'der 36-m-Klasse'],
-      summary:'Der Verteilermast auf dem linksgelenkten FAW-4×2-Fahrgestell erreicht 35,1 m in der Höhe und 31,2 m in der Horizontalen. Der theoretische Förderstrom beträgt bis zu 105 m³/h.',
-      description:'Das linksgelenkte FAW-Fahrgestell trägt einen Verteilermast mit 35,1 m vertikaler Reichhöhe. Die Pumpe erreicht einen theoretischen Förderstrom von bis zu 105 m³/h.',
-      alt:'Seitenansicht der STAL FAW 36 m mit eingeklapptem blauem Verteilermast.',
+    "de": {
+      "name": "Autobetonpumpe mit Verteilermast",
+      "type": "Autobetonpumpe",
+      "headline": [
+        "Autobetonpumpe",
+        "der 36-m-Klasse"
+      ],
+      "summary": "Der Verteilermast auf dem linksgelenkten 4×2-Fahrgestell erreicht 35,1 m in der Höhe und 31,2 m in der Horizontalen. Der theoretische Förderstrom beträgt bis zu 105 m³/h.",
+      "description": "Das linksgelenkte Fahrgestell trägt einen Verteilermast mit 35,1 m vertikaler Reichhöhe. Die Pumpe erreicht einen theoretischen Förderstrom von bis zu 105 m³/h.",
+      "alt": "Seitenansicht der STAL 36 m mit eingeklapptem blauem Verteilermast."
     },
-    es: {
-      name:'Bomba de concreto sobre camión', type:'Bomba pluma', headline:['Bomba pluma', 'de 36 m'],
-      summary:'Montada sobre un chasis FAW 4 × 2 con volante a la izquierda, la pluma alcanza 35,1 m en vertical y un radio horizontal de 31,2 m. La producción teórica máxima es de 105 m³/h.',
-      description:'El chasis FAW con volante a la izquierda incorpora una pluma de 35,1 m de alcance vertical y una bomba con producción teórica de hasta 105 m³/h.',
-      alt:'Vista lateral de la bomba de concreto STAL FAW de 36 m con la pluma azul plegada.',
-    },
+    "es": {
+      "name": "Bomba de concreto sobre camión",
+      "type": "Bomba pluma",
+      "headline": [
+        "Bomba pluma",
+        "de 36 m"
+      ],
+      "summary": "Montada sobre un chasis 4 × 2 con volante a la izquierda, la pluma alcanza 35,1 m en vertical y un radio horizontal de 31,2 m. La producción teórica máxima es de 105 m³/h.",
+      "description": "El chasis con volante a la izquierda incorpora una pluma de 35,1 m de alcance vertical y una bomba con producción teórica de hasta 105 m³/h.",
+      "alt": "Vista lateral de la bomba de concreto STAL de 36 m con la pluma azul plegada."
+    }
   },
 };

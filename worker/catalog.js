@@ -7,9 +7,10 @@ import { categories, defaultCategory } from '../src/content/categories.js';
 import { loaders } from './loaders.js';
 import { sp80 } from './sp80.js';
 import { sp60Id, sp60Model, sp60Photo, sp60Specs, correctSp60 } from './sp60.js';
-import { sinotruk38 } from './pump-truck-sinotruk.js';
+import { boomPumpNamesRelease, updateBoomPumpNames } from './boom-pump-names.js';
+import { boomPump38 } from './pump-truck-sinotruk.js';
 import { truck43 } from './pump-truck-43.js';
-import { faw36 } from './pump-truck-36.js';
+import { boomPump36 } from './pump-truck-36.js';
 import { pumpTruckSpecs } from './pump-truck-38.js';
 import { additionalPumps, correctPumpModels, addDieselPumpSheets } from './concrete-pumps.js';
 
@@ -36,7 +37,7 @@ const concrete = es.catalog.products.map((p, i) => {
   };
 });
 
-const seed = [...concrete, ...loaders, sp80, ...additionalPumps, faw36, sinotruk38, truck43];
+const seed = [...concrete, ...loaders, sp80, ...additionalPumps, boomPump36, boomPump38, truck43];
 
 // Apply each release once. Keep the catalog order, edits and intentional deletions.
 function addRelease(db, key, records) {
@@ -66,6 +67,13 @@ function addProductPhoto(db, release, id, model, photo) {
 }
 
 export async function initialize(db) {
+  if (await db.prepare('SELECT key FROM catalog_state WHERE key=?').bind(boomPumpNamesRelease).first()) return;
+  await updateBoomPumpNames(db, {[boomPump36.id]:boomPump36, [boomPump38.id]:boomPump38});
+  await initializeInventory(db);
+  await db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind(boomPumpNamesRelease).run();
+}
+
+async function initializeInventory(db) {
   const latest = 'sp80-176rs-photo-v1';
   const dieselSheets = 'sp100-sp120-technical-sheets-v1';
   const truckRelease = 'p38x-five-section-manual-v1';
@@ -100,8 +108,8 @@ export async function initialize(db) {
     db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind('sp100-21-338-photo-v1'),
     db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind('sp120-photo-sp50-manual-v1'),
     db.prepare('INSERT OR IGNORE INTO catalog_state (key) VALUES (?)').bind(dieselSheets),
-    ...addRelease(db, 'faw-36m-v1', [faw36]),
-    ...addRelease(db, 'sinotruk-38m-v1', [sinotruk38]),
+    ...addRelease(db, 'faw-36m-v1', [boomPump36]),
+    ...addRelease(db, 'sinotruk-38m-v1', [boomPump38]),
     ...addRelease(db, 'stal-43m-v1', [truck43]),
     ...addProductPhoto(db, 'sp60-132rs-photo-v1', sp60Id, sp60Model, sp60Photo),
     ...addProductPhoto(db, latest, sp80.id, sp80.model, sp80.images[0].url),
