@@ -44,10 +44,23 @@ try {
     const home = await (await check(await get(path),200)).text();
     assert.doesNotMatch(home,/\b(?:FAW|Sinotruk)\b/i);
     assert.ok(home.includes('<html lang="'+code+'"'));
-    assert.ok(home.indexOf(story) >= 0 && home.indexOf(story) < home.indexOf('data-slide'));
+    assert.ok(home.indexOf('data-slide') >= 0 && home.indexOf(story) > home.indexOf('data-slide') && home.indexOf(story) < home.indexOf('id="products"'));
     assert.deepEqual([...home.matchAll(/<a [^>]*?hreflang="(en|de|es)"[^>]*?data-lang-link/g)].map(match => match[1]),['en','de','es']);
     assert.ok(home.includes('mailto:sales@stalmachinery.com'));
     assert.equal((home.match(/class="product" id=/g) || []).length,12);
+    assert.equal((home.match(/data-slide id=/g)||[]).length,9);
+    for(const item of initial) {
+      const block=home.split('class="product" id="'+item.id+'"')[1].split('</article>')[0];
+      const address=new URL(block.match(/href="(mailto:[^"]+)"/)[1].replaceAll('&amp;', '&'));
+      assert.equal(address.pathname,'sales@stalmachinery.com');
+      assert.ok(address.searchParams.get('subject').endsWith(' | STAL '+item.model));
+      assert.ok(address.searchParams.get('body').includes(item.model));
+      const top=block.split('<dl class="facts">')[1].split('</dl>')[0];
+      const facts=[...top.matchAll(/<dd>([^<]+)<\/dd>/g)].map(m=>m[1]);
+      assert.ok(facts.length>0 && facts.length<=3);
+      if (item.category==='pumps') assert.equal(facts.length,3);
+      for (const value of facts) assert.ok(item.specs.some(s=>s[code]?.value===value));
+    }
     for (const model of newModels) {
       const id=initial.find(item=>item.model===model).id;
       const card=home.split('class="product" id="'+id+'"')[1].split('</article>')[0];
@@ -86,6 +99,12 @@ try {
     for(const model of ['XG936N','XG955N']){
       assert.ok(html.includes('mailto:sales@stalmachinery.com?subject=') && html.includes('STAL%20'+model));
     }
+  }
+  for(const path of ['/','/en/', '/de/', '/es/']) {
+    assert.deepEqual(idsOnPage(await (await get(path+'?category=boom-pumps')).text()),
+      ['p38x-5rz','truck-mounted-boom-pump-36m','truck-mounted-boom-pump-38m','stal-43m']);
+    assert.deepEqual(idsOnPage(await (await get(path+'?category=stationary-pumps')).text()),
+      ['sp60-13-132rs','sp80-16-176rs','sp50-16-132','sp100-21-338','sp120-21-338']);
   }
   assert.deepEqual(idsOnPage(await (await get('/?category=mixers')).text()),['m-16']);
   assert.deepEqual(idsOnPage(await (await get('/?category=pumps')).text()),['p38x-5rz','sp60-13-132rs','sp80-16-176rs','sp50-16-132','sp100-21-338','sp120-21-338','truck-mounted-boom-pump-36m','truck-mounted-boom-pump-38m','stal-43m']);
