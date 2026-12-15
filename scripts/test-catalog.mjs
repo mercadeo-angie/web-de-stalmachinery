@@ -51,13 +51,26 @@ try {
     assert.ok(home.indexOf('data-slide') >= 0 && home.indexOf(story) > home.indexOf('data-slide') && home.indexOf(story) < home.indexOf('id="products"'));
     assert.deepEqual([...home.matchAll(/<a [^>]*?hreflang="(en|de|es)"[^>]*?data-lang-link/g)].map(match => match[1]),['en','de','es']);
     assert.ok(home.includes('mailto:sales@stalmachinery.com'));
-    const headline={en:'Built to Pump.', de:'Zum Pumpen gebaut.', es:'Hechas para bombear.'}[code];
+    const [headline,description,explore,quote,subject] = {
+      en: ['Built to Pump.', 'Truck-mounted boom pumps and stationary concrete pumps for demanding jobsites.',
+        'Explore Equipment', 'Request a Quote', 'Quotation request'],
+      de: ['Zum Pumpen gebaut.', 'Autobetonpumpen mit Verteilermast und stationäre Betonpumpen für anspruchsvolle Baustellen.',
+        'Maschinen ansehen', 'Angebot anfordern', 'Angebotsanfrage'],
+      es: ['Hechas para bombear.', 'Bombas pluma sobre camión y bombas estacionarias de concreto para obras exigentes.',
+        'Explorar equipos', 'Solicitar cotización', 'Solicitud de cotización'],
+    }[code];
     const disclosure={en:'Illustrative testimonials',de:'Beispielstimmen',es:'Testimonios ilustrativos'}[code];
-    assert.ok(home.includes('<h1>'+headline+'</h1>'));
-    if (code==='en') {
-      assert.ok(home.includes('Truck-mounted boom pumps and stationary concrete pumps for demanding jobsites.'));
-      assert.ok(home.includes('Explore Equipment') && home.includes('Request a Quote'));
-    }
+    const hero=home.match(/<section id="home"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(hero?.includes('<h1>'+headline+'</h1>') && hero.includes(description), code+' hero');
+    const actions=[...hero.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g)];
+    assert.deepEqual(actions.map(a=>a[2]), [explore,quote]);
+    assert.equal(actions[0][1], '#products');
+    const email=new URL(actions[1][1]);
+    assert.equal(email.protocol, 'mailto:');
+    assert.equal(email.pathname, 'sales@stalmachinery.com');
+    assert.equal(email.searchParams.get('subject'), subject+' | STAL Machinery');
+    const about=home.match(/<section id="about"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.match(about, /<img [^>]*src="\/assets\/equipment\/sp100-21-338\.webp"[^>]*alt="[^"]*SP100\.21\.338/);
     const viewer={'oai-authenticated-user-id':'viewer'};
     const previewPath=path+'?preview=1';
     for (const normal of [home,await (await get(path,viewer)).text(),await (await get(previewPath)).text()]) {
