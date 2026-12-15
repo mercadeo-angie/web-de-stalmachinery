@@ -41,8 +41,8 @@
   "hero": {
     "region": "Maschinen im Überblick",
     "role": "Karussell",
-    "title": "Kraft für jede Betonage.",
-    "description": "Entdecken Sie die Autobetonpumpen und stationären Betonpumpen von STAL Machinery. Vergleichen Sie die technischen Daten und finden Sie die passende Maschine für Ihr Projekt.",
+    "title": "Zum Pumpen gebaut.",
+    "description": "Autobetonpumpen mit Verteilermast und stationäre Betonpumpen für anspruchsvolle Baustellen.",
     "catalog": "Maschinen ansehen",
     "quote": "Angebot anfordern",
     "previous": "Vorherige Pumpe",
@@ -170,27 +170,22 @@
     "equipment": "Maschinen"
   },
   "testimonials": {
-    "label": "Erfahrungsberichte",
-    "title": "Stimmen von der Baustelle",
-    "disclosure": "Fiktives Beispiel",
+    "label": "Beispielstimmen",
     "items": [
       {
-        "name": "Liam Whitaker",
-        "model": "P38X-5RZ",
+        "name": "Lukas Weber",
         "role": "Bauleiter",
-        "quote": "Für den Lkw gab es nur einen Stellplatz. Von dort aus erreichten wir mit der P38X-5RZ auch die hinterste Ecke der Bodenplatte, ohne umsetzen zu müssen."
+        "quote": "Im Datenblatt fanden wir die Reichweite und die Aufstellmaße, die wir für die Planung der Betonage brauchten."
       },
       {
-        "name": "Klara Hoffmann",
-        "model": "SP60.13.132RS",
-        "role": "Projektingenieurin",
-        "quote": "Der Innenhof war für einen Lkw zu eng. Wir stellten die SP60 an der Einfahrt auf und verlegten die Förderleitung bis zur Einbaustelle."
+        "name": "Camille Laurent",
+        "role": "Einkaufsleiterin",
+        "quote": "Mit den Angaben zu Fördermenge und Förderdruck für jedes Modell konnten wir die Stationärpumpen leichter vergleichen."
       },
       {
-        "name": "Matteo Ferraro",
-        "model": "M-16",
-        "role": "Fuhrparkleiter",
-        "quote": "Nach der ersten Lieferung hatten unsere Fahrer noch Fragen zum Fahrmischer. Am Telefon war derselbe Ansprechpartner, der uns bei der Auswahl des M-16 beraten hatte."
+        "name": "Oliver Bennett",
+        "role": "Betriebsleiter",
+        "quote": "Bevor wir uns für eine Autobetonpumpe entschieden, beantwortete das Team unsere Fragen zur Zufahrt und zur Aufstellung."
       }
     ]
   }

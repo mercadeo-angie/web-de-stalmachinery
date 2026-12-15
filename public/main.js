@@ -4,6 +4,17 @@ const header = document.querySelector('header');
 const languageLinks = document.querySelectorAll('[data-lang-link]');
 const languages = header.querySelector('.languages');
 const sections = Array.from(document.querySelectorAll('main > section[id]'));
+const pageParams = new URLSearchParams(location.search);
+const languageParams = new URLSearchParams();
+if (pageParams.has('category')) languageParams.set('category',pageParams.get('category'));
+if (pageParams.get('preview') === '1' && document.getElementById('testimonials')) {
+  languageParams.set('preview','1');
+  for (const link of document.querySelectorAll('.catalog-filter, footer a[href*="?category="]')) {
+    const url = new URL(link.href);
+    url.searchParams.set('preview','1');
+    link.href = url.href;
+  }
+}
 
 const legacyModels = {
   '#faw-36m': 'truck-mounted-boom-pump-36m',
@@ -67,8 +78,7 @@ function updateNavigation() {
   // Preserve the destination the user was reading when they opened it.
   if (languages.open) return;
   for (const link of languageLinks) {
-    const category = new URLSearchParams(location.search).get('category');
-    link.search = category ? new URLSearchParams({category}).toString() : '';
+    link.search = languageParams.toString();
     link.hash = focusedCard?.id || (current.id === 'home' ? '' : current.id);
   }
 }

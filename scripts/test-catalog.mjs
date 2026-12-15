@@ -51,16 +51,37 @@ try {
     assert.ok(home.indexOf('data-slide') >= 0 && home.indexOf(story) > home.indexOf('data-slide') && home.indexOf(story) < home.indexOf('id="products"'));
     assert.deepEqual([...home.matchAll(/<a [^>]*?hreflang="(en|de|es)"[^>]*?data-lang-link/g)].map(match => match[1]),['en','de','es']);
     assert.ok(home.includes('mailto:sales@stalmachinery.com'));
-    const headline={en:'Power in every pour.', de:'Kraft für jede Betonage.', es:'Potencia en cada vaciado.'}[code];
-    const disclosure={en:'Fictional example',de:'Fiktives Beispiel',es:'Ejemplo ficticio'}[code];
+    const headline={en:'Built to Pump.', de:'Zum Pumpen gebaut.', es:'Hechas para bombear.'}[code];
+    const disclosure={en:'Illustrative testimonials',de:'Beispielstimmen',es:'Testimonios ilustrativos'}[code];
     assert.ok(home.includes('<h1>'+headline+'</h1>'));
-    assert.doesNotMatch(home,/testimonial-preview|id="testimonials"|Liam Whitaker|Klara Hoffmann|Matteo Ferraro/);
-    const review=await (await check(await get(path,{'oai-authenticated-user-id':'viewer'}),200)).text();
+    if (code==='en') {
+      assert.ok(home.includes('Truck-mounted boom pumps and stationary concrete pumps for demanding jobsites.'));
+      assert.ok(home.includes('Explore Equipment') && home.includes('Request a Quote'));
+    }
+    const viewer={'oai-authenticated-user-id':'viewer'};
+    const previewPath=path+'?preview=1';
+    for (const normal of [home,await (await get(path,viewer)).text(),await (await get(previewPath)).text()]) {
+      assert.doesNotMatch(normal,/testimonial-preview|id="testimonials"|Lukas Weber|Camille Laurent|Oliver Bennett/);
+    }
+    const review=await (await check(await get(previewPath,viewer),200)).text();
     const samples=review.match(/<section id="testimonials"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(samples && review.indexOf('id="products"') < review.indexOf('id="testimonials"') && review.indexOf('id="testimonials"') < review.indexOf('id="contact"'));
-    assert.equal(samples.split(disclosure).length-1,3);
+    assert.equal(samples.split(disclosure).length-1,1);
     assert.equal((samples.match(/<blockquote\b/g)||[]).length,3);
-    for(const name of ['Liam Whitaker','Klara Hoffmann','Matteo Ferraro']) assert.ok(samples.includes(name));
+    for(const name of ['Lukas Weber','Camille Laurent','Oliver Bennett']) {
+      assert.ok(samples.includes(name));
+      const initials = name.split(' ').map(word=>word[0]).join('');
+      assert.ok(samples.includes('>'+initials+'<'));
+    }
+    if(code==='en') {
+      for (const line of [
+        'Site Manager', 'Procurement Manager', 'Operations Manager',
+        'The spec sheet gave us the reach and setup dimensions we needed to plan the pour.',
+        'Having output and pressure listed by model made it easier to compare the stationary pumps.',
+        'The team answered our questions about access and setup before we chose a boom pump.'
+      ]) assert.ok(samples.includes(line));
+    }
+    assert.doesNotMatch(samples,/<img|Liam Whitaker|Klara Hoffmann|Matteo Ferraro/);
     assert.doesNotMatch(samples,/★|aggregateRating|reviewRating/);
     assert.equal((home.match(/class="product" id=/g) || []).length,12);
     assert.equal((home.match(/data-slide id=/g)||[]).length,9);

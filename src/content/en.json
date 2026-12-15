@@ -32,8 +32,8 @@
   "hero": {
     "region": "Featured machinery",
     "role": "carousel",
-    "title": "Power in every pour.",
-    "description": "Explore STAL Machinery’s truck-mounted boom pumps and stationary concrete pumps, with specifications to help you choose the right equipment for your project.",
+    "title": "Built to Pump.",
+    "description": "Truck-mounted boom pumps and stationary concrete pumps for demanding jobsites.",
     "catalog": "Explore Equipment",
     "quote": "Request a Quote",
     "previous": "Previous pump",
@@ -171,27 +171,22 @@
     "equipment": "Equipment"
   },
   "testimonials": {
-    "label": "Testimonials",
-    "title": "From the jobsite",
-    "disclosure": "Fictional example",
+    "label": "Illustrative testimonials",
     "items": [
       {
-        "name": "Liam Whitaker",
-        "model": "P38X-5RZ",
-        "role": "Site superintendent",
-        "quote": "We had just one spot for the truck. From there, the P38X-5RZ reached the far corner of the slab without us having to move it."
+        "name": "Lukas Weber",
+        "role": "Site Manager",
+        "quote": "The spec sheet gave us the reach and setup dimensions we needed to plan the pour."
       },
       {
-        "name": "Klara Hoffmann",
-        "model": "SP60.13.132RS",
-        "role": "Project engineer",
-        "quote": "The courtyard was too narrow for a truck. We kept the SP60 at the entrance and ran the line through to the pour."
+        "name": "Camille Laurent",
+        "role": "Procurement Manager",
+        "quote": "Having output and pressure listed by model made it easier to compare the stationary pumps."
       },
       {
-        "name": "Matteo Ferraro",
-        "model": "M-16",
-        "role": "Fleet manager",
-        "quote": "After the first delivery, our drivers had a few questions about the mixer. The same person who helped us choose the M-16 took their call."
+        "name": "Oliver Bennett",
+        "role": "Operations Manager",
+        "quote": "The team answered our questions about access and setup before we chose a boom pump."
       }
     ]
   }

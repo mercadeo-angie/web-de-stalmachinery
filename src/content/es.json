@@ -32,8 +32,8 @@
   "hero": {
     "region": "Maquinaria destacada",
     "role": "carrusel",
-    "title": "Potencia en cada vaciado.",
-    "description": "Conozca las bombas pluma sobre camión y las bombas estacionarias de STAL Machinery. Compare sus especificaciones para elegir el equipo adecuado para su proyecto.",
+    "title": "Hechas para bombear.",
+    "description": "Bombas pluma sobre camión y bombas estacionarias de concreto para obras exigentes.",
     "catalog": "Explorar equipos",
     "quote": "Solicitar cotización",
     "previous": "Bomba anterior",
@@ -171,27 +171,22 @@
     "equipment": "Equipos"
   },
   "testimonials": {
-    "label": "Testimonios",
-    "title": "Voces de la obra",
-    "disclosure": "Ejemplo ficticio",
+    "label": "Testimonios ilustrativos",
     "items": [
       {
-        "name": "Liam Whitaker",
-        "model": "P38X-5RZ",
+        "name": "Lukas Weber",
         "role": "Jefe de obra",
-        "quote": "Solo teníamos espacio para estacionar el camión en un punto. Desde ahí, la P38X-5RZ llegó hasta la última esquina de la losa sin que tuviéramos que moverla."
+        "quote": "El alcance y las dimensiones de instalación que figuraban en la ficha técnica nos permitieron planificar el vaciado."
       },
       {
-        "name": "Klara Hoffmann",
-        "model": "SP60.13.132RS",
-        "role": "Ingeniera de proyectos",
-        "quote": "El patio era demasiado estrecho para que entrara un camión. Dejamos la SP60 en la entrada y llevamos la tubería hasta el punto de vaciado."
+        "name": "Camille Laurent",
+        "role": "Gerente de compras",
+        "quote": "Ver el caudal y la presión de cada modelo nos facilitó la comparación de las bombas estacionarias."
       },
       {
-        "name": "Matteo Ferraro",
-        "model": "M-16",
-        "role": "Gerente de flota",
-        "quote": "Tras la primera entrega, los conductores tenían algunas dudas sobre el mezclador. Los atendió la misma persona que nos ayudó a elegir el M-16."
+        "name": "Oliver Bennett",
+        "role": "Gerente de operaciones",
+        "quote": "El equipo resolvió nuestras dudas sobre el acceso a la obra y la instalación antes de que eligiéramos una bomba pluma."
       }
     ]
   }

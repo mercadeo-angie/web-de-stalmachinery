@@ -14,7 +14,11 @@ Los botones de cotización abren la aplicación de correo con el modelo en el as
 
 ## Testimonios de muestra
 
-La sección de testimonios aparece en desarrollo local y para los visitantes que inician sesión en el sitio privado. Las tres tarjetas son ejemplos ficticios identificados como tales. El servidor omite su contenido en las visitas anónimas. Los textos se encuentran en los tres archivos de idiomas y el diseño en `src/components/Testimonials.astro`. La imagen de la sección de historia combina la fotografía de catálogo de la SP100 con un fondo de nave industrial generado para la web.
+Los ejemplos solo aparecen en desarrollo local y en la vista previa de usuarios con sesión iniciada. Para revisarlos, abra `/?preview=1#testimonials`, `/de/?preview=1#testimonials` o `/es/?preview=1#testimonials`. La portada normal los omite incluso si se inicia sesión.
+
+Los nombres, cargos, textos y la etiqueta de cada idioma están en `testimonials` dentro de `src/content/{en,de,es}.json`. Antes de publicar testimonios, sustituya los tres ejemplos por textos autorizados, actualice la etiqueta y revise la condición de vista previa en `worker/index.js` junto con las pruebas de visibilidad de `scripts/test-catalog.mjs`.
+
+La imagen de la sección de historia combina la fotografía de catálogo de la SP100 con un fondo de nave industrial generado para la web.
 
 ## Administrar el catálogo
 

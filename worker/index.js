@@ -43,8 +43,9 @@ async function route(request,env,ctx) {
       const serialized = JSON.stringify(items).replaceAll('<','\\u003c');
       return html(shells['admin-'+lang].replace(/(<script[^>]*id="catalog-data"[^>]*>)\[\](<\/script>)/, (_, start, end) => start+serialized+end));
     }
-    // Keep the fictional examples out of anonymous pages, including their HTML.
-    const review = request.headers.get('oai-authenticated-user-id') || env.STAL_LOCAL_REVIEW;
+    // The ordinary site never includes sample quotes, even for an editor.
+    const review = env.STAL_LOCAL_REVIEW ||
+      (url.searchParams.get('preview') === '1' && request.headers.get('oai-authenticated-user-id'));
     const shell = shells[lang].replace(/<template id="testimonial-preview"[^>]*>([\s\S]*?)<\/template>/, review ? '$1' : '');
     return html(renderPublic(shell,await listEquipment(env.DB),lang,admin,url.searchParams.get('category')));
   }

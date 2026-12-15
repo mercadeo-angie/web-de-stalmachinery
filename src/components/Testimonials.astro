@@ -6,21 +6,19 @@ const { text } = Astro.props;
 <template id="testimonial-preview">
   <section id="testimonials" class="section" aria-labelledby="testimonials-title">
     <div class="wrap">
-      <p class="eyebrow">{text.label}</p>
-      <h2 id="testimonials-title">{text.title}</h2>
+      <h2 id="testimonials-title">{text.label}</h2>
       <div class="quotes grid grid-cols-1 lg:grid-cols-3">
-        {text.items.map(({name,role,quote,model}) => (
+        {text.items.map(({name,role,quote}) => (
           <figure>
-            <div class="quote-heading">
+            <div class="quote-heading" aria-hidden="true">
               <svg width="35" height="28" viewBox="0 0 35 28" fill="currentColor" aria-hidden="true">
                 <path d="M0 28V16C0 7.6 5.3 2 14 0v6.5c-4.4 1.4-6.6 3.8-6.6 8H14V28H0Zm20 0V16C20 7.6 25.3 2 34 0v6.5c-4.4 1.4-6.6 3.8-6.6 8H34V28H20Z"/>
               </svg>
-              <span>{text.disclosure}</span>
             </div>
             <blockquote>{quote}</blockquote>
             <figcaption>
               <span class="monogram" aria-hidden="true">{name.split(' ').map(word => word[0]).join('')}</span>
-              <span><strong>{name}</strong>{role}<span class="quote-model">STAL {model}</span></span>
+              <span><strong>{name}</strong>{role}</span>
             </figcaption>
           </figure>
         ))}
@@ -32,13 +30,10 @@ const { text } = Astro.props;
 <style>
   .quotes{gap:clamp(18px,1.8vw,32px);margin-top:36px}
   figure{display:flex;flex-direction:column;padding:clamp(22px,2.2vw,38px);border-radius:9px;border:1px solid var(--line)}
-  .quote-heading,figcaption{display:flex;align-items:center;gap:14px}
-  .quote-heading{color:var(--navy);justify-content:space-between}
-  .quote-heading span{font-size:.82rem;color:var(--muted)}
+  .quote-heading{color:var(--navy)}
   blockquote{font-size:clamp(1rem,1.18vw,1.18rem);margin:23px 0 28px;line-height:1.68;text-wrap:pretty}
-  figcaption{border-top:1px solid var(--line);padding-top:21px;margin-top:auto;color:var(--muted);font-size:.88rem;line-height:1.55}
+  figcaption{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:21px;margin-top:auto;color:var(--muted);font-size:.88rem;line-height:1.55}
   .monogram{flex:none;align-self:flex-start;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font:600 .94rem Montserrat,sans-serif;background:#edf2f8;color:var(--navy)}
   strong{display:block;color:var(--ink);font:700 1rem/1.35 Montserrat,sans-serif;margin-bottom:3px}
-  .quote-model{display:block;color:var(--navy);font-size:.82rem;font-weight:500;margin-top:3px}
   @media(max-width:760px){.quotes{margin-top:24px}}
 </style>
