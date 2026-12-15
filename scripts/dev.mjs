@@ -11,7 +11,7 @@ const result=spawnSync(process.execPath,['node_modules/astro/bin/astro.mjs','bui
 if(result.status!==0)process.exit(result.status||1);
 await import('./build-worker.mjs');
 const owner='local-admin@example.test';
-const mf=await localRuntime({persistent:true,owner});
+const mf=await localRuntime({persistent:true,review:true,owner});
 const localHosts=new Set(['127.0.0.1','localhost','[::1]']);
 const localSession=crypto.randomBytes(32).toString('hex');
 const localSignin=localHosts.has(host)&&process.env.SITES_MANAGED_LINUX_CONTAINER!=='1';

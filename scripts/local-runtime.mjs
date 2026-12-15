@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { Miniflare } from 'miniflare';
 
-export async function localRuntime({persistent=false, owner='local-admin@example.test'}={}) {
+export async function localRuntime({persistent=false, review=false, owner='local-admin@example.test'}={}) {
   const migrations=[];
   for(const name of (await readdir('drizzle')).filter(s=>s.endsWith('.sql')).sort()) {
     const sql=await readFile('drizzle/'+name,'utf8');
@@ -27,7 +27,7 @@ export async function localRuntime({persistent=false, owner='local-admin@example
       {type:'ESModule',path:'site.mjs',contents:await readFile('dist/server/index.js','utf8')}
     ],
     compatibilityDate:'2025-09-01',d1Databases:{DB:'stal-local-catalog'},r2Buckets:['BUCKET'],
-    bindings:{STAL_ADMIN_EMAIL:owner},d1Persist:persistent?'.stal-local/db':false,r2Persist:persistent?'.stal-local/photos':false,cf:false
+    bindings:{STAL_ADMIN_EMAIL:owner, STAL_LOCAL_REVIEW:review},d1Persist:persistent?'.stal-local/db':false,r2Persist:persistent?'.stal-local/photos':false,cf:false
   });
   await mf.ready;
   return mf;

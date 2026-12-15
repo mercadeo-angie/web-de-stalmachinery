@@ -3,6 +3,7 @@ import Analytics from './Analytics.astro';
 import Brand from './Brand.astro';
 import Navigation from './Navigation.astro';
 import Products from './Products.astro';
+import Testimonials from './Testimonials.astro';
 import Hero from './Hero.astro';
 import { salesEmail } from '../lib/equipment';
 import type spanish from '../content/es.json';
@@ -39,8 +40,8 @@ const href = 'mailto:' + salesEmail + '?subject=' + encodeURIComponent(page.cata
       <Hero text={hero} href={href} />
       <section id="about" class="section" aria-labelledby="story-title">
         <div class="wrap story">
-          <div class="story-photo" aria-hidden="true">
-            <img src="/assets/equipment/sp100-21-338.webp" width="1448" height="1086" alt="" />
+          <div class="story-photo">
+            <img src="/assets/equipment/sp100-21-338.webp" width="1448" height="1086" alt={page.story.photoAlt} decoding="async" />
           </div>
           <div class="story-copy">
             <p class="eyebrow">{page.story.label}</p><h2 id="story-title">{page.story.title}</h2>
@@ -55,6 +56,7 @@ const href = 'mailto:' + salesEmail + '?subject=' + encodeURIComponent(page.cata
         </div>
       </section>
       <Products catalog={page.catalog} />
+      <Testimonials text={page.testimonials} />
       <section id="contact" class="section contact bg-brand text-white" aria-labelledby="contact-title">
         <div class="wrap contact-grid">
           <div>

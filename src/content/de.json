@@ -35,12 +35,13 @@
     "paragraphs": [
       "Am Anfang von STAL Machinery standen die Anforderungen der Menschen, die täglich Beton einbauen. Vom ersten Mischvorgang bis zum letzten Betoniervorgang brauchen sie Maschinen, die auch bei langen Einsätzen zuverlässig arbeiten.",
       "Heute liefern wir Betonpumpen, Fahrmischer und Radlader. Wir beraten bei der Auswahl und unterstützen die Bediener auch nach der Übergabe."
-    ]
+    ],
+    "photoAlt": "Stationäre Betonpumpe STAL SP100.21.338 in einer beispielhaften Industriehalle."
   },
   "hero": {
     "region": "Maschinen im Überblick",
     "role": "Karussell",
-    "title": "Betonpumpen für anspruchsvolle Baustellen.",
+    "title": "Kraft für jede Betonage.",
     "description": "Entdecken Sie die Autobetonpumpen und stationären Betonpumpen von STAL Machinery. Vergleichen Sie die technischen Daten und finden Sie die passende Maschine für Ihr Projekt.",
     "catalog": "Maschinen ansehen",
     "quote": "Angebot anfordern",
@@ -167,5 +168,30 @@
     "description": "Maschinen für Betonförderung, Transport und Materialumschlag.",
     "navigation": "Navigation",
     "equipment": "Maschinen"
+  },
+  "testimonials": {
+    "label": "Erfahrungsberichte",
+    "title": "Stimmen von der Baustelle",
+    "disclosure": "Fiktives Beispiel",
+    "items": [
+      {
+        "name": "Liam Whitaker",
+        "model": "P38X-5RZ",
+        "role": "Bauleiter",
+        "quote": "Für den Lkw gab es nur einen Stellplatz. Von dort aus erreichten wir mit der P38X-5RZ auch die hinterste Ecke der Bodenplatte, ohne umsetzen zu müssen."
+      },
+      {
+        "name": "Klara Hoffmann",
+        "model": "SP60.13.132RS",
+        "role": "Projektingenieurin",
+        "quote": "Der Innenhof war für einen Lkw zu eng. Wir stellten die SP60 an der Einfahrt auf und verlegten die Förderleitung bis zur Einbaustelle."
+      },
+      {
+        "name": "Matteo Ferraro",
+        "model": "M-16",
+        "role": "Fuhrparkleiter",
+        "quote": "Nach der ersten Lieferung hatten unsere Fahrer noch Fragen zum Fahrmischer. Am Telefon war derselbe Ansprechpartner, der uns bei der Auswahl des M-16 beraten hatte."
+      }
+    ]
   }
 }

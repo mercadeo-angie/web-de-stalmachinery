@@ -30,6 +30,10 @@ try {
   await check(await get('/admin/'),401);
   await check(await get('/en/admin/',{...owner,'oai-authenticated-user-email':'viewer@example.test'}),403);
   await check(await get(api),403);
+  for (const asset of ['industrial-hall.webp','equipment/sp100-21-338.webp','masks/sp100-21-338.webp']) {
+    const response = await check(await get('/assets/'+asset),200);
+    assert.equal(response.headers.get('content-type'),'image/webp');
+  }
   const initial=await items();assert.equal(initial.length,12);
   const newModels=['SP50.16.132','SP100.21.338','SP120.21.338'];
   for (const model of newModels) {
@@ -47,6 +51,17 @@ try {
     assert.ok(home.indexOf('data-slide') >= 0 && home.indexOf(story) > home.indexOf('data-slide') && home.indexOf(story) < home.indexOf('id="products"'));
     assert.deepEqual([...home.matchAll(/<a [^>]*?hreflang="(en|de|es)"[^>]*?data-lang-link/g)].map(match => match[1]),['en','de','es']);
     assert.ok(home.includes('mailto:sales@stalmachinery.com'));
+    const headline={en:'Power in every pour.', de:'Kraft für jede Betonage.', es:'Potencia en cada vaciado.'}[code];
+    const disclosure={en:'Fictional example',de:'Fiktives Beispiel',es:'Ejemplo ficticio'}[code];
+    assert.ok(home.includes('<h1>'+headline+'</h1>'));
+    assert.doesNotMatch(home,/testimonial-preview|id="testimonials"|Liam Whitaker|Klara Hoffmann|Matteo Ferraro/);
+    const review=await (await check(await get(path,{'oai-authenticated-user-id':'viewer'}),200)).text();
+    const samples=review.match(/<section id="testimonials"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(samples && review.indexOf('id="products"') < review.indexOf('id="testimonials"') && review.indexOf('id="testimonials"') < review.indexOf('id="contact"'));
+    assert.equal(samples.split(disclosure).length-1,3);
+    assert.equal((samples.match(/<blockquote\b/g)||[]).length,3);
+    for(const name of ['Liam Whitaker','Klara Hoffmann','Matteo Ferraro']) assert.ok(samples.includes(name));
+    assert.doesNotMatch(samples,/★|aggregateRating|reviewRating/);
     assert.equal((home.match(/class="product" id=/g) || []).length,12);
     assert.equal((home.match(/data-slide id=/g)||[]).length,9);
     for(const item of initial) {
@@ -357,5 +372,5 @@ try {
   assert.match(await (await get('/')).text(),/Please contact sales/);
   assert.match(await (await get('/es/')).text(),/Consulte con ventas/);
   assert.match(await (await get('/de/')).text(),/Maschinenverfügbarkeit/);
-  console.log('Passed: EN/DE/ES routes, navigation, brand story, legacy translations, trilingual catalog, access restrictions, twelve products, category filter and reassignment, loader photographs and specifications, create, read, image upload and removal, specs, duplicate, revision conflicts, delete, and persistent empty inventory.');
+  console.log('Passed: EN/DE/ES routes, navigation, brand story, review-only fictional testimonials, legacy translations, trilingual catalog, access restrictions, twelve products, category filter and reassignment, loader photographs and specifications, create, read, image upload and removal, specs, duplicate, revision conflicts, delete, and persistent empty inventory.');
 }finally{await mf.dispose();}

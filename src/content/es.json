@@ -32,7 +32,7 @@
   "hero": {
     "region": "Maquinaria destacada",
     "role": "carrusel",
-    "title": "Equipos de bombeo de concreto para obras exigentes.",
+    "title": "Potencia en cada vaciado.",
     "description": "Conozca las bombas pluma sobre camión y las bombas estacionarias de STAL Machinery. Compare sus especificaciones para elegir el equipo adecuado para su proyecto.",
     "catalog": "Explorar equipos",
     "quote": "Solicitar cotización",
@@ -162,11 +162,37 @@
     "paragraphs": [
       "STAL Machinery nació de las necesidades de quienes colocan el concreto. Desde la primera carga en planta hasta el último vaciado del día, las cuadrillas dependen de equipos que resistan largas jornadas en obra.",
       "Hoy ofrecemos bombas de concreto, camiones mezcladores y cargadores frontales. Asesoramos a nuestros clientes en la selección del equipo y acompañamos a los operadores después de la entrega."
-    ]
+    ],
+    "photoAlt": "Bomba estacionaria de concreto STAL SP100.21.338 en una nave industrial ilustrativa."
   },
   "footer": {
     "description": "Equipos para el bombeo de concreto, el transporte y la carga de materiales.",
     "navigation": "Navegación",
     "equipment": "Equipos"
+  },
+  "testimonials": {
+    "label": "Testimonios",
+    "title": "Voces de la obra",
+    "disclosure": "Ejemplo ficticio",
+    "items": [
+      {
+        "name": "Liam Whitaker",
+        "model": "P38X-5RZ",
+        "role": "Jefe de obra",
+        "quote": "Solo teníamos espacio para estacionar el camión en un punto. Desde ahí, la P38X-5RZ llegó hasta la última esquina de la losa sin que tuviéramos que moverla."
+      },
+      {
+        "name": "Klara Hoffmann",
+        "model": "SP60.13.132RS",
+        "role": "Ingeniera de proyectos",
+        "quote": "El patio era demasiado estrecho para que entrara un camión. Dejamos la SP60 en la entrada y llevamos la tubería hasta el punto de vaciado."
+      },
+      {
+        "name": "Matteo Ferraro",
+        "model": "M-16",
+        "role": "Gerente de flota",
+        "quote": "Tras la primera entrega, los conductores tenían algunas dudas sobre el mezclador. Los atendió la misma persona que nos ayudó a elegir el M-16."
+      }
+    ]
   }
 }

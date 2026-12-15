@@ -82,7 +82,8 @@ header{box-shadow:0 1px 0 #0d2b5a18}
 .stage{position:relative;display:flex;align-items:center;min-height:clamp(625px,46.4vw,780px);padding-block:clamp(68px,5.8vw,110px) clamp(120px,9.2vw,168px);--edge:clamp(32px,3vw,56px)}
 .hero-copy{position:relative;width:49.5%;z-index:1;pointer-events:none}
 .hero-copy>*{pointer-events:auto}
-h1{font-size:clamp(2.44rem,4.04vw,4.1rem);letter-spacing:-.047em;line-height:1.085;text-wrap:balance}
+h1{font-size:clamp(3.25rem,5.85vw,5.85rem);letter-spacing:-.047em;line-height:1.03;text-wrap:balance}
+h1:lang(es),h1:lang(de){font-size:clamp(2.85rem,5.22vw,5.25rem)}
 .hero-copy p{font-size:clamp(1rem,1.21vw,1.24rem);color:#e4ebf4;line-height:1.74;width:87%;max-width:51ch;margin:24px 0 32px;text-wrap:pretty}
 .hero-actions{gap:15px}
 .machine-stage,.slide{position:absolute;inset:0;pointer-events:none}
@@ -117,8 +118,31 @@ h1{font-size:clamp(2.44rem,4.04vw,4.1rem);letter-spacing:-.047em;line-height:1.0
 
 /* Story and equipment families */
 .story,.contact-grid,.section-head{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
-.story-photo{min-height:370px;aspect-ratio:1.4;position:relative;isolation:isolate;overflow:hidden;border-radius:9px;background:#bcc7d4}
-.story-photo img{position:absolute;max-width:none;width:260%;top:-58%;left:-109%}
+.story-photo{
+  position:relative;isolation:isolate;aspect-ratio:1.42;overflow:hidden;border-radius:9px;
+  background:#243547 url(/assets/industrial-hall.webp) center center / cover no-repeat
+}
+.story-photo img{
+  position:absolute;width:106%;max-width:none;height:auto;left:-1%;bottom:13%;
+  transform:translateY(22%);mask:url(/assets/masks/sp100-21-338.webp) center / contain no-repeat
+}
+/* Keep the floor visible between the SP100 wheel and rear support. */
+.story-photo img,#slide-sp100-21-338 img:not(.uploaded-photo){
+  clip-path:polygon(
+    0% 0%, 100% 0%, 100% 61.23%, 86.33% 61.23%, 85.22% 61.88%,
+    85.15% 64.64%, 85.64% 65.29%, 85.7% 66.11%, 86.33% 66.39%, 86.33% 67.22%,
+    84.25% 67.68%, 81.91% 66.94%, 81.91% 66.11%, 82.8% 65.84%, 82.8% 64.36%,
+    82.53% 64.73%, 81.84% 64.73%, 81.28% 64%, 81.22% 62.89%, 79.42% 62.8%,
+    78.04% 62.34%, 77.76% 62.06%, 76.45% 62.34%, 76.31% 62.06%, 72.93% 62.71%,
+    72.79% 63.17%, 68.58% 63.72%, 69.2% 65.01%, 69.68% 67.22%, 69.61% 69.89%,
+    68.99% 72.74%, 67.89% 75.05%, 66.37% 76.7%, 66.37% 100%, 0% 100%
+  )
+}
+.story-photo:before,.story-photo:after{
+  content:"";position:absolute;z-index:-1;left:15%;right:9%;bottom:15%;height:13%;
+  border-radius:50%;background:#030b19aa;filter:blur(12px);transform:rotate(-4deg)
+}
+.story-photo:after{left:26%;right:16%;bottom:14%;height:4%;background:#01050bbb;filter:blur(6px)}
 .story-copy>p:not(.eyebrow),.section-head>p,.product-summary,.story-copy details p,.story-copy dd{color:var(--muted);font-size:1rem;line-height:1.8}
 .story-copy>p:not(.eyebrow),.contact-grid h2+p{margin-top:17px}
 .story-copy details{margin-top:22px}
@@ -219,7 +243,7 @@ footer a:hover{text-decoration:underline;color:white}
   .hero-actions .button{font-size:.86rem;padding-inline:16px}
   .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .story{gap:5%;grid-template-columns:45% 1fr}
-  .story-photo img{width:auto;height:190%;max-width:none;left:56%;top:-47%;transform:translateX(-68%)}
+  .story-photo{aspect-ratio:1.2}
   .footer-grid{gap:3%}
 }
 @media(max-width:960px){
@@ -239,7 +263,8 @@ footer a:hover{text-decoration:underline;color:white}
   .stage{min-height:550px;--edge:27px;padding-block:54px 107px}
   .scene{background-size:auto 100%;background-position:75% center}
   .hero-copy{width:51%}
-  h1{font-size:4.17vw}
+  h1{font-size:5.85vw}
+  h1:lang(es),h1:lang(de){font-size:5.15vw}
   .hero-copy p{margin:18px 0 24px;font-size:.93rem;line-height:1.65}
   .hero-actions{gap:8px}
   .hero-actions .button{font-size:.8rem;padding:10px 13px;min-height:46px}
@@ -248,8 +273,10 @@ footer a:hover{text-decoration:underline;color:white}
   .slide strong{font-size:.93rem}
   .slide figcaption span{padding-left:10px}
   .track{width:66px}
-  .story-photo{min-height:320px;aspect-ratio:auto;align-self:stretch;max-height:490px}
-  .story-photo img{height:170%;top:-40%;left:60%}
+  .story-photo{aspect-ratio:1}
+  .story-photo img{bottom:19%}
+  .story-photo:before{bottom:21%}
+  .story-photo:after{bottom:20%}
   .story-copy>p:not(.eyebrow),.section-head>p,.story-copy details p,.story-copy dd{font-size:.935rem}
   .section-head{display:block}
   .section-head>p{margin-top:15px}
@@ -275,7 +302,8 @@ footer a:hover{text-decoration:underline;color:white}
   .scene{top:auto;bottom:0;height:112vw;background-size:auto 100%;background-position:84% center}
   .showroom:after{background:linear-gradient(180deg,#061830 0%,#061830 calc(100% - 112vw),#061830cf calc(100% - 80vw),#051a3640 calc(100% - 51vw),#03132314 78%,#031323f5 97%)}
   .hero-copy{width:100%}
-  h1{font-size:clamp(1.9rem,8vw,3.425rem);letter-spacing:-.04em;line-height:1.1;text-wrap:pretty}
+  h1{font-size:clamp(2.5rem,11.6vw,4.8rem);letter-spacing:-.045em;line-height:1.05}
+  h1:lang(es),h1:lang(de){font-size:clamp(2.1rem,10.5vw,4.35rem)}
   .hero-copy p{font-size:clamp(.9rem,2.55vw,1rem);line-height:1.59;width:100%;margin:18px 0 23px}
   .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:450px}
   .hero-actions .button{font-size:clamp(.76rem,2.9vw,.91rem);padding:9px 5px;height:100%}
@@ -288,8 +316,10 @@ footer a:hover{text-decoration:underline;color:white}
   .controls button{width:42px;height:42px}
   .controls :is(.track,[data-index],[data-count]){display:none}
   .story,.contact-grid,.footer-grid{display:flex;flex-direction:column;align-items:stretch;gap:28px}
-  .story-photo{min-height:0;aspect-ratio:1.8;order:2}
-  .story-photo img{height:210%;left:62%;top:-55%}
+  .story-photo{aspect-ratio:1.42;order:2}
+  .story-photo img{bottom:13%}
+  .story-photo:before{bottom:15%}
+  .story-photo:after{bottom:14%}
   .product-grid{grid-template-columns:1fr;gap:20px}
   .product{padding:6%}
   .product h4{font-size:1.45rem}

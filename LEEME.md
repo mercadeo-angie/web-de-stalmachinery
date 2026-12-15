@@ -12,6 +12,10 @@ El catálogo mantiene `?category=pumps#products` y añade `?category=boom-pumps#
 
 Los botones de cotización abren la aplicación de correo con el modelo en el asunto. El sitio no envía correos de forma automática. El escenario de obra de la portada es ilustrativo. Las fotografías de los equipos proceden del catálogo.
 
+## Testimonios de muestra
+
+La sección de testimonios aparece en desarrollo local y para los visitantes que inician sesión en el sitio privado. Las tres tarjetas son ejemplos ficticios identificados como tales. El servidor omite su contenido en las visitas anónimas. Los textos se encuentran en los tres archivos de idiomas y el diseño en `src/components/Testimonials.astro`. La imagen de la sección de historia combina la fotografía de catálogo de la SP100 con un fondo de nave industrial generado para la web.
+
 ## Administrar el catálogo
 
 Abra `/admin/` en inglés, `/de/admin/` en alemán o `/es/admin/` en español e inicie sesión con la cuenta propietaria configurada para STAL. Desde el inventario puede buscar un modelo, agregar equipos, asignarlos a una categoría, editar sus textos y características en los tres idiomas, gestionar su galería y eliminar registros. La primera imagen es la portada. Los cambios guardados se reflejan al volver a abrir o actualizar el catálogo. Las acciones de eliminación requieren confirmación.

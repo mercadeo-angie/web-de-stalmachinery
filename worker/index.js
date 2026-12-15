@@ -43,7 +43,10 @@ async function route(request,env,ctx) {
       const serialized = JSON.stringify(items).replaceAll('<','\\u003c');
       return html(shells['admin-'+lang].replace(/(<script[^>]*id="catalog-data"[^>]*>)\[\](<\/script>)/, (_, start, end) => start+serialized+end));
     }
-    return html(renderPublic(shells[lang],await listEquipment(env.DB),lang,admin,url.searchParams.get('category')));
+    // Keep the fictional examples out of anonymous pages, including their HTML.
+    const review = request.headers.get('oai-authenticated-user-id') || env.STAL_LOCAL_REVIEW;
+    const shell = shells[lang].replace(/<template id="testimonial-preview"[^>]*>([\s\S]*?)<\/template>/, review ? '$1' : '');
+    return html(renderPublic(shell,await listEquipment(env.DB),lang,admin,url.searchParams.get('category')));
   }
   if (/^\/media\/[a-z0-9-]+\/[a-f0-9-]+\.(jpg|png|webp)$/.test(path)) {
     const item=await env.BUCKET.get(path.slice(7));
