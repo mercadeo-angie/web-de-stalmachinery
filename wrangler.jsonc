@@ -1,0 +1,19 @@
+{
+  "name": "web-de-stalmachinery",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-15",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "stal-machinery-db",
+      "database_id": "0d8e9f20-41b0-4e2d-a3aa-6cf0a93002ba",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "stal-machinery-images"
+    }
+  ]
+}
