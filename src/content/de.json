@@ -3,33 +3,190 @@
   "title": "STAL Machinery | Baumaschinen für die Betonverarbeitung",
   "description": "Betonpumpen, Fahrmischer und Radlader von STAL. Entdecken Sie die Maschinen nach Kategorie und fordern Sie ein Angebot an.",
   "navigation": {
-    "skip": "Zum Inhalt", "label": "Hauptnavigation",
-    "links": [{"id":"home","text":"Startseite"},{"id":"products","text":"Produkte"},{"id":"about","text":"Über uns"},{"id":"advantages","text":"Unsere Stärken"},{"id":"contact","text":"Kontakt"}],
-    "language":"Sprache", "open":"Menü öffnen", "close":"Menü schließen", "back":"Zum Seitenanfang"
+    "skip": "Zum Inhalt",
+    "label": "Hauptnavigation",
+    "links": [
+      {
+        "id": "home",
+        "text": "Startseite"
+      },
+      {
+        "id": "products",
+        "text": "Maschinen"
+      },
+      {
+        "id": "about",
+        "text": "Über STAL"
+      },
+      {
+        "id": "contact",
+        "text": "Kontakt"
+      }
+    ],
+    "language": "Sprache",
+    "open": "Menü öffnen",
+    "close": "Menü schließen",
+    "back": "Zum Seitenanfang",
+    "shortQuote": "Angebot"
   },
   "story": {
     "label": "Unsere Geschichte",
     "title": "Vom Mischwerk bis zum Einbau.",
     "paragraphs": [
-      "Die Geschichte von STAL Machinery beginnt bei den Menschen, die Beton einbauen. Vom Fahrmischer, der das Werk verlässt, bis zur Pumpe an der Einbaustelle brauchen sie Maschinen, auf die sie sich auch an langen Arbeitstagen verlassen können.",
-      "Unser Sortiment umfasst heute Fahrmischer, Betonpumpen und Radlader. Auch nach der Übergabe begleiten wir unsere Kunden mit Beratung zum Einsatz ihrer Maschinen."
-    ]
+      "Am Anfang von STAL Machinery standen die Anforderungen der Menschen, die täglich Beton einbauen. Vom ersten Mischvorgang bis zum letzten Betoniervorgang brauchen sie Maschinen, die auch bei langen Einsätzen zuverlässig arbeiten.",
+      "Heute liefern wir Betonpumpen, Fahrmischer und Radlader. Wir beraten bei der Auswahl und unterstützen die Bediener auch nach der Übergabe."
+    ],
+    "photoAlt": "Stationäre Betonpumpe STAL SP100.21.338 in einer beispielhaften Industriehalle."
   },
-  "hero": {"region":"Maschinen im Überblick","role":"Karussell","selector":"Maschine auswählen","pause":"Diashow anhalten","play":"Diashow fortsetzen","catalog":"Zum Katalog","quote":"Angebot anfordern"},
+  "hero": {
+    "region": "Maschinen im Überblick",
+    "role": "Karussell",
+    "title": "Zum Pumpen gebaut.",
+    "description": "Autobetonpumpen mit Verteilermast und stationäre Betonpumpen für anspruchsvolle Baustellen.",
+    "catalog": "Maschinen ansehen",
+    "quote": "Angebot anfordern",
+    "previous": "Vorherige Pumpe",
+    "next": "Nächste Pumpe"
+  },
   "catalog": {
     "all": "Alle Maschinen",
     "filterLabel": "Produktkategorien",
     "livery": "Abbildung in STAL-Lackierung",
-    "label":"Produkte","title":"Maschinenkatalog","intro":"Wählen Sie eine Kategorie und vergleichen Sie Maschinen zum Pumpen, Transportieren oder Verladen.",
-    "quote":"Angebot anfordern","subject":"Angebotsanfrage","body":"Sehr geehrtes STAL-Vertriebsteam,\n\nbitte senden Sie mir ein Angebot für folgende Maschine: {product}.\n\nUnternehmen: \nProjektstandort: \nAnforderungen auf der Baustelle: \n\nMit freundlichen Grüßen",
-    "details":"Maschinendetails","photo":"Foto","empty":"Bitte wenden Sie sich für Informationen zur Maschinenverfügbarkeit an unseren Vertrieb.",
-    "products":[
-      {"id":"p38x-5rz","type":"Autobetonpumpe","name":"Autobetonpumpe mit Verteilermast","headline":["Autobetonpumpe","mit Verteilermast."],"description":"Der Gelenkmast führt den Beton gezielt zur Einbaustelle. Pumpe und Mast sind auf einem Lkw-Fahrgestell montiert.","summary":"Betonpumpe auf einem Lkw-Fahrgestell mit Gelenkmast zur Betonverteilung auf der Baustelle.","alt":"STAL P38X-5RZ mit weißem Fahrerhaus und zusammengeklapptem blauem Verteilermast."},
-      {"id":"m-16","type":"Fahrmischer","name":"Betonfahrmischer","headline":["Betonfahrmischer."],"description":"Die rotierende Trommel hält den Frischbeton auf dem Weg vom Mischwerk bis zur Entladestelle in Bewegung.","summary":"Fahrmischer auf einem Lkw-Fahrgestell mit Mischtrommel für den Transport von Frischbeton zur Baustelle.","alt":"Seitenansicht des STAL M-16 mit weißem Fahrerhaus und grauer Mischtrommel."},
-      {"id":"sp60-13-132rs","type":"Stationärpumpe","name":"Stationäre Betonpumpe","headline":["Stationäre","Betonpumpe."],"description":"Die Pumpe bleibt während des Betriebs an einem festen Standort und fördert den Beton durch eine Leitung bis zur Einbaustelle.","summary":"Stationäre Betonpumpe auf Anhängerfahrgestell zur Förderung von Beton durch eine Förderleitung.","alt":"Seitenansicht der stationären Betonpumpe STAL SP60.13.132RS mit Aufgabetrichter und Anhängerfahrgestell."}
+    "label": "Unser Sortiment",
+    "title": "Maschinenkatalog",
+    "intro": "Wählen Sie bis zu drei Modelle einer Kategorie aus, um die technischen Daten zu vergleichen.",
+    "quote": "Angebot anfordern",
+    "subject": "Angebotsanfrage",
+    "body": "Sehr geehrtes STAL-Vertriebsteam,\n\nbitte senden Sie mir ein Angebot für folgende Maschine: {product}.\n\nUnternehmen: \nProjektstandort: \nAnforderungen auf der Baustelle: \n\nMit freundlichen Grüßen",
+    "details": "Technische Daten",
+    "photo": "Foto",
+    "empty": "Bitte wenden Sie sich für Informationen zur Maschinenverfügbarkeit an unseren Vertrieb.",
+    "products": [
+      {
+        "id": "p38x-5rz",
+        "type": "Autobetonpumpe",
+        "name": "Autobetonpumpe mit Verteilermast",
+        "headline": [
+          "Autobetonpumpe",
+          "mit Verteilermast."
+        ],
+        "description": "Der Gelenkmast führt den Beton gezielt zur Einbaustelle. Pumpe und Mast sind auf einem Lkw-Fahrgestell montiert.",
+        "summary": "Betonpumpe auf einem Lkw-Fahrgestell mit Gelenkmast zur Betonverteilung auf der Baustelle.",
+        "alt": "STAL P38X-5RZ mit weißem Fahrerhaus und zusammengeklapptem blauem Verteilermast."
+      },
+      {
+        "id": "m-16",
+        "type": "Fahrmischer",
+        "name": "Betonfahrmischer",
+        "headline": [
+          "Betonfahrmischer."
+        ],
+        "description": "Die rotierende Trommel hält den Frischbeton auf dem Weg vom Mischwerk bis zur Entladestelle in Bewegung.",
+        "summary": "Fahrmischer auf einem Lkw-Fahrgestell mit Mischtrommel für den Transport von Frischbeton zur Baustelle.",
+        "alt": "Seitenansicht des STAL M-16 mit weißem Fahrerhaus und grauer Mischtrommel."
+      },
+      {
+        "id": "sp60-13-132rs",
+        "type": "Stationärpumpe",
+        "name": "Stationäre Betonpumpe",
+        "headline": [
+          "Stationäre",
+          "Betonpumpe."
+        ],
+        "description": "Die Pumpe bleibt während des Betriebs an einem festen Standort und fördert den Beton durch eine Leitung bis zur Einbaustelle.",
+        "summary": "Stationäre Betonpumpe auf Anhängerfahrgestell zur Förderung von Beton durch eine Förderleitung.",
+        "alt": "Seitenansicht der stationären Betonpumpe STAL SP60.13.132RS mit Aufgabetrichter und Anhängerfahrgestell."
+      }
+    ],
+    "compare": "Vergleichen",
+    "comparison": "Maschinenvergleich",
+    "selected": "Ausgewählt",
+    "clear": "Zurücksetzen",
+    "close": "Schließen",
+    "boom": "Autobetonpumpen",
+    "stationary": "Stationärpumpen",
+    "metrics": [
+      "Reichhöhe",
+      "Reichweite",
+      "Verteiltiefe",
+      "Theor. Förderstrom",
+      "Theor. Förderdruck",
+      "Motorleistung",
+      "Schaufelinhalt",
+      "Nennleistung",
+      "Einsatzgewicht"
     ]
   },
-  "about":{"label":"Über STAL","title":"Spezialisiert auf Betonmaschinen.","intro":"STAL Machinery bietet Maschinen für Transport, Förderung und Einbau von Beton. Bei der Auswahl zählen die jeweilige Aufgabe, die Bedingungen auf der Baustelle und die Anforderungen des Projekts.","statements":[{"title":"Unser Auftrag","text":"Wir bieten langlebige, zuverlässige und leistungsfähige Baumaschinen, die den Anforderungen des jeweiligen Projekts entsprechen."},{"title":"Unsere Vision","text":"Mit robusten und zuverlässigen Maschinen wollen wir uns auf dem heimischen Markt und international dauerhaft etablieren."}]},
-  "advantages":{"label":"Unsere Stärken","title":"Worauf es bei unseren Maschinen ankommt.","values":[{"name":"Langlebigkeit","text":"Unsere Maschinen sind darauf ausgelegt, ihre Leistung auch unter anspruchsvollen Einsatzbedingungen zu halten."},{"name":"Zuverlässigkeit","text":"Bei der Maschinenauswahl zählt für uns der verlässliche Betrieb auf der Baustelle."},{"name":"Leistung","text":"Unsere Maschinen unterstützen einen kontinuierlichen und produktiven Arbeitsablauf."},{"name":"Qualität","text":"Für alle Maschinen und Lösungen der Marke STAL gelten einheitliche Qualitätsmaßstäbe."},{"name":"Kundendienst","text":"Auch nach der Übergabe stehen wir unseren Kunden bei Fragen zum Einsatz ihrer Maschinen zur Seite."}]},
-  "contact":{"label":"Kontakt","title":"Anfrage an den Vertrieb","text":"Für ein Angebot nennen Sie uns bitte das gewünschte Modell, den Projektstandort und die vorgesehenen Einsatzbedingungen.","emailLabel":"Vertrieb"}
+  "about": {
+    "label": "Über STAL",
+    "title": "Spezialisiert auf Betonmaschinen.",
+    "intro": "STAL Machinery bietet Maschinen für Transport, Förderung und Einbau von Beton. Bei der Auswahl zählen die jeweilige Aufgabe, die Bedingungen auf der Baustelle und die Anforderungen des Projekts.",
+    "statements": [
+      {
+        "title": "Unser Auftrag",
+        "text": "Wir bieten langlebige, zuverlässige und leistungsfähige Baumaschinen, die den Anforderungen des jeweiligen Projekts entsprechen."
+      },
+      {
+        "title": "Unsere Vision",
+        "text": "Mit robusten und zuverlässigen Maschinen wollen wir uns auf dem heimischen Markt und international dauerhaft etablieren."
+      }
+    ]
+  },
+  "advantages": {
+    "label": "Unsere Stärken",
+    "title": "Worauf es bei unseren Maschinen ankommt.",
+    "values": [
+      {
+        "name": "Langlebigkeit",
+        "text": "Unsere Maschinen sind darauf ausgelegt, ihre Leistung auch unter anspruchsvollen Einsatzbedingungen zu halten."
+      },
+      {
+        "name": "Zuverlässigkeit",
+        "text": "Bei der Maschinenauswahl zählt für uns der verlässliche Betrieb auf der Baustelle."
+      },
+      {
+        "name": "Leistung",
+        "text": "Unsere Maschinen unterstützen einen kontinuierlichen und produktiven Arbeitsablauf."
+      },
+      {
+        "name": "Qualität",
+        "text": "Für alle Maschinen und Lösungen der Marke STAL gelten einheitliche Qualitätsmaßstäbe."
+      },
+      {
+        "name": "Kundendienst",
+        "text": "Auch nach der Übergabe stehen wir unseren Kunden bei Fragen zum Einsatz ihrer Maschinen zur Seite."
+      }
+    ]
+  },
+  "contact": {
+    "label": "Kontakt",
+    "title": "Ihr Projekt mit STAL",
+    "text": "Für ein Angebot nennen Sie uns bitte das gewünschte Modell, den Projektstandort und die vorgesehenen Einsatzbedingungen.",
+    "emailLabel": "Vertrieb"
+  },
+  "footer": {
+    "description": "Maschinen für Betonförderung, Transport und Materialumschlag.",
+    "navigation": "Navigation",
+    "equipment": "Maschinen"
+  },
+  "testimonials": {
+    "label": "Beispielstimmen",
+    "items": [
+      {
+        "name": "Lukas Weber",
+        "role": "Bauleiter",
+        "quote": "Im Datenblatt fanden wir die Reichweite und die Aufstellmaße, die wir für die Planung der Betonage brauchten."
+      },
+      {
+        "name": "Camille Laurent",
+        "role": "Einkaufsleiterin",
+        "quote": "Mit den Angaben zu Fördermenge und Förderdruck für jedes Modell konnten wir die Stationärpumpen leichter vergleichen."
+      },
+      {
+        "name": "Oliver Bennett",
+        "role": "Betriebsleiter",
+        "quote": "Bevor wir uns für eine Autobetonpumpe entschieden, beantwortete das Team unsere Fragen zur Zufahrt und zur Aufstellung."
+      }
+    ]
+  }
 }

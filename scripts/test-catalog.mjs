@@ -30,6 +30,10 @@ try {
   await check(await get('/admin/'),401);
   await check(await get('/en/admin/',{...owner,'oai-authenticated-user-email':'viewer@example.test'}),403);
   await check(await get(api),403);
+  for (const asset of ['industrial-hall.webp','equipment/sp100-21-338.webp','masks/sp100-21-338.webp']) {
+    const response = await check(await get('/assets/'+asset),200);
+    assert.equal(response.headers.get('content-type'),'image/webp');
+  }
   const initial=await items();assert.equal(initial.length,12);
   const newModels=['SP50.16.132','SP100.21.338','SP120.21.338'];
   for (const model of newModels) {
@@ -44,10 +48,68 @@ try {
     const home = await (await check(await get(path),200)).text();
     assert.doesNotMatch(home,/\b(?:FAW|Sinotruk)\b/i);
     assert.ok(home.includes('<html lang="'+code+'"'));
-    assert.ok(home.indexOf(story) >= 0 && home.indexOf(story) < home.indexOf('data-slide'));
+    assert.ok(home.indexOf('data-slide') >= 0 && home.indexOf(story) > home.indexOf('data-slide') && home.indexOf(story) < home.indexOf('id="products"'));
     assert.deepEqual([...home.matchAll(/<a [^>]*?hreflang="(en|de|es)"[^>]*?data-lang-link/g)].map(match => match[1]),['en','de','es']);
     assert.ok(home.includes('mailto:sales@stalmachinery.com'));
+    const [headline,description,explore,quote,subject] = {
+      en: ['Built to Pump.', 'Truck-mounted boom pumps and stationary concrete pumps for demanding jobsites.',
+        'Explore Equipment', 'Request a Quote', 'Quotation request'],
+      de: ['Zum Pumpen gebaut.', 'Autobetonpumpen mit Verteilermast und stationäre Betonpumpen für anspruchsvolle Baustellen.',
+        'Maschinen ansehen', 'Angebot anfordern', 'Angebotsanfrage'],
+      es: ['Hechas para bombear.', 'Bombas pluma sobre camión y bombas estacionarias de concreto para obras exigentes.',
+        'Explorar equipos', 'Solicitar cotización', 'Solicitud de cotización'],
+    }[code];
+    const disclosure={en:'Illustrative testimonials',de:'Beispielstimmen',es:'Testimonios ilustrativos'}[code];
+    const hero=home.match(/<section id="home"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(hero?.includes('<h1>'+headline+'</h1>') && hero.includes(description), code+' hero');
+    const actions=[...hero.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g)];
+    assert.deepEqual(actions.map(a=>a[2]), [explore,quote]);
+    assert.equal(actions[0][1], '#products');
+    const email=new URL(actions[1][1]);
+    assert.equal(email.protocol, 'mailto:');
+    assert.equal(email.pathname, 'sales@stalmachinery.com');
+    assert.equal(email.searchParams.get('subject'), subject+' | STAL Machinery');
+    const about=home.match(/<section id="about"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.match(about, /<img [^>]*src="\/assets\/equipment\/sp100-21-338\.webp"[^>]*alt="[^"]*SP100\.21\.338/);
+    const viewer={'oai-authenticated-user-id':'viewer'};
+    const previewPath=path+'?preview=1';
+    for (const normal of [home,await (await get(path,viewer)).text(),await (await get(previewPath)).text()]) {
+      assert.doesNotMatch(normal,/testimonial-preview|id="testimonials"|Lukas Weber|Camille Laurent|Oliver Bennett/);
+    }
+    const review=await (await check(await get(previewPath,viewer),200)).text();
+    const samples=review.match(/<section id="testimonials"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(samples && review.indexOf('id="products"') < review.indexOf('id="testimonials"') && review.indexOf('id="testimonials"') < review.indexOf('id="contact"'));
+    assert.equal(samples.split(disclosure).length-1,1);
+    assert.equal((samples.match(/<blockquote\b/g)||[]).length,3);
+    for(const name of ['Lukas Weber','Camille Laurent','Oliver Bennett']) {
+      assert.ok(samples.includes(name));
+      const initials = name.split(' ').map(word=>word[0]).join('');
+      assert.ok(samples.includes('>'+initials+'<'));
+    }
+    if(code==='en') {
+      for (const line of [
+        'Site Manager', 'Procurement Manager', 'Operations Manager',
+        'The spec sheet gave us the reach and setup dimensions we needed to plan the pour.',
+        'Having output and pressure listed by model made it easier to compare the stationary pumps.',
+        'The team answered our questions about access and setup before we chose a boom pump.'
+      ]) assert.ok(samples.includes(line));
+    }
+    assert.doesNotMatch(samples,/<img|Liam Whitaker|Klara Hoffmann|Matteo Ferraro/);
+    assert.doesNotMatch(samples,/★|aggregateRating|reviewRating/);
     assert.equal((home.match(/class="product" id=/g) || []).length,12);
+    assert.equal((home.match(/data-slide id=/g)||[]).length,9);
+    for(const item of initial) {
+      const block=home.split('class="product" id="'+item.id+'"')[1].split('</article>')[0];
+      const address=new URL(block.match(/href="(mailto:[^"]+)"/)[1].replaceAll('&amp;', '&'));
+      assert.equal(address.pathname,'sales@stalmachinery.com');
+      assert.ok(address.searchParams.get('subject').endsWith(' | STAL '+item.model));
+      assert.ok(address.searchParams.get('body').includes(item.model));
+      const top=block.split('<dl class="facts">')[1].split('</dl>')[0];
+      const facts=[...top.matchAll(/<dd>([^<]+)<\/dd>/g)].map(m=>m[1]);
+      assert.ok(facts.length>0 && facts.length<=3);
+      if (item.category==='pumps') assert.equal(facts.length,3);
+      for (const value of facts) assert.ok(item.specs.some(s=>s[code]?.value===value));
+    }
     for (const model of newModels) {
       const id=initial.find(item=>item.model===model).id;
       const card=home.split('class="product" id="'+id+'"')[1].split('</article>')[0];
@@ -86,6 +148,12 @@ try {
     for(const model of ['XG936N','XG955N']){
       assert.ok(html.includes('mailto:sales@stalmachinery.com?subject=') && html.includes('STAL%20'+model));
     }
+  }
+  for(const path of ['/','/en/', '/de/', '/es/']) {
+    assert.deepEqual(idsOnPage(await (await get(path+'?category=boom-pumps')).text()),
+      ['p38x-5rz','truck-mounted-boom-pump-36m','truck-mounted-boom-pump-38m','stal-43m']);
+    assert.deepEqual(idsOnPage(await (await get(path+'?category=stationary-pumps')).text()),
+      ['sp60-13-132rs','sp80-16-176rs','sp50-16-132','sp100-21-338','sp120-21-338']);
   }
   assert.deepEqual(idsOnPage(await (await get('/?category=mixers')).text()),['m-16']);
   assert.deepEqual(idsOnPage(await (await get('/?category=pumps')).text()),['p38x-5rz','sp60-13-132rs','sp80-16-176rs','sp50-16-132','sp100-21-338','sp120-21-338','truck-mounted-boom-pump-36m','truck-mounted-boom-pump-38m','stal-43m']);
@@ -338,5 +406,5 @@ try {
   assert.match(await (await get('/')).text(),/Please contact sales/);
   assert.match(await (await get('/es/')).text(),/Consulte con ventas/);
   assert.match(await (await get('/de/')).text(),/Maschinenverfügbarkeit/);
-  console.log('Passed: EN/DE/ES routes, navigation, brand story, legacy translations, trilingual catalog, access restrictions, twelve products, category filter and reassignment, loader photographs and specifications, create, read, image upload and removal, specs, duplicate, revision conflicts, delete, and persistent empty inventory.');
+  console.log('Passed: EN/DE/ES routes, navigation, brand story, review-only fictional testimonials, legacy translations, trilingual catalog, access restrictions, twelve products, category filter and reassignment, loader photographs and specifications, create, read, image upload and removal, specs, duplicate, revision conflicts, delete, and persistent empty inventory.');
 }finally{await mf.dispose();}

@@ -4,6 +4,22 @@ Sitio en Astro y Tailwind con catálogo trilingüe y administración. La portada
 
 La página de inicio presenta la historia de STAL en inglés (`/`), alemán (`/de/`) y español (`/es/`). La ruta anterior `/en/` sigue disponible.
 
+## Portada y comparación
+
+El carrusel manual muestra las bombas con fotografía. Sus controles admiten toque, clic y las teclas de flecha, Inicio y Fin. Las máscaras de `public/assets/masks/` corresponden a las imágenes originales. Al sustituir una imagen en el panel, el carrusel muestra la foto completa sin recortarla con la silueta anterior.
+
+El catálogo mantiene `?category=pumps#products` y añade `?category=boom-pumps#products` y `?category=stationary-pumps#products`. Se pueden comparar hasta tres equipos de una familia. Los valores destacados proceden de las fichas y se seleccionan por el nombre inglés del parámetro en `worker/render.js`. Si cambia el nombre de un parámetro, revise también esa selección.
+
+Los botones de cotización abren la aplicación de correo con el modelo en el asunto. El sitio no envía correos de forma automática. El escenario de obra de la portada es ilustrativo. Las fotografías de los equipos proceden del catálogo.
+
+## Testimonios de muestra
+
+Los ejemplos solo aparecen en desarrollo local y en la vista previa de usuarios con sesión iniciada. Para revisarlos, abra `/?preview=1#testimonials`, `/de/?preview=1#testimonials` o `/es/?preview=1#testimonials`. La portada normal los omite incluso si se inicia sesión.
+
+Los nombres, cargos, textos y la etiqueta de cada idioma están en `testimonials` dentro de `src/content/{en,de,es}.json`. Antes de publicar testimonios, sustituya los tres ejemplos por textos autorizados, actualice la etiqueta y revise la condición de vista previa en `worker/index.js` junto con las pruebas de visibilidad de `scripts/test-catalog.mjs`.
+
+La imagen de la sección de historia combina la fotografía de catálogo de la SP100 con un fondo de nave industrial generado para la web.
+
 ## Administrar el catálogo
 
 Abra `/admin/` en inglés, `/de/admin/` en alemán o `/es/admin/` en español e inicie sesión con la cuenta propietaria configurada para STAL. Desde el inventario puede buscar un modelo, agregar equipos, asignarlos a una categoría, editar sus textos y características en los tres idiomas, gestionar su galería y eliminar registros. La primera imagen es la portada. Los cambios guardados se reflejan al volver a abrir o actualizar el catálogo. Las acciones de eliminación requieren confirmación.

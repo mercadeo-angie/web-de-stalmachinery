@@ -1,23 +1,31 @@
 ---
 import type spanish from '../content/es.json';
-interface Props { text: typeof spanish.hero }
-const { text } = Astro.props;
+interface Props { text: typeof spanish.hero; href: string }
+const { text, href } = Astro.props;
 ---
-<section class="showroom" aria-roledescription={text.role} aria-label={text.region}>
-  <div class="showroom-stage">
-    <div class="stage-field" aria-hidden="true"></div>
-    <div class="stage-rings" aria-hidden="true"></div>
-    <div class="wrap">
+<section id="home" class="showroom" aria-roledescription={text.role} aria-label={text.region}>
+  <div class="scene" aria-hidden="true"></div>
+  <div class="wrap stage">
+    <div class="hero-copy">
+      <h1>{text.title}</h1>
+      <p>{text.description}</p>
+      <div class="hero-actions flex items-center">
+        <a class="button white" href="#products">{text.catalog}</a>
+        <a class="button outline" href={href}>{text.quote}</a>
+      </div>
+    </div>
+    <div class="machine-stage" aria-live="polite" aria-atomic="true">
       <catalog-slides></catalog-slides>
     </div>
-  </div>
-  <div class="showroom-controls" data-controls hidden>
-    <div class="wrap selector-layout">
-      <div class="model-tabs" role="tablist" aria-label={text.selector}>
-        <catalog-tabs></catalog-tabs>
-      </div>
-      <button type="button" class="playback" data-playback data-play={text.play} data-pause={text.pause}
-              aria-label={text.pause} title={text.pause}><span aria-hidden="true"></span></button>
+    <div class="controls" data-controls hidden>
+      {[text.previous, text.next].map((label, i) => (
+        <button type="button" aria-label={label} data-step={i ? '1' : '-1'}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d={i ? 'm9 5 7 7-7 7' : 'm15 5-7 7 7 7'}/>
+          </svg>
+        </button>
+      ))}
+      <span data-index>01</span><div class="track"><div></div></div><span data-count></span>
     </div>
   </div>
 </section>

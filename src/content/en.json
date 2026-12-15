@@ -12,42 +12,40 @@
       },
       {
         "id": "products",
-        "text": "Products"
+        "text": "Equipment"
       },
       {
         "id": "about",
-        "text": "About Us"
-      },
-      {
-        "id": "advantages",
-        "text": "Our Advantages"
+        "text": "About STAL"
       },
       {
         "id": "contact",
-        "text": "Contact Us"
+        "text": "Contact"
       }
     ],
     "language": "Language",
     "open": "Open menu",
     "close": "Close menu",
-    "back": "Back to top"
+    "back": "Back to top",
+    "shortQuote": "Get Quote"
   },
   "hero": {
     "region": "Featured machinery",
     "role": "carousel",
-    "selector": "Select equipment",
-    "pause": "Pause slideshow",
-    "play": "Resume slideshow",
-    "catalog": "View catalog",
-    "quote": "Request a quote"
+    "title": "Built to Pump.",
+    "description": "Truck-mounted boom pumps and stationary concrete pumps for demanding jobsites.",
+    "catalog": "Explore Equipment",
+    "quote": "Request a Quote",
+    "previous": "Previous pump",
+    "next": "Next pump"
   },
   "catalog": {
     "all": "All equipment",
     "filterLabel": "Product categories",
     "livery": "STAL livery illustration",
-    "label": "Products",
+    "label": "Our equipment",
     "title": "Equipment catalog",
-    "intro": "Select a category to compare equipment for pumping, transport or loading.",
+    "intro": "Select up to three models in the same category to compare their specifications.",
     "quote": "Request a quote",
     "subject": "Quotation request",
     "body": "Dear STAL Machinery Sales Department,\n\nPlease provide a quotation for the following equipment: {product}.\n\nCompany: \nProject location: \nProject requirements: \n\nKind regards,",
@@ -89,9 +87,27 @@
         "alt": "Side view of the STAL SP60.13.132RS stationary pump, showing its hopper and towable chassis."
       }
     ],
-    "details": "Equipment details",
+    "details": "View specifications",
     "photo": "Photo",
-    "empty": "Please contact sales for equipment availability."
+    "empty": "Please contact sales for equipment availability.",
+    "compare": "Compare",
+    "comparison": "Equipment comparison",
+    "selected": "Selected",
+    "clear": "Clear",
+    "close": "Close",
+    "boom": "Boom pumps",
+    "stationary": "Stationary pumps",
+    "metrics": [
+      "Vertical reach",
+      "Horizontal reach",
+      "Placing depth",
+      "Theoretical output",
+      "Theoretical pressure",
+      "Engine power",
+      "Bucket capacity",
+      "Rated power",
+      "Operating weight"
+    ]
   },
   "about": {
     "label": "About STAL",
@@ -136,7 +152,7 @@
   },
   "contact": {
     "label": "Contact",
-    "title": "Sales inquiries",
+    "title": "Discuss your project with STAL",
     "text": "To request a proposal, please indicate the model of interest, the project location and the anticipated operating conditions.",
     "emailLabel": "Sales department"
   },
@@ -144,8 +160,34 @@
     "label": "Our story",
     "title": "From plant to pour.",
     "paragraphs": [
-      "The story of STAL Machinery begins with the needs of the crews who place concrete. From the mixer that leaves the plant to the pump at the far end of a pour, they depend on machinery that can withstand long days on site.",
-      "Today, our range brings together mixer trucks, concrete pumps and wheel loaders. Our work continues after delivery, with guidance for the people who operate them."
+      "STAL Machinery began with the needs of concrete crews in mind. From the first load at the plant to the last pour of the day, they rely on equipment that can withstand long shifts on site.",
+      "Today we supply concrete pumps, mixer trucks and wheel loaders. We help customers select the right equipment for their projects and support operators after delivery."
+    ],
+    "photoAlt": "STAL SP100.21.338 stationary concrete pump in an illustrative industrial setting."
+  },
+  "footer": {
+    "description": "Equipment for concrete placement, transport and material handling.",
+    "navigation": "Navigation",
+    "equipment": "Equipment"
+  },
+  "testimonials": {
+    "label": "Illustrative testimonials",
+    "items": [
+      {
+        "name": "Lukas Weber",
+        "role": "Site Manager",
+        "quote": "The spec sheet gave us the reach and setup dimensions we needed to plan the pour."
+      },
+      {
+        "name": "Camille Laurent",
+        "role": "Procurement Manager",
+        "quote": "Having output and pressure listed by model made it easier to compare the stationary pumps."
+      },
+      {
+        "name": "Oliver Bennett",
+        "role": "Operations Manager",
+        "quote": "The team answered our questions about access and setup before we chose a boom pump."
+      }
     ]
   }
 }
